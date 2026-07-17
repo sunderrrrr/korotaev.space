@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Илья Коротаев — сайт → дом бизнеса</title>
+    <meta
+      name="description"
+      content="Разработка лендингов и сайтов, которые продают. Илья Коротаев — фриланс-разработчик интерфейсов."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Ambient starfield canvas -->
+    <canvas id="stars"></canvas>
+
+    <!-- Signature docking-ring, fixed, tracks cursor slightly -->
+    <div class="ring-signature" id="ringSignature" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle class="ring ring--outer" cx="100" cy="100" r="92" />
+        <circle class="ring ring--mid" cx="100" cy="100" r="72" />
+        <circle class="ring ring--inner" cx="100" cy="100" r="50" />
+        <circle class="ring ring--core" cx="100" cy="100" r="14" />
+      </svg>
+    </div>
+
+    <!-- NAV -->
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top">И. Коротаев</a>
+        <nav class="pillnav" aria-label="Разделы сайта">
+          <a href="#work"><span class="dot"></span>Работы</a>
+          <a href="#terms"><span class="dot"></span>Условия</a>
+          <a href="#about"><span class="dot"></span>Инфо</a>
+          <a href="#services"><span class="dot"></span>Услуги</a>
+        </nav>
+        <a
+          class="btn btn--ghost"
+          href="https://t.me/korotaev"
+          target="_blank"
+          rel="noopener"
+          >Связаться</a
+        >
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero__art" aria-hidden="true">
+          <picture>
+            <source srcset="assets/capsule.webp" type="image/webp" />
+            <img src="assets/capsule.png" alt="" fetchpriority="high" />
+          </picture>
+          <div class="hero__art-fade"></div>
+        </div>
+
+        <div class="hero__quote">
+          <span>сайт → дом бизнеса</span> — Тиньков О. Ю.
+        </div>
+
+        <div class="hero__inner">
+          <h1 class="hero__headline">
+            <span>сайт</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="accent">дом бизнеса</span>
+          </h1>
+          <p class="hero__sub">
+            Лендинг — это не визитка. Это здание, в котором клиент либо
+            остаётся, либо уходит через 4 секунды. Я строю такие, где остаются.
+          </p>
+          <div class="hero__cta-row">
+            <a
+              class="btn btn--solid"
+              href="https://t.me/korotaev"
+              target="_blank"
+              rel="noopener"
+              >Обсудить проект</a
+            >
+            <a class="btn btn--outline" href="#work"
+              >Смотреть кейсы <span class="chev">↓</span></a
+            >
+          </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      </section>
+
+      <!-- PROOF STRIP -->
+      <section class="proof" id="terms">
+        <div class="proof__grid">
+          <div class="proof__stat reveal">
+            <span class="proof__num" data-count="47">0</span
+            ><span class="accent">+</span>
+            <span class="proof__label">запущенных лендингов</span>
+          </div>
+          <div class="proof__stat reveal">
+            <span class="proof__num" data-count="98">0</span
+            ><span class="accent">%</span>
+            <span class="proof__label"
+              >клиентов возвращаются за вторым проектом</span
+            >
+          </div>
+          <div class="proof__stat reveal">
+            <span class="proof__num" data-count="72">0</span>
+            <span class="proof__label"
+              >часа — средний срок сборки лендинга</span
+            >
+          </div>
+
+          <div class="proof__card glass reveal">
+            <div class="proof__card-top">
+              <span class="pulse-dot"></span>
+              <span>свободен для новых проектов</span>
+            </div>
+            <h3>Бесплатная консультация и разбор вашей ниши</h3>
+            <a
+              class="link-arrow"
+              href="https://t.me/korotaev"
+              target="_blank"
+              rel="noopener"
+              >Забронировать слот →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="work" id="work">
+        <div class="section-head">
+          <span class="eyebrow">[ Работы ]</span>
+          <h2>Кейсы, которые говорят сами</h2>
+          <p class="section-lede">
+            Каждый лендинг ниже — не макет, а рабочая страница с реальными
+            конверсиями.
+          </p>
+        </div>
+
+        <div class="work__track" id="workTrack">
+          <article
+            class="case reveal"
+            tabindex="0"
+            role="button"
+            data-modal-trigger
+            data-preview="assets/case1.png"
+            data-title="«Форма» — архитектурное бюро"
+            data-tag="девелопмент"
+            data-desc="Продающий лендинг для премиального ЖК: конверсия в заявку выросла на 34%."
+            data-url="#"
+          >
+            <div class="case__media case__media--a"></div>
+            <div class="case__body">
+              <span class="case__tag"
+                ><span class="dot"></span>девелопмент</span
+              >
+              <h3>«Форма» — архитектурное бюро</h3>
+              <p>
+                Продающий лендинг для премиального ЖК: конверсия в заявку
+                выросла на 34%.
+              </p>
+              <span class="case__open"
+                >Смотреть кейс <span class="chev">→</span></span
+              >
+            </div>
+          </article>
+
+          <article
+            class="case reveal"
+            tabindex="0"
+            role="button"
+            data-modal-trigger
+            data-preview="assets/case2.png"
+            data-title="Вестник Ассоциации"
+            data-tag="b2b / ассоциация"
+            data-desc="Корпоративный портал с фильтрацией проектов по масштабу и региону."
+            data-url="#"
+          >
+            <div class="case__media case__media--b"></div>
+            <div class="case__body">
+              <span class="case__tag"
+                ><span class="dot"></span>b2b / ассоциация</span
+              >
+              <h3>Вестник Ассоциации</h3>
+              <p>
+                Корпоративный портал с фильтрацией проектов по масштабу и
+                региону.
+              </p>
+              <span class="case__open"
+                >Смотреть кейс <span class="chev">→</span></span
+              >
+            </div>
+          </article>
+
+          <article
+            class="case reveal"
+            tabindex="0"
+            role="button"
+            data-modal-trigger
+            data-preview="assets/case3.png"
+            data-title="«Встреча с китами» — экспедиция"
+            data-tag="ивент"
+            data-desc="Лендинг-продажа мест в экспедицию, sold out за 5 дней после запуска."
+            data-url="#"
+          >
+            <div class="case__media case__media--c"></div>
+            <div class="case__body">
+              <span class="case__tag"><span class="dot"></span>ивент</span>
+              <h3>«Встреча с китами» — экспедиция</h3>
+              <p>
+                Лендинг-продажа мест в экспедицию, sold out за 5 дней после
+                запуска.
+              </p>
+              <span class="case__open"
+                >Смотреть кейс <span class="chev">→</span></span
+              >
+            </div>
+          </article>
+
+          <article
+            class="case reveal"
+            tabindex="0"
+            role="button"
+            data-modal-trigger
+            data-preview="assets/case4.png"
+            data-title="Nordic Wave — товары для сёрфинга"
+            data-tag="e-commerce"
+            data-desc="Каталог-лендинг с быстрым чекаутом, +19% к среднему чеку."
+            data-url="#"
+          >
+            <div class="case__media case__media--d"></div>
+            <div class="case__body">
+              <span class="case__tag"><span class="dot"></span>e-commerce</span>
+              <h3>Nordic Wave — товары для сёрфинга</h3>
+              <p>Каталог-лендинг с быстрым чекаутом, +19% к среднему чеку.</p>
+              <span class="case__open"
+                >Смотреть кейс <span class="chev">→</span></span
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CASE MODAL -->
+      <div class="modal" id="caseModal" aria-hidden="true">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div
+          class="modal__panel glass"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitle"
+        >
+          <button class="modal__close" data-modal-close aria-label="Закрыть">
+            ✕
+          </button>
+          <div class="modal__preview">
+            <img id="modalPreview" src="assets/case1.png" alt="" />
+          </div>
+          <div class="modal__body">
+            <span class="case__tag" id="modalTag"
+              ><span class="dot"></span
+            ></span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalDesc"></p>
+            <a
+              class="btn btn--solid"
+              id="modalLink"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Перейти на сайт <span class="chev">↗</span></a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- PROCESS -->
+      <section class="process" id="process">
+        <div class="section-head">
+          <span class="eyebrow">[ Как это устроено ]</span>
+          <h2>Процесс — без сюрпризов</h2>
+        </div>
+        <ol class="process__list">
+          <li class="reveal">
+            <span class="process__idx">01</span>
+            <div>
+              <h3>Бриф и разбор ниши</h3>
+              <p>
+                Обсуждаем цель страницы, аудиторию и то, что уже пробовали
+                конкуренты.
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="process__idx">02</span>
+            <div>
+              <h3>Прототип и структура</h3>
+              <p>
+                Собираю блочную логику страницы — что человек видит в первые
+                секунды и что ведёт его к заявке.
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="process__idx">03</span>
+            <div>
+              <h3>Дизайн и сборка</h3>
+              <p>
+                Верстаю сразу в финальном качестве — без промежуточных макетов,
+                которые потом переделывать.
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="process__idx">04</span>
+            <div>
+              <h3>Запуск и передача</h3>
+              <p>
+                Деплой, метрики, доступы. Вы получаете сайт, а не зависимость от
+                разработчика.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about">
+        <div class="about__side reveal">
+          <div class="about__avatar">
+            <img src="assets/avatar.png" alt="Илья Коротаев" />
+            <span class="pulse-dot pulse-dot--corner"></span>
+          </div>
+          <h3>Илья Коротаев</h3>
+          <p class="about__role">Frontend / лендинг-разработчик</p>
+          <p class="about__text">
+            Работаю строго в графике: с 09:00 до 18:00, будни, без привязки к
+            локации. Утром — план на день, в обед — час перерыва, вечером —
+            закрытые задачи и отчёт клиенту. Результат в тот же день, когда
+            договорились.
+          </p>
+        </div>
+
+        <div class="about__facts reveal">
+          <div class="fact"><span>[ 3+ года опыта в разработке ]</span></div>
+          <div class="fact"><span>[ 47+ запущенных проектов ]</span></div>
+          <div class="fact"><span>[ 4+ года в маркетинге ]</span></div>
+          <div class="fact"><span>[ 12+ публичных выступлений ]</span></div>
+          <div class="fact"><span>[ 5+ лет опыта менеджмента ]</span></div>
+          <div class="fact"><span>[ 3+ года опыта в дизайне ]</span></div>
+          <div class="fact"><span>[ Motion / GSAP ]</span></div>
+
+          <a
+            class="btn btn--solid"
+            href="https://t.me/korotaev"
+            target="_blank"
+            rel="noopener"
+            >Задать вопрос <span class="chev">↗</span></a
+          >
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="services" id="services">
+        <div class="section-head">
+          <span class="eyebrow">[ Услуги ]</span>
+          <h2>Три способа поработать вместе</h2>
+        </div>
+        <div class="services__grid">
+          <div class="tier reveal">
+            <h3>Лендинг</h3>
+            <p class="tier__price">от 60 000 ₽</p>
+            <p class="tier__desc">
+              Одна продающая страница под конкретную цель: заявка, продажа,
+              регистрация.
+            </p>
+            <ul>
+              <li>Прототип структуры</li>
+              <li>Уникальный дизайн</li>
+              <li>Адаптивная вёрстка</li>
+              <li>Базовая аналитика</li>
+            </ul>
+          </div>
+          <div class="tier tier--highlight reveal">
+            <span class="tier__badge">чаще всего выбирают</span>
+            <h3>Сайт-визитка</h3>
+            <p class="tier__price">от 120 000 ₽</p>
+            <p class="tier__desc">
+              Многостраничный сайт с разделами, каталогом или блогом на связке.
+            </p>
+            <ul>
+              <li>Всё из тарифа «Лендинг»</li>
+              <li>До 5 разделов</li>
+              <li>CMS-панель для правок</li>
+              <li>SEO-база</li>
+            </ul>
+          </div>
+          <div class="tier reveal">
+            <h3>Сопровождение</h3>
+            <p class="tier__price">от 25 000 ₽ / мес</p>
+            <p class="tier__desc">
+              Правки, A/B-тесты и доработки уже готового сайта на регулярной
+              основе.
+            </p>
+            <ul>
+              <li>Приоритетные правки</li>
+              <li>Ежемесячный отчёт</li>
+              <li>Мониторинг конверсии</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact">
+        <div class="contact__card glass reveal">
+          <span class="eyebrow">[ Связь ]</span>
+          <h2>Готовы построить дом для бизнеса?</h2>
+          <p>Опишите проект — отвечаю в течение рабочего дня.</p>
+          <a
+            class="btn btn--solid btn--lg"
+            href="https://t.me/korotaev"
+            target="_blank"
+            rel="noopener"
+            >Написать в Telegram <span class="chev">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Илья Коротаев</span>
+      <span class="footer__quote">«сайт → дом бизнеса» — Тиньков О. Ю.</span>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
