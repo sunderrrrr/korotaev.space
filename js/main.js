@@ -3,6 +3,82 @@
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
+  /* ---------------- CASE DATA (single source of truth) ----------------
+     To add a case: push a new object below. Nothing else needs editing —
+     both the card grid and the modal read from this array.
+     - preview: screenshot shown in card thumbnail AND modal browser frame
+     - mediaClass: fallback gradient class (used if preview image is missing)
+     - url: shown in modal's fake address bar + "Перейти на сайт" link target
+  ------------------------------------------------------------------- */
+  const CASES = [
+    {
+      preview: "assets/cases/svd.png",
+      mediaClass: "case__media--a",
+      title: "Свет в дом — юридическая фирма",
+      tag: "B2B / юр. услуги",
+      desc: "Продающий лендинг для юридической фирмы, специализрующейся на помощи в подключении света для бизнеса. Конверсия в заявку выросла на 34%.",
+      url: "https://светвдом30.рф",
+    },
+    {
+      preview: "assets/case2.png",
+      mediaClass: "case__media--b",
+      title: "Глеб Вишнев",
+      tag: "Личный сайт портфолио",
+      desc: "Корпоративный портал с фильтрацией проектов по масштабу и региону.",
+      url: "#",
+    },
+    {
+      preview: "assets/case3.png",
+      mediaClass: "case__media--c",
+      title: "«Встреча с китами» — экспедиция",
+      tag: "ивент",
+      desc: "Лендинг-продажа мест в экспедицию, sold out за 5 дней после запуска.",
+      url: "#",
+    },
+    {
+      preview: "assets/case4.png",
+      mediaClass: "case__media--d",
+      title: "Nordic Wave — товары для сёрфинга",
+      tag: "e-commerce",
+      desc: "Каталог-лендинг с быстрым чекаутом, +19% к среднему чеку.",
+      url: "#",
+    },
+    {
+      preview: "assets/case5.png",
+      mediaClass: "case__media--e",
+      title: "Orbit — SaaS для команд",
+      tag: "saas",
+      desc: "Лендинг с интерактивным демо прямо на первом экране, +41% к триалам.",
+      url: "#",
+    },
+    {
+      preview: "assets/case6.png",
+      mediaClass: "case__media--f",
+      title: "Northline — частная клиника",
+      tag: "медицина",
+      desc: "Запись на приём в 2 клика, снижение отказов в форме на 27%.",
+      url: "#",
+    },
+  ];
+
+  /* ---------------- RENDER CASE CARDS FROM CASES ---------------- */
+  const track = document.getElementById("workTrack");
+  if (track) {
+    track.innerHTML = CASES.map(
+      (c, i) => `
+      <article class="case reveal" tabindex="0" role="button" data-case-index="${i}">
+        <div class="case__media ${c.mediaClass}" style="${c.preview ? `background-image:url('${c.preview}')` : ""}"></div>
+        <div class="case__body">
+          <span class="case__tag"><span class="dot"></span>${c.tag}</span>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <span class="case__open">Смотреть кейс <span class="chev">→</span></span>
+        </div>
+      </article>
+    `,
+    ).join("");
+  }
+
   /* ---------------- STARFIELD ---------------- */
   const canvas = document.getElementById("stars");
   const ctx = canvas.getContext("2d");
@@ -166,18 +242,28 @@
     const modalPreview = document.getElementById("modalPreview");
     const modalTitle = document.getElementById("modalTitle");
     const modalTag = document.getElementById("modalTag");
+    const modalTagText = document.getElementById("modalTagText");
     const modalDesc = document.getElementById("modalDesc");
     const modalLink = document.getElementById("modalLink");
+    const modalUrlLabel = document.getElementById("modalUrlLabel");
     let lastFocused = null;
 
-    function openModal(trigger) {
-      modalPreview.src = trigger.dataset.preview || "";
-      modalPreview.alt = trigger.dataset.title || "";
-      modalTitle.textContent = trigger.dataset.title || "";
-      modalTag.innerHTML =
-        '<span class="dot"></span>' + (trigger.dataset.tag || "");
-      modalDesc.textContent = trigger.dataset.desc || "";
-      modalLink.href = trigger.dataset.url || "#";
+    function prettyUrl(url) {
+      if (!url || url === "#") return "preview.site";
+      return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    }
+
+    function openModal(index) {
+      const c = CASES[index];
+      if (!c) return;
+
+      modalPreview.src = c.preview || "";
+      modalPreview.alt = c.title || "";
+      modalTitle.textContent = c.title || "";
+      modalTagText.textContent = c.tag || "";
+      modalDesc.textContent = c.desc || "";
+      modalLink.href = c.url || "#";
+      modalUrlLabel.textContent = prettyUrl(c.url);
 
       lastFocused = document.activeElement;
       modal.classList.add("is-open");
@@ -193,15 +279,20 @@
       if (lastFocused) lastFocused.focus();
     }
 
-    document.querySelectorAll("[data-modal-trigger]").forEach((trigger) => {
-      trigger.addEventListener("click", () => openModal(trigger));
-      trigger.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
+    // Event delegation: cards are rendered dynamically, so bind on the track
+    if (track) {
+      track.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-case-index]");
+        if (card) openModal(Number(card.dataset.caseIndex));
+      });
+      track.addEventListener("keydown", (e) => {
+        const card = e.target.closest("[data-case-index]");
+        if (card && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
-          openModal(trigger);
+          openModal(Number(card.dataset.caseIndex));
         }
       });
-    });
+    }
 
     modal.querySelectorAll("[data-modal-close]").forEach((el) => {
       el.addEventListener("click", closeModal);

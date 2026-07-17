@@ -8,17 +8,17 @@
   --text: #eef0f4;
   --text-dim: #8b93a3;
   --text-faint: #565d6b;
-  --signal: #49ffa3;
+  --signal: #00ff80;
   --signal-dim: rgba(73, 255, 163, 0.14);
   --signal-glow: rgba(73, 255, 163, 0.35);
 
-  --font-display: "Unbounded", ui-sans-serif, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-body: "Manrope", sans-serif;
+  --font-display: "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "JetBrains Mono", monospace;
 
-  --radius-lg: 22px;
-  --radius-md: 14px;
-  --radius-sm: 8px;
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
 
   --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
 }
@@ -38,6 +38,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   position: relative;
+  font-size: 16px;
 }
 body::before {
   content: "";
@@ -218,10 +219,10 @@ section {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 500;
   padding: 13px 22px;
-  border-radius: 999px;
+  border-radius: 0px;
   border: 1px solid transparent;
   transition:
     transform 0.35s var(--ease),
@@ -326,13 +327,13 @@ section {
   padding: 10px 14px 10px 20px;
   background: rgba(8, 10, 16, 0.55);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0px;
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 .brand {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -341,7 +342,7 @@ section {
   gap: 4px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0px;
   padding: 4px;
 }
 .pillnav a {
@@ -349,9 +350,9 @@ section {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 16px;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 0px;
   color: var(--text-dim);
   transition:
     color 0.3s var(--ease),
@@ -410,7 +411,7 @@ section {
 }
 .hero__headline {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 400;
   font-size: clamp(40px, 9vw, 108px);
   line-height: 0.98;
   letter-spacing: -0.01em;
@@ -573,7 +574,7 @@ section {
 }
 .work__track::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 999px;
+  border-radius: 0px;
 }
 
 .case {
@@ -663,12 +664,12 @@ section {
   gap: 6px;
   margin-top: 16px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--signal);
   padding: 9px 16px;
   border: 1px solid var(--signal-glow);
-  border-radius: 999px;
+  border-radius: 0px;
   background: var(--signal-dim);
   transition:
     background 0.3s var(--ease),
@@ -772,10 +773,10 @@ section {
 }
 .fact {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-dim);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0px;
   padding: 10px 16px;
   background: var(--panel);
 }
@@ -823,7 +824,7 @@ section {
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 0px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
