@@ -4,6 +4,15 @@ const dialog = document.querySelector("#case-preview");
 const screenshotName = /^[a-z0-9][a-z0-9_-]*\.(?:webp|png|jpe?g|avif)$/i;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+function reportGoal(name, context) {
+  document.dispatchEvent(new CustomEvent("portfolio:goal", { detail: { name, context } }));
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-goal]");
+  if (link) reportGoal(link.dataset.goal, link.dataset.context);
+});
+
 function getWebsiteUrl(value) {
   try {
     const url = new URL(value);
@@ -32,6 +41,7 @@ if (workList && workTemplate) {
     heading.id = `work-title-${index + 1}`;
     heading.textContent = work.title;
     card.setAttribute("aria-labelledby", heading.id);
+    card.dataset.case = work.screenshot;
     card.querySelector(".project__index").textContent = `Проект ${String(cards.childElementCount + 1).padStart(2, "0")}`;
     card.querySelector(".project__description").textContent = work.description;
 
@@ -51,6 +61,7 @@ if (workList && workTemplate) {
     const url = getWebsiteUrl(work.url);
     if (url) {
       website.href = url;
+      website.dataset.context = card.dataset.case;
     } else {
       website.remove();
     }
@@ -62,6 +73,23 @@ if (workList && workTemplate) {
   } else {
     workList.textContent = "Работы пока не добавлены.";
   }
+}
+
+let workInView = false;
+const viewedCases = new WeakSet();
+
+function reportCaseView() {
+  const slide = workList.querySelector(".project:not([inert])");
+  if (!workInView || !slide || viewedCases.has(slide)) return;
+  viewedCases.add(slide);
+  reportGoal("case_view", slide.dataset.case);
+}
+
+if (workList?.firstElementChild) {
+  new IntersectionObserver(([entry]) => {
+    workInView = entry.intersectionRatio >= 0.2;
+    reportCaseView();
+  }, { threshold: 0.2 }).observe(workList);
 }
 
 if (workList?.childElementCount > 1) {
@@ -86,6 +114,7 @@ if (workList?.childElementCount > 1) {
     current = index;
     slides.forEach((slide, i) => { slide.inert = i !== index; });
     position.textContent = `${index + 1} из ${slides.length}`;
+    reportCaseView();
   }
 
   function goTo(index, animate = true) {
@@ -169,6 +198,7 @@ if (workList && typeof dialog?.showModal === "function") {
     image.src = preview.href;
     original.href = preview.href;
     dialog.showModal();
+    reportGoal("case_preview", project.dataset.case);
   });
 
   dialog.addEventListener("click", (event) => {
@@ -178,6 +208,53 @@ if (workList && typeof dialog?.showModal === "function") {
   });
 
   dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+}
+
+for (const question of document.querySelectorAll(".questions details")) {
+  const summary = question.querySelector("summary");
+  if (typeof question.animate !== "function") continue;
+
+  let motion;
+  let nextOpen;
+
+  function settleQuestion() {
+    if (!motion) return;
+    question.open = nextOpen;
+    motion.cancel();
+    motion = null;
+    question.classList.remove("is-animating", "is-closing");
+  }
+
+  summary.addEventListener("click", (event) => {
+    if (reducedMotion.matches) return;
+    event.preventDefault();
+
+    const from = question.getBoundingClientRect().height;
+    nextOpen = motion ? !nextOpen : !question.open;
+    motion?.cancel();
+
+    question.open = nextOpen;
+    const to = question.getBoundingClientRect().height;
+    question.open = true;
+    question.classList.add("is-animating");
+    question.classList.toggle("is-closing", !nextOpen);
+
+    const animation = question.animate([
+      { height: `${from}px` },
+      { height: `${to}px` },
+    ], {
+      duration: nextOpen ? 420 : 360,
+      easing: "cubic-bezier(0.25, 0.7, 0.35, 1)",
+      fill: "both",
+    });
+
+    motion = animation;
+    animation.onfinish = () => {
+      if (motion === animation) settleQuestion();
+    };
+  });
+
+  reducedMotion.addEventListener("change", settleQuestion);
 }
 
 const hero = document.querySelector("[data-hero]");
@@ -254,6 +331,7 @@ if (trajectorySections.length) {
   const values = new WeakMap();
   const process = document.querySelector("#process");
   const contact = document.querySelector("#contact");
+  const signal = contact.querySelector(".signal__diagram");
   const processLayout = process.querySelector(".process__inner");
   const processPlate = process.querySelector(".process__plate");
   const processGraph = process.querySelector(".route svg");
@@ -261,7 +339,12 @@ if (trajectorySections.length) {
   const path = document.querySelector("#project-trajectory");
   const marker = document.querySelector("[data-trajectory-marker]");
   const pathLength = path.getTotalLength();
+  let signalOnScreen = false;
   let routeFrame = 0;
+
+  function syncSignal() {
+    signal.classList.toggle("is-visible", signalOnScreen && !document.hidden);
+  }
 
   function setProgress(element, progress) {
     const value = progress.toFixed(3);
@@ -325,14 +408,21 @@ if (trajectorySections.length) {
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
+      if (entry.target === signal) {
+        signalOnScreen = entry.isIntersecting;
+        syncSignal();
+        continue;
+      }
       if (entry.isIntersecting) active.add(entry.target);
       else active.delete(entry.target);
     }
     scheduleTrajectories();
   });
   for (const section of trajectorySections) observer.observe(section);
+  observer.observe(signal);
   window.addEventListener("scroll", scheduleTrajectories, { passive: true });
   window.addEventListener("resize", scheduleTrajectories);
+  document.addEventListener("visibilitychange", syncSignal);
   document.addEventListener("visibilitychange", scheduleTrajectories);
 
   reducedMotion.addEventListener("change", () => {
