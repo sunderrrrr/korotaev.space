@@ -2,348 +2,310 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Илья Коротаев — сайт → дом бизнеса</title>
-    <meta
-      name="description"
-      content="Разработка лендингов и сайтов, которые продают. Илья Коротаев"
-    />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Share+Tech+Mono&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сайты для бизнеса и лендинги под ключ — Илья Коротаев</title>
+    <meta name="description" content="Илья Коротаев разрабатывает лендинги и сайты для бизнеса. Продумывает структуру, делает дизайн и запускает сайт. Примеры работ и стоимость услуг." />
+    <meta name="theme-color" content="#090b0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Илья Коротаев" />
+    <meta property="og:title" content="Сайты для бизнеса — Илья Коротаев" />
+    <meta property="og:description" content="Лендинги и многостраничные сайты. Структура, дизайн, разработка и запуск." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+    <link rel="preload" href="assets/fonts/manrope.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="css/style.css?v=9" />
+    <script src="js/works.js?v=2" defer></script>
+    <script src="js/main.js?v=8" defer></script>
   </head>
-  <body>
-    <!-- Ambient starfield canvas -->
-    <canvas id="stars"></canvas>
-
-    <!-- Signature docking-ring, fixed, tracks cursor slightly -->
-    <div class="ring-signature" id="ringSignature" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <circle class="ring ring--outer" cx="100" cy="100" r="92" />
-        <circle class="ring ring--mid" cx="100" cy="100" r="72" />
-        <circle class="ring ring--inner" cx="100" cy="100" r="50" />
-        <circle class="ring ring--core" cx="100" cy="100" r="14" />
-      </svg>
-    </div>
-
-    <!-- NAV -->
+  <body id="top">
+    <a class="skip-link" href="#main">К содержанию</a>
     <header class="topbar">
-      <div class="topbar__inner">
-        <a class="brand" href="#top">Илья Коротаев</a>
-        <nav class="pillnav" aria-label="Разделы сайта">
-          <a href="#work"><span class="dot"></span>Работы</a>
-          <a href="#terms"><span class="dot"></span>Условия</a>
-          <a href="#about"><span class="dot"></span>Инфо</a>
-          <a href="#services"><span class="dot"></span>Услуги</a>
+      <div class="shell topbar__inner">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true"></span>
+          Илья Коротаев
+        </a>
+        <nav class="site-nav" aria-label="Разделы сайта">
+          <a href="#work">Работы</a>
+          <a href="#services">Услуги</a>
+          <a href="#process">Как работаю</a>
+          <a href="#about">Обо мне</a>
         </nav>
-        <a
-          class="btn btn--ghost"
-          href="https://t.me/korotaev"
-          target="_blank"
-          rel="noopener"
-          >Связаться</a
-        >
+        <a class="text-link topbar__contact" href="https://t.me/bkmz7692">Telegram <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
-    <main id="top">
-      <!-- HERO -->
-      <section class="hero">
-        <div class="hero__art" aria-hidden="true">
-          <picture>
-            <source srcset="assets/capsule.webp" type="image/webp" />
-            <img src="assets/capsule.png" alt="" fetchpriority="high" />
-          </picture>
-          <div class="hero__art-fade"></div>
-        </div>
-
-        <div class="hero__inner">
-          <h1 class="hero__headline">
-            <span>сайт</span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="accent">дом бизнеса</span>
-          </h1>
-          <div class="hero__quote">— Тиньков О. Ю.</div>
-          <p class="hero__sub">
-            Лендинг — это не визитка. Это здание, в котором клиент либо
-            остаётся, либо уходит через 4 секунды. Я строю такие, где остаются.
-          </p>
-          <div class="hero__cta-row">
-            <a
-              class="btn btn--solid"
-              href="https://t.me/korotaev"
-              target="_blank"
-              rel="noopener"
-              >Обсудить проект</a
-            >
-            <a class="btn btn--outline" href="#work"
-              >Смотреть кейсы <span class="chev">↓</span></a
-            >
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title" data-hero>
+        <div class="shell hero__layout">
+          <div class="hero__title">
+            <p class="label hero__role"><span class="registration" aria-hidden="true"></span> Независимый веб-разработчик</p>
+            <h1 id="hero-title" aria-label="сайт — дом бизнеса">
+              <span>сайт <span class="hero__arrow" aria-hidden="true">→</span></span>
+              <span class="hero__accent">дом бизнеса</span>
+            </h1>
           </div>
-        </div>
-
-        <div class="scroll-hint" aria-hidden="true"><span></span></div>
-      </section>
-
-      <!-- PROOF STRIP -->
-      <section class="proof" id="terms">
-        <div class="proof__grid">
-          <div class="proof__stat reveal">
-            <span class="proof__num" data-count="47">0</span
-            ><span class="accent">+</span>
-            <span class="proof__label">запущенных лендингов</span>
-          </div>
-          <div class="proof__stat reveal">
-            <span class="proof__num" data-count="98">0</span
-            ><span class="accent">%</span>
-            <span class="proof__label"
-              >клиентов возвращаются за вторым проектом</span
-            >
-          </div>
-          <div class="proof__stat reveal">
-            <span class="proof__num" data-count="76.6">0</span>
-            <span class="proof__label"
-              >часов — средний срок сборки лендинга под ключ</span
-            >
-          </div>
-
-          <div class="proof__card glass reveal">
-            <div class="proof__card-top">
-              <span class="pulse-dot"></span>
-              <span>свободен для новых проектов</span>
-            </div>
-            <h3>Бесплатная консультация и разбор вашей ниши</h3>
-            <a
-              class="link-arrow"
-              href="https://t.me/korotaev"
-              target="_blank"
-              rel="noopener"
-              >Забронировать слот →</a
-            >
-          </div>
-        </div>
-      </section>
-
-      <!-- WORK -->
-      <section class="work" id="work">
-        <div class="section-head">
-          <span class="eyebrow">[ Работы ]</span>
-          <h2>Кейсы, которые говорят сами</h2>
-          <p class="section-lede">
-            Каждый лендинг ниже — не макет, а рабочая страница с реальными
-            конверсиями.
-          </p>
-        </div>
-
-        <div class="work__track" id="workTrack"></div>
-      </section>
-
-      <!-- CASE MODAL -->
-      <div class="modal" id="caseModal" aria-hidden="true">
-        <div class="modal__backdrop" data-modal-close></div>
-        <div
-          class="modal__panel glass"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modalTitle"
-        >
-          <button class="modal__close" data-modal-close aria-label="Закрыть">
-            ✕
-          </button>
-          <div class="modal__preview">
-            <div class="browser-frame">
-              <div class="browser-frame__bar">
-                <span class="browser-frame__dot"></span>
-                <span class="browser-frame__dot"></span>
-                <span class="browser-frame__dot"></span>
-                <span class="browser-frame__url" id="modalUrlLabel"></span>
-              </div>
-              <div class="browser-frame__viewport">
-                <img id="modalPreview" src="" alt="" />
-              </div>
+          <figure class="hero__visual" aria-hidden="true" data-orbital-visual>
+            <svg class="orbital-plate orbital-plate--back" viewBox="0 0 680 620" fill="none" focusable="false">
+              <g class="plot-rule">
+                <path d="M37 67V37h30m546 0h30v30M37 553v30h30m546 0h30v-30M340 37v546M37 310h606" />
+                <path d="M329 76h22m-17 26h12m-12 26h12m-12 364h12m-12 26h12m-17 26h22M76 299v22m26-17v12m26-12v12m424-12v12m26-12v12m26-17v22" />
+                <circle cx="340" cy="310" r="217" />
+              </g>
+              <g class="plot-dashed">
+                <circle cx="340" cy="310" r="246" />
+                <ellipse cx="340" cy="310" rx="268" ry="118" transform="rotate(42 340 310)" />
+              </g>
+              <ellipse class="plot-orbit" cx="340" cy="310" rx="292" ry="135" transform="rotate(-32 340 310)" />
+              <g class="plot-guide">
+                <path d="M650 158H594l-35 22m-506 275h57l34-29M57 448v14m-7-7h14m578-304v14m-7-7h14" />
+                <circle cx="559" cy="180" r="3" />
+                <circle cx="144" cy="426" r="3" />
+              </g>
+            </svg>
+            <img class="hero__capsule"
+              src="assets/capsule-1180.webp"
+              srcset="assets/capsule-660.webp 660w, assets/capsule-1180.webp 1180w"
+              sizes="(max-width: 700px) min(63vw, 290px), (max-width: 1300px) 37vw, 550px"
+              width="1180" height="1300" fetchpriority="high" alt="" />
+            <svg class="orbital-plate orbital-plate--front" viewBox="0 0 680 620" fill="none" focusable="false">
+              <g transform="rotate(-32 340 310)">
+                <path class="orbit-foreground" d="M48 310A292 135 0 0 0 632 310" />
+                <path class="orbit-tracer" d="M48 310A292 135 0 0 0 632 310" pathLength="100" />
+              </g>
+              <g class="plate-text">
+                <text x="642" y="146" text-anchor="end">01 / КАПСУЛА</text>
+                <text x="49" y="478">02 / ТРАЕКТОРИЯ</text>
+              </g>
+            </svg>
+            <figcaption class="label hero__caption">Рис. 01 <span></span> Орбитальная проекция</figcaption>
+          </figure>
+          <div class="hero__details">
+            <p>Лендинги и многостраничные сайты под ключ. Клиенту понятно, что вы предлагаете и как оставить заявку.</p>
+            <div class="hero__actions">
+              <a class="button" href="https://t.me/bkmz7692">Обсудить проект <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#work">Смотреть работы <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div class="modal__body">
-            <span class="case__tag" id="modalTag"
-              ><span class="dot"></span><span id="modalTagText"></span
-            ></span>
-            <h3 id="modalTitle"></h3>
-            <p id="modalDesc"></p>
-            <a
-              class="btn btn--solid"
-              id="modalLink"
-              href="#"
-              target="_blank"
-              rel="noopener"
-              >Перейти на сайт <span class="chev">↗</span></a
-            >
-          </div>
         </div>
-      </div>
+      </section>
 
-      <!-- PROCESS -->
-      <section class="process" id="process">
-        <div class="section-head">
-          <span class="eyebrow">[ Как это устроено ]</span>
-          <h2>Процесс — без сюрпризов</h2>
-        </div>
-        <ol class="process__list">
-          <li class="reveal">
-            <span class="process__idx">01</span>
+      <section class="section work" id="work" aria-labelledby="work-title">
+        <div class="shell">
+          <div class="section-head work__heading">
             <div>
-              <h3>Бриф и разбор ниши</h3>
-              <p>
-                Обсуждаем цель страницы, аудиторию и то, что уже пробовали
-                конкуренты.
-              </p>
+              <p class="section-index">01 <span></span> Портфолио</p>
+              <h2 id="work-title">Избранные работы</h2>
             </div>
-          </li>
-          <li class="reveal">
-            <span class="process__idx">02</span>
-            <div>
-              <h3>Прототип и структура</h3>
-              <p>
-                Собираю блочную логику страницы — что человек видит в первые
-                секунды и что ведёт его к заявке.
-              </p>
+            <div class="work__controls" hidden>
+              <span class="work__position" role="status" aria-atomic="true"></span>
+              <button class="work__arrow" type="button" data-work-prev aria-controls="work-list" aria-label="Предыдущая работа">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button class="work__arrow work__arrow--next" type="button" data-work-next aria-controls="work-list" aria-label="Следующая работа">
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-          </li>
-          <li class="reveal">
-            <span class="process__idx">03</span>
-            <div>
-              <h3>Дизайн и сборка</h3>
-              <p>
-                Верстаю сразу в финальном качестве — без промежуточных макетов,
-                которые потом переделывать.
-              </p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="process__idx">04</span>
-            <div>
-              <h3>Запуск и передача</h3>
-              <p>
-                Деплой, метрики, доступы. Вы получаете сайт, а не зависимость от
-                разработчика.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="about" id="about">
-        <div class="about__side reveal">
-          <div class="about__avatar">
-            <img src="assets/ilya.jpg" alt="Илья Коротаев" />
-            <span class="pulse-dot pulse-dot--corner"></span>
           </div>
-          <h3>Илья Коротаев</h3>
-          <p class="about__role">Frontend / лендинг-разработчик</p>
-          <p class="about__text">
-            Работаю строго в графике: с 09:00 до 18:00, будни, без привязки к
-            локации. Утром — план на день, в обед — час перерыва, вечером —
-            закрытые задачи и отчёт клиенту. Результат в тот же день, когда
-            договорились.
-          </p>
-          <a
-            class="btn btn--solid"
-            href="https://t.me/korotaev"
-            target="_blank"
-            rel="noopener"
-            >Задать вопрос</a
-          >
-        </div>
-
-        <div class="about__facts reveal">
-          <div class="fact"><span>[ 47 запущенных проектов ]</span></div>
-          <div class="fact"><span>[ 6 лет опыта в разработке ]</span></div>
-          <div class="fact"><span>[ 9,24% средний рост конверсии ]</span></div>
-          <div class="fact"><span>[ 2 года в маркетинге ]</span></div>
-          <div class="fact"><span>[ 3 года опыта в дизайне ]</span></div>
+          <div class="work__list" id="work-list"></div>
+          <noscript><p>Для просмотра работ включите JavaScript.</p></noscript>
         </div>
       </section>
 
-      <!-- SERVICES -->
-      <section class="services" id="services">
-        <div class="section-head">
-          <span class="eyebrow">[ Услуги ]</span>
-          <h2>Три способа поработать вместе</h2>
+      <section class="shell section services" id="services" aria-labelledby="terms">
+        <div class="section-head services__heading">
+          <div>
+            <p class="section-index">02 <span></span> Разработка</p>
+            <h2 id="terms">Услуги и стоимость</h2>
+          </div>
+          <p class="section-intro">Стоимость зависит от объёма работы. Обсудим задачу и согласуем смету до начала разработки.</p>
         </div>
-        <div class="services__grid">
-          <div class="tier reveal">
-            <h3>Лендинг</h3>
-            <p class="tier__price">от 60 000 ₽</p>
-            <p class="tier__desc">
-              Одна продающая страница под конкретную цель: заявка, продажа,
-              регистрация.
-            </p>
-            <ul>
-              <li>Прототип структуры</li>
-              <li>Уникальный дизайн</li>
-              <li>Адаптивная вёрстка</li>
-              <li>Базовая аналитика</li>
-            </ul>
-          </div>
-          <div class="tier tier--highlight reveal">
-            <span class="tier__badge">чаще всего выбирают</span>
-            <h3>Сайт-визитка</h3>
-            <p class="tier__price">от 120 000 ₽</p>
-            <p class="tier__desc">
-              Многостраничный сайт с разделами, каталогом или блогом на связке.
-            </p>
-            <ul>
-              <li>Всё из тарифа «Лендинг»</li>
-              <li>До 5 разделов</li>
-              <li>CMS-панель для правок</li>
-              <li>SEO-база</li>
-            </ul>
-          </div>
-          <div class="tier reveal">
-            <h3>Сопровождение</h3>
-            <p class="tier__price">от 25 000 ₽ / мес</p>
-            <p class="tier__desc">
-              Правки, A/B-тесты и доработки уже готового сайта на регулярной
-              основе.
-            </p>
-            <ul>
-              <li>Приоритетные правки</li>
-              <li>Ежемесячный отчёт</li>
-              <li>Мониторинг конверсии</li>
-            </ul>
-          </div>
+        <div class="services__list">
+          <article class="service">
+            <span class="service__index" aria-hidden="true">01</span>
+            <div class="service__body">
+              <h3>Лендинг</h3>
+              <p>Одна страница для услуги, продукта или рекламной кампании. Продумываю содержание, делаю дизайн и подключаю аналитику после запуска.</p>
+            </div>
+            <div class="service__offer">
+              <p class="service__price"><small>от</small> 60&nbsp;000&nbsp;₽</p>
+              <a class="text-link" href="#contact" aria-label="Обсудить лендинг">Обсудить <span aria-hidden="true">↘</span></a>
+            </div>
+          </article>
+          <article class="service">
+            <span class="service__index" aria-hidden="true">02</span>
+            <div class="service__body">
+              <h3>Многостраничный сайт</h3>
+              <p>До пяти разделов об услугах и компании. Добавляю панель для самостоятельных правок и базовые настройки для поиска.</p>
+            </div>
+            <div class="service__offer">
+              <p class="service__price"><small>от</small> 120&nbsp;000&nbsp;₽</p>
+              <a class="text-link" href="#contact" aria-label="Обсудить многостраничный сайт">Обсудить <span aria-hidden="true">↘</span></a>
+            </div>
+          </article>
+          <article class="service">
+            <span class="service__index" aria-hidden="true">03</span>
+            <div class="service__body">
+              <h3>Сопровождение</h3>
+              <p>Обновляю страницы, вношу правки и проверяю, как изменения влияют на заявки. Раз в месяц отправляю отчёт о работе.</p>
+            </div>
+            <div class="service__offer">
+              <p class="service__price"><small>от</small> 25&nbsp;000&nbsp;₽ <small>в месяц</small></p>
+              <a class="text-link" href="#contact" aria-label="Обсудить сопровождение сайта">Обсудить <span aria-hidden="true">↘</span></a>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- CONTACT -->
-      <section class="contact" id="contact">
-        <div class="contact__card glass reveal">
-          <span class="eyebrow">[ Связь ]</span>
-          <h2>Готовы построить дом для бизнеса?</h2>
-          <p>Опишите проект — отвечаю в течение рабочего дня.</p>
-          <a
-            class="btn btn--solid btn--lg"
-            href="https://t.me/korotaev"
-            target="_blank"
-            rel="noopener"
-            >Написать в Telegram <span class="chev">↗</span></a
-          >
+      <section class="section process" id="process" aria-labelledby="process-title" data-process>
+        <div class="shell process__inner">
+          <div class="process__plate">
+            <div class="section-head">
+              <p class="section-index">03 <span></span> Процесс</p>
+              <h2 id="process-title">От задачи<br />до запуска</h2>
+              <p class="section-intro">Вы согласуете содержание и увидите готовую страницу перед публикацией.</p>
+            </div>
+            <figure class="route" aria-hidden="true">
+              <svg viewBox="0 0 520 282" focusable="false" fill="none">
+                <defs>
+                  <path id="project-trajectory" pathLength="1" d="M54 227C128 227 126 130 204 130C270 130 279 209 349 183C406 162 429 91 469 58" />
+                </defs>
+                <g class="plot-rule">
+                  <path d="M24 45V23h22m428 0h22v22M24 237v22h22m428 0h22v-22M54 23v236m150-236v236m145-236v236m120-236v236M24 58h472M24 130h472M24 183h472M24 227h472" />
+                  <path d="M24 94h8m-8 65h8m-8 46h8m456-111h8m-8 65h8m-8 46h8" />
+                </g>
+                <use href="#project-trajectory" class="route__baseline" />
+                <use href="#project-trajectory" class="route__trace" />
+                <g class="route__stations">
+                  <path d="M54 218l9 9-9 9-9-9zM195 121h18v18h-18zM340 183h18m-9-9v18" />
+                  <circle cx="469" cy="58" r="12" />
+                  <circle cx="469" cy="58" r="5" />
+                </g>
+                <g class="plate-text">
+                  <text x="54" y="205" text-anchor="middle">01</text>
+                  <text x="204" y="107" text-anchor="middle">02</text>
+                  <text x="349" y="216" text-anchor="middle">03</text>
+                  <text x="448" y="44" text-anchor="end">04</text>
+                </g>
+              </svg>
+              <figcaption class="label route__caption">Схема 01 <span></span> Траектория разработки</figcaption>
+            </figure>
+          </div>
+          <ol class="process__list" role="list">
+            <li>
+              <span class="phase__index phase__index--brief" aria-hidden="true">01</span>
+              <h3>Разбираемся в задаче</h3>
+              <p>Обсуждаем, кому нужен сайт и что посетитель должен сделать на нём. По итогам согласуем объём работы, сроки и стоимость.</p>
+            </li>
+            <li>
+              <span class="phase__index phase__index--structure" aria-hidden="true">02</span>
+              <h3>Согласуем структуру</h3>
+              <p>Показываю порядок разделов и ключевые сообщения. Вы видите, как будет устроен сайт, ещё до дизайна и вёрстки.</p>
+            </li>
+            <li>
+              <span class="phase__index phase__index--build" aria-hidden="true">03</span>
+              <h3>Собираю и проверяю</h3>
+              <p>Делаю дизайн и верстаю страницы. Проверяю отображение на телефоне и компьютере, работу форм и ссылок.</p>
+            </li>
+            <li>
+              <span class="phase__index phase__index--launch" aria-hidden="true">04</span>
+              <h3>Запускаю и передаю доступы</h3>
+              <p>Публикую сайт, подключаю аналитику и передаю доступы, чтобы вы могли управлять сайтом дальше.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="shell section about" id="about" aria-labelledby="about-title">
+        <figure class="about__portrait">
+          <div class="about__image">
+            <img src="assets/ilya.webp" width="640" height="640" loading="lazy" decoding="async" alt="Портрет Ильи Коротаева" />
+          </div>
+          <figcaption class="label about__caption"><span class="registration" aria-hidden="true"></span> Илья Коротаев / Веб-разработка</figcaption>
+        </figure>
+        <div class="about__body">
+          <p class="section-index">04 <span></span> Обо мне</p>
+          <h2 id="about-title">Илья Коротаев</h2>
+          <p>Я сам веду проект и отвечаю за результат. Все вопросы по сайту можно обсудить напрямую со мной. Если у задачи есть несколько решений, объясню, чем они отличаются и сколько работы потребует каждое.</p>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact__inner">
+          <div class="contact__copy">
+            <p class="section-index">05 <span></span> Связь</p>
+            <h2 id="contact-title">Какой сайт<br />нужен вашему бизнесу?</h2>
+            <p class="contact__intro">Расскажите о бизнесе, задаче сайта и желаемой дате запуска. Если сайт уже есть, пришлите ссылку.</p>
+            <div class="contact__actions">
+              <a class="button" href="https://t.me/bkmz7692">Написать в Telegram <span aria-hidden="true">↗</span></a>
+              <p class="contact__handle">@bkmz7692</p>
+            </div>
+          </div>
+          <figure class="contact__signal" aria-hidden="true">
+            <svg viewBox="0 0 520 420" fill="none" focusable="false">
+              <g class="signal__grid">
+                <path d="M22 44V22h22m432 0h22v22M22 376v22h22m432 0h22v-22M22 210h476M276 22v376" />
+                <circle cx="276" cy="210" r="158" />
+                <circle cx="276" cy="210" r="129" stroke-dasharray="2 7" />
+                <circle cx="276" cy="210" r="102" />
+                <circle cx="276" cy="210" r="65" />
+                <path d="M276 46v13m-7-7h14m-7 309v13m-7-6h14m-174-158h14m-5-7v14m309-7h14m-7-7v14" />
+              </g>
+              <path class="signal__axis" d="M23 317h51l202-107L414 94h84" />
+              <g class="signal__terminal">
+                <circle cx="276" cy="210" r="27" />
+                <circle cx="276" cy="210" r="12" />
+                <path d="M276 204v12m-6-6h12" />
+                <path d="M498 88l6 6-6 6-6-6zM23 310v14m-7-7h14" />
+              </g>
+              <path class="signal__active" d="M23 317h51l202-107L414 94h84" pathLength="1" />
+            </svg>
+            <figcaption class="label signal__caption">Канал связи <span></span> Telegram</figcaption>
+          </figure>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <span>© 2026 Илья Коротаев</span>
-      <span class="footer__quote">TG - @bkmz7692</span>
+    <footer class="shell footer">
+      <small>© 2026 Илья Коротаев</small>
+      <a class="text-link" href="#top">Наверх <span aria-hidden="true">↑</span></a>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/main.js"></script>
+    <template id="work-template">
+      <article class="project">
+        <a class="project__preview" data-case-preview>
+          <span class="project__frame" aria-hidden="true">
+            <span class="label">Первый экран</span>
+            <span class="registration"></span>
+          </span>
+          <span class="project__image"></span>
+          <span class="project__preview-label">Открыть скриншот <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="project__body">
+          <p class="project__index label"></p>
+          <h3></h3>
+          <p class="project__description"></p>
+          <a class="text-link project__link">Открыть сайт <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </template>
+
+    <dialog class="preview-dialog" aria-labelledby="preview-title" id="case-preview">
+      <div class="preview-dialog__inner">
+        <div class="preview-dialog__bar">
+          <h2 id="preview-title">Скриншот работы</h2>
+          <form method="dialog">
+            <button type="submit" class="preview-dialog__close" aria-label="Закрыть превью" autofocus>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </div>
+        <div class="preview-dialog__media"></div>
+        <div class="preview-dialog__footer">
+          <a class="text-link">Скриншот в полном размере <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
