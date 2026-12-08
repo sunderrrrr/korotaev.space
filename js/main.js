@@ -28,22 +28,27 @@ function getWebsiteUrl(value) {
 if (workList && workTemplate) {
   const entries = typeof portfolioWorks !== "undefined" && Array.isArray(portfolioWorks) ? portfolioWorks : [];
   const cards = document.createDocumentFragment();
+  const caseFields = ["type", "task", "solution", "benefit"];
 
   for (const [index, work] of entries.entries()) {
     if (typeof work?.screenshot !== "string" || !screenshotName.test(work.screenshot) ||
       typeof work.title !== "string" || !work.title.trim() ||
-      typeof work.description !== "string" || !work.description.trim()) {
+      caseFields.some((field) => typeof work[field] !== "string" || !work[field].trim())) {
       continue;
     }
 
     const card = workTemplate.content.firstElementChild.cloneNode(true);
     const heading = card.querySelector("h3");
-    heading.id = `work-title-${index + 1}`;
+    heading.id = work.anchor ?? `work-title-${index + 1}`;
     heading.textContent = work.title;
     card.setAttribute("aria-labelledby", heading.id);
     card.dataset.case = work.screenshot;
     card.querySelector(".project__index").textContent = `Проект ${String(cards.childElementCount + 1).padStart(2, "0")}`;
-    card.querySelector(".project__description").textContent = work.description;
+    for (const field of caseFields) {
+      card.querySelector(`[data-case-field="${field}"]`).textContent = work[field];
+    }
+    const benefitTitle = card.querySelector("[data-case-benefit-title]");
+    benefitTitle.textContent = work.benefitTitle ?? benefitTitle.textContent;
 
     const preview = card.querySelector("[data-case-preview]");
     const screenshot = `assets/cases/${work.screenshot}`;
@@ -71,7 +76,7 @@ if (workList && workTemplate) {
   if (cards.childElementCount) {
     workList.append(cards);
   } else {
-    workList.textContent = "Работы пока не добавлены.";
+    workList.textContent = "Работы пока не добавлены";
   }
 }
 

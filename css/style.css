@@ -318,7 +318,7 @@ main:focus { outline: none; }
 }
 
 .hero__details p {
-  max-width: 42ch;
+  max-width: 46ch;
   color: var(--muted);
   font-size: var(--type-lead);
 }
@@ -575,7 +575,7 @@ main:focus { outline: none; }
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: center;
   min-width: 0;
   gap: clamp(20px, 4.3vw, 62px);
@@ -644,17 +644,31 @@ main:focus { outline: none; }
 }
 
 .project__body h3 {
-  margin-block: 9px 14px;
+  margin-block: 9px 8px;
   font-size: clamp(2rem, 3.8vw, 4.25rem);
   font-weight: var(--weight-heading);
   line-height: 1.04;
   letter-spacing: -0.052em;
 }
 
-.project__description {
-  max-width: 38ch;
+.project__type {
   color: var(--muted);
-  white-space: pre-line;
+  font-size: 0.9375rem;
+}
+
+.project__body h4 {
+  margin: 16px 0 5px;
+  color: var(--text);
+  line-height: 1.35;
+  font-size: 0.875rem;
+  font-weight: var(--weight-heading);
+}
+
+.project__body h4 + p {
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .project__link {
@@ -720,14 +734,13 @@ main:focus { outline: none; }
 .service__body p {
   max-width: 57ch;
   margin-top: 11px;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .service__body .service__scope {
   margin-top: 8px;
+  color: var(--muted);
 }
-
-.service__scope strong { color: var(--text); }
 
 .service__offer {
   display: grid;
@@ -747,6 +760,12 @@ main:focus { outline: none; }
   color: var(--muted);
   font: 500 var(--type-label)/1.35 var(--mono);
   letter-spacing: 0;
+}
+
+.service__price-period {
+  display: block;
+  margin-top: 2px;
+  text-align: right;
 }
 
 .service__offer .text-link {
@@ -814,6 +833,8 @@ main:focus { outline: none; }
   padding: 0 24px clamp(16px, 1.8vw, 24px) 0;
   color: var(--muted);
 }
+
+.questions details p:not(:last-child) { padding-bottom: 0.65em; }
 
 @media (hover: hover) {
   .questions summary:hover { color: var(--accent); }
@@ -975,11 +996,15 @@ main:focus { outline: none; }
 
 .about__copy { font-size: clamp(1rem, 1.2vw, 1.0625rem); }
 
+.about__copy p + p { margin-top: 0.65em; }
+
 .about__facts {
   display: grid;
-  gap: 0.3em;
-  margin: 0.9em 0 0;
+  gap: 0.45em;
+  margin: 1.05em 0 0;
   padding-inline-start: 1.2em;
+  color: var(--text);
+  font-weight: 650;
 }
 
 .about__facts li::marker { color: var(--accent); }
@@ -1012,26 +1037,36 @@ main:focus { outline: none; }
 
 .contact__actions {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 10px 16px;
+  gap: 16px 12px;
   margin-top: clamp(20px, 2.5vw, 32px);
 }
 
-.contact__call {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  column-gap: 12px;
-  margin-top: 6px;
+.contact__action {
+  display: grid;
+  gap: 6px;
 }
 
 .contact .button {
+  width: 100%;
   background: var(--ink);
   color: #f0f3ec;
 }
 
 .contact .button:hover { background: #244b34; }
+
+.contact .button--outline {
+  border: var(--rule) solid var(--accent);
+  background: transparent;
+  color: var(--ink);
+}
+
+.contact .button--outline:hover {
+  background: var(--accent);
+  color: #f0f3ec;
+}
+
 .contact :focus-visible { outline-color: var(--on-accent); }
 
 .contact__handle { color: var(--muted); font: 0.8125rem/1.5 var(--mono); }
@@ -1197,7 +1232,7 @@ html:has(.preview-dialog[open]) { overflow: hidden; }
 
 @media (min-width: 701px) and (max-width: 980px) {
   .hero__visual { width: 100%; }
-  .hero__details p { max-width: 35ch; }
+  .hero__details p { max-width: 38ch; }
   .service { column-gap: 22px; }
   .service__index { margin-top: 3px; }
 }
@@ -1252,7 +1287,6 @@ html:has(.preview-dialog[open]) { overflow: hidden; }
   }
 
   .project { gap: 19px; }
-  .project__body h3 { margin-bottom: 10px; }
   .project__link { margin-top: 8px; }
   .work__arrow { width: 48px; height: 48px; }
 
