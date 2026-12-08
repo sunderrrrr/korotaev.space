@@ -86,11 +86,27 @@ main:focus { outline: none; }
   margin-bottom: clamp(13px, 1.8vw, 24px);
 }
 
-.section-index span, .hero__caption span, .route__caption span, .signal__caption span {
+.hero__caption span, .route__caption span, .signal__caption span {
   width: 25px;
   height: var(--rule);
   background: currentColor;
   opacity: 0.55;
+}
+
+.section-track {
+  width: clamp(36px, 5vw, 64px);
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.section-track use { stroke: currentColor; stroke-width: 1; opacity: 0.34; }
+.section-track .trajectory__draw { opacity: 1; }
+.section-track circle { fill: currentColor; opacity: max(0.42, var(--trajectory, 1)); }
+
+.trajectory__draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--trajectory, 1));
 }
 
 .registration {
@@ -149,10 +165,15 @@ main:focus { outline: none; }
   transition: transform 230ms var(--ease);
 }
 
+[data-magnetic] > span {
+  translate: var(--pull-x, 0px) var(--pull-y, 0px);
+  transition: transform 230ms var(--ease), translate 270ms var(--ease);
+}
+
 @media (hover: hover) {
   .button:hover { background: #8dffbb; }
   .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
-  .button:hover span, .text-link:hover span, .project__preview:hover .project__preview-label span {
+  .button:hover span[aria-hidden], .text-link:hover span, .project__preview:hover .project__preview-label span {
     transform: translateX(3px);
   }
 }
@@ -180,20 +201,34 @@ main:focus { outline: none; }
 }
 
 .brand__mark {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  aspect-ratio: 1;
-  border: var(--rule) solid var(--accent);
-  border-radius: 50%;
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  color: var(--accent);
+  stroke: currentColor;
+  stroke-width: 1.65;
 }
 
-.brand__mark::after {
-  content: "";
-  width: 10px;
-  aspect-ratio: 1;
-  border: var(--rule) solid var(--accent);
-  border-radius: 50%;
+.brand__rim { opacity: 0.58; }
+
+.brand__orbit {
+  transform-origin: 32px 32px;
+  transition: rotate 560ms var(--ease);
+}
+
+.brand:is(:hover, :focus-visible) .brand__orbit { rotate: 24deg; }
+
+.brand__name {
+  display: grid;
+  gap: 1px;
+  line-height: 1.15;
+}
+
+.brand__domain {
+  color: var(--muted);
+  font: 500 0.675rem/1.3 var(--mono);
+  letter-spacing: 0.035em;
 }
 
 .site-nav {
@@ -225,6 +260,15 @@ main:focus { outline: none; }
   overflow: clip;
   --orbit-x: 0px;
   --orbit-y: 0px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/film-grain.png") repeat;
+  opacity: 0.12;
+  pointer-events: none;
 }
 
 .hero__layout {
@@ -309,8 +353,10 @@ main:focus { outline: none; }
   width: 100%;
   height: 100%;
   pointer-events: none;
-  translate: calc(var(--orbit-x) * -0.45) calc(var(--orbit-y) * -0.45);
 }
+
+.orbital-plate--back { translate: calc(var(--orbit-x) * -0.52) calc(var(--orbit-y) * -0.52); }
+.orbital-plate--front { translate: calc(var(--orbit-x) * -0.18) calc(var(--orbit-y) * -0.18); }
 
 .plot-rule, .plot-guide, .plot-dashed, .plot-orbit, .orbit-foreground {
   stroke-width: var(--rule);
@@ -331,17 +377,41 @@ main:focus { outline: none; }
 
 .orbit-tracer {
   stroke: var(--accent);
-  stroke-dasharray: 6 94;
-  stroke-dashoffset: 32;
-  stroke-width: 2;
+  stroke-dasharray: 15 85;
+  stroke-dashoffset: calc(95 - var(--trajectory, 1) * 67);
+  stroke-width: 1.5;
+  opacity: 0.7;
+  stroke-linecap: round;
+}
+
+.orbit-marker {
+  stroke: var(--accent);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 99.88;
+  stroke-dashoffset: 63;
+}
+
+.orbit-marker--far { stroke: #a4bbad; stroke-width: 3; stroke-dashoffset: 82; }
+
+.orbit-echo {
+  stroke: var(--accent);
+  opacity: 0;
+  transform-origin: 340px 310px;
+}
+
+.hero__craft {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  translate: var(--orbit-x) var(--orbit-y);
 }
 
 .hero__capsule {
-  position: relative;
-  width: 76%;
-  max-height: 94%;
+  height: 101%;
+  width: 87%;
   object-fit: contain;
-  translate: var(--orbit-x) var(--orbit-y);
 }
 
 .hero__caption, .route__caption, .signal__caption {
@@ -356,15 +426,20 @@ main:focus { outline: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__title { animation: title-arrival 640ms var(--ease) both; }
-  .hero__details { animation: title-arrival 680ms 100ms var(--ease) both; }
-  .hero__capsule { animation: capsule-arrival 1050ms 60ms var(--ease) both; }
-  .orbital-plate { animation: plate-arrival 1150ms var(--ease) both; }
-  .hero__visual.is-visible .orbit-tracer { animation: trace-orbit 19s 1.25s linear infinite; }
+  .hero__title { animation: title-arrival 660ms var(--ease) both; }
+  .hero__details p { animation: title-arrival 700ms 90ms var(--ease) both; }
+  .hero__actions { animation: title-arrival 700ms 160ms var(--ease) both; }
+  .hero__capsule { animation: capsule-arrival 1080ms 45ms var(--ease) both; }
+  .orbital-plate { animation: plate-arrival 1130ms 120ms var(--ease) both; }
+  .hero__craft { animation: hover-capsule 14s 1.1s ease-in-out infinite paused; }
+  .orbit-marker--near { animation: orbit-marker 23s 1.15s linear infinite paused; }
+  .orbit-marker--far { animation: orbit-marker-far 33s 1.2s linear infinite paused; }
+  .hero__visual.is-visible :is(.hero__craft, .orbit-marker) { animation-play-state: running; }
+  .orbit-echo.is-active { animation: orbit-echo 1550ms var(--ease) both; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero__capsule, .orbital-plate { transition: translate 420ms ease-out; }
+  .hero__craft, .orbital-plate { transition: translate 420ms var(--ease); }
 }
 
 @keyframes title-arrival {
@@ -373,7 +448,7 @@ main:focus { outline: none; }
 }
 
 @keyframes capsule-arrival {
-  from { transform: translateY(23px) rotate(3deg) scale(0.95); opacity: 0.76; }
+  from { transform: translateY(23px) scale(0.96); opacity: 0.76; }
   to { transform: none; opacity: 1; }
 }
 
@@ -382,10 +457,26 @@ main:focus { outline: none; }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes trace-orbit {
-  0% { stroke-dashoffset: 105; opacity: 0; }
-  8%, 90% { opacity: 1; }
+@keyframes hover-capsule {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes orbit-marker {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  7%, 93% { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes orbit-marker-far {
+  from { stroke-dashoffset: 82; }
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes orbit-echo {
+  0% { opacity: 0; scale: 0.91; }
+  24% { opacity: 0.78; }
+  100% { opacity: 0; scale: 1.22; }
 }
 
 .section {
@@ -520,7 +611,15 @@ main:focus { outline: none; }
   font-size: 0.675rem;
 }
 
-.project__frame .registration { color: #8db598; }
+.project__frame .registration {
+  color: #8db598;
+  transition: rotate 330ms var(--ease), color 220ms var(--ease);
+}
+
+.project__preview:is(:hover, :focus-visible) .registration {
+  color: #c9efcf;
+  rotate: 45deg;
+}
 
 .project__image {
   display: grid;
@@ -545,7 +644,7 @@ main:focus { outline: none; }
 
 @media (hover: hover) {
   .project__preview:hover { background-color: #223d2d; }
-  .project__preview:hover img { transform: scale(1.035); }
+  .project__preview:hover img { transform: translate(var(--preview-x, 0px), var(--preview-y, 0px)) scale(1.032); }
 }
 
 .project__body { overflow-wrap: anywhere; }
@@ -563,6 +662,15 @@ main:focus { outline: none; }
   height: 7px;
   border: var(--rule) solid currentColor;
   transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work__list--carousel .project:not([inert]) .project__index::before { animation: project-mark 420ms var(--ease) both; }
+}
+
+@keyframes project-mark {
+  from { transform: translateX(-6px) rotate(0); }
+  to { transform: rotate(45deg); }
 }
 
 .project__body h3 {
@@ -611,6 +719,25 @@ main:focus { outline: none; }
 }
 
 .service:hover .service__index, .service:focus-within .service__index { color: var(--accent); }
+
+.service__index {
+  position: relative;
+}
+
+.service__index::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: min(28px, 100%);
+  height: var(--rule);
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 270ms var(--ease);
+}
+
+.service:is(:hover, :focus-within) .service__index::after { scale: 1; }
 
 .service h3 {
   font-size: clamp(1.5rem, 3.1vw, 3rem);
@@ -678,7 +805,8 @@ main:focus { outline: none; }
 }
 
 .route__baseline { stroke: #759581; stroke-dasharray: 0.012 0.014; }
-.route__trace { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--route-progress, 1)); }
+.route__trace { stroke: var(--accent); stroke-width: 1.6; }
+.route__marker { fill: var(--accent); }
 .route__stations { stroke: #b9d1c0; stroke-width: 1.25; fill: var(--surface); }
 .route .plate-text { font-size: 14px; }
 
@@ -843,11 +971,55 @@ main:focus { outline: none; }
 .contact__handle { color: var(--muted); font: 0.8125rem/1.5 var(--mono); }
 
 .contact__signal { align-self: center; width: min(100%, 520px); margin-inline: auto; }
+.signal__diagram { position: relative; }
+.signal__antenna {
+  position: absolute;
+  inset: 3% 7% 3% 6%;
+  width: 87%;
+  height: 94%;
+  object-fit: contain;
+  pointer-events: none;
+}
 .signal__grid { stroke: #729a7e; stroke-width: var(--rule); }
-.signal__axis { stroke: #4a7457; stroke-width: var(--rule); stroke-dasharray: 4 5; }
+.signal__axis { stroke: #4a7457; stroke-width: var(--rule); stroke-dasharray: 0.017 0.018; }
+.signal__progress { stroke: #487854; stroke-width: 1.25; }
 .signal__terminal { stroke: var(--accent); stroke-width: 1.45; fill: var(--signal-paper); }
-.signal__active { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 670ms var(--ease); }
-.contact__inner:has(.button:is(:hover, :focus-visible)) .signal__active { stroke-dashoffset: 0; }
+.signal__active {
+  stroke: var(--ink);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.signal__echo {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact__inner:has(.button:is(:hover, :focus-visible)) .signal__active {
+    animation: signal-pulse 1160ms var(--ease) both;
+  }
+
+  .contact__inner:has(.button:is(:hover, :focus-visible)) .signal__echo {
+    animation: signal-echo 740ms 480ms var(--ease) both;
+  }
+}
+
+@keyframes signal-pulse {
+  0% { stroke-dasharray: 0.15 0.85; stroke-dashoffset: 0; opacity: 0; }
+  12%, 82% { opacity: 1; }
+  100% { stroke-dasharray: 0.15 0.85; stroke-dashoffset: -0.86; opacity: 0; }
+}
+
+@keyframes signal-echo {
+  0% { opacity: 0; scale: 1; }
+  18% { opacity: 0.72; }
+  100% { opacity: 0; scale: 2; }
+}
 
 .footer {
   display: flex;
@@ -860,6 +1032,7 @@ main:focus { outline: none; }
 }
 
 .footer small { font-size: inherit; }
+.footer small span { white-space: nowrap; }
 
 .preview-dialog:not([open]) { display: none; }
 
@@ -948,7 +1121,8 @@ html:has(.preview-dialog[open]) { overflow: hidden; }
   }
 
   .brand { gap: 9px; font-size: 0.9375rem; }
-  .brand__mark { width: 19px; }
+  .brand__mark { width: 25px; height: 25px; }
+  .brand__domain { font-size: 0.625rem; }
 
   .site-nav {
     grid-area: 2 / 1 / 3 / -1;
@@ -1030,11 +1204,15 @@ html:has(.preview-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__capsule, .orbital-plate { translate: none; }
+  .hero__craft, .orbital-plate, [data-magnetic] > span { translate: none; }
   .preview-dialog[open] { animation: none; }
-  .route__trace { stroke-dashoffset: 0; }
+  .trajectory__draw { stroke-dashoffset: 0; }
+  .section-track circle { opacity: 1; }
+  .orbit-tracer { stroke-dashoffset: 32; }
+  .brand:is(:hover, :focus-visible) .brand__orbit, .project__preview:is(:hover, :focus-visible) .registration { rotate: none; }
+  .contact__inner:has(.button:is(:hover, :focus-visible)) .signal__active { opacity: 1; }
   .button, .text-link, .button span, .text-link span,
   .work__arrow, .project__preview, .project__image img, .project__preview-label span,
-  .service, .signal__active { transition: none; }
+  .service, .service__index::after, .brand__orbit, .registration { transition: none; }
   .project__preview:hover img { transform: none; }
 }

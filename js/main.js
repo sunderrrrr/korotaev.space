@@ -181,75 +181,169 @@ if (workList && typeof dialog?.showModal === "function") {
 }
 
 const hero = document.querySelector("[data-hero]");
-const canTrackPointer = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const pointerMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-if (hero) {
-  const visual = hero.querySelector("[data-orbital-visual]");
-  const visibility = new IntersectionObserver(([entry]) => {
-    visual.classList.toggle("is-visible", entry.isIntersecting);
-  });
-  visibility.observe(visual);
+function trackPointer(element, xProperty, yProperty, xRange, yRange) {
+  let frame = 0;
+  let pointerX;
+  let pointerY;
 
-  let pointerFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    element.style.removeProperty(xProperty);
+    element.style.removeProperty(yProperty);
+  }
 
-  hero.addEventListener("pointermove", (event) => {
-    if (!canTrackPointer.matches || event.pointerType !== "mouse") {
-      return;
-    }
-
+  element.addEventListener("pointermove", (event) => {
+    if (!pointerMotion.matches || event.pointerType !== "mouse") return;
     pointerX = event.clientX;
     pointerY = event.clientY;
-    if (pointerFrame) return;
+    if (frame) return;
 
-    pointerFrame = requestAnimationFrame(() => {
-      pointerFrame = 0;
-      const bounds = hero.getBoundingClientRect();
-      const x = (pointerX - bounds.left) / bounds.width - 0.5;
-      const y = (pointerY - bounds.top) / bounds.height - 0.5;
-      hero.style.setProperty("--orbit-x", `${(x * 18).toFixed(2)}px`);
-      hero.style.setProperty("--orbit-y", `${(y * 14).toFixed(2)}px`);
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const bounds = element.getBoundingClientRect();
+      const x = clamp((pointerX - bounds.left) / bounds.width - 0.5, -0.5, 0.5);
+      const y = clamp((pointerY - bounds.top) / bounds.height - 0.5, -0.5, 0.5);
+      element.style.setProperty(xProperty, `${(x * xRange).toFixed(2)}px`);
+      element.style.setProperty(yProperty, `${(y * yRange).toFixed(2)}px`);
     });
   }, { passive: true });
 
-  function resetPointer() {
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame = 0;
-    hero.style.removeProperty("--orbit-x");
-    hero.style.removeProperty("--orbit-y");
-  }
-
-  hero.addEventListener("pointerleave", resetPointer);
-  canTrackPointer.addEventListener("change", resetPointer);
+  element.addEventListener("pointerleave", reset);
+  pointerMotion.addEventListener("change", reset);
 }
 
-const processSection = document.querySelector("[data-process]");
+if (hero) trackPointer(hero, "--orbit-x", "--orbit-y", 26, 18);
 
-if (processSection) {
-  let visible = false;
-  let routeFrame = 0;
+for (const button of document.querySelectorAll("[data-magnetic]")) {
+  trackPointer(button, "--pull-x", "--pull-y", 8, 6);
+}
 
-  function paintRoute() {
-    routeFrame = 0;
-    const height = document.documentElement.clientHeight;
-    const travel = (height * 0.85 - processSection.getBoundingClientRect().top) / (height * 0.8);
-    const progress = Math.max(0, Math.min(1, travel));
-    processSection.style.setProperty("--route-progress", progress.toFixed(3));
+for (const preview of document.querySelectorAll("[data-case-preview]")) {
+  trackPointer(preview, "--preview-x", "--preview-y", 10, 7);
+}
+
+const visual = document.querySelector("[data-orbital-visual]");
+if (visual) {
+  let onScreen = false;
+  function syncVisual() {
+    visual.classList.toggle("is-visible", onScreen && !document.hidden);
   }
 
-  function scheduleRoute() {
-    if (visible && !reducedMotion.matches && !routeFrame) {
-      routeFrame = requestAnimationFrame(paintRoute);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    syncVisual();
+  }).observe(visual);
+  document.addEventListener("visibilitychange", syncVisual);
+
+  const echo = visual.querySelector(".orbit-echo");
+  document.querySelector("[data-brand]").addEventListener("dblclick", () => {
+    if (!reducedMotion.matches) echo.classList.add("is-active");
+  });
+  const resetEcho = () => echo.classList.remove("is-active");
+  echo.addEventListener("animationend", resetEcho);
+  reducedMotion.addEventListener("change", resetEcho);
+}
+
+const trajectorySections = document.querySelectorAll("[data-trajectory]");
+if (trajectorySections.length) {
+  const active = new Set();
+  const values = new WeakMap();
+  const process = document.querySelector("#process");
+  const contact = document.querySelector("#contact");
+  const processLayout = process.querySelector(".process__inner");
+  const processPlate = process.querySelector(".process__plate");
+  const processGraph = process.querySelector(".route svg");
+  const tracks = new Map([...trajectorySections].map((section) => [section, section.querySelector(".section-track")]));
+  const path = document.querySelector("#project-trajectory");
+  const marker = document.querySelector("[data-trajectory-marker]");
+  const pathLength = path.getTotalLength();
+  let routeFrame = 0;
+
+  function setProgress(element, progress) {
+    const value = progress.toFixed(3);
+    if (value === values.get(element)) return false;
+    values.set(element, value);
+    element.style.setProperty("--trajectory", value);
+    return true;
+  }
+
+  function paintTrajectories() {
+    routeFrame = 0;
+    if (reducedMotion.matches || document.hidden) return;
+    const height = document.documentElement.clientHeight;
+    const remaining = document.documentElement.scrollHeight - scrollY - height;
+
+    for (const section of active) {
+      // Use the position in the grid so sticking the diagram does not freeze its progress.
+      const flowOffset = section === process
+        ? processLayout.getBoundingClientRect().top - processPlate.getBoundingClientRect().top
+        : 0;
+      const track = tracks.get(section);
+      if (track) {
+        const bounds = track.getBoundingClientRect();
+        const center = bounds.top + bounds.height / 2 + flowOffset;
+        const end = Math.max(center - remaining, 0);
+        const start = Math.max(height * 0.62, end + height * 0.42);
+        const travel = clamp((start - center) / (start - end), 0, 1);
+        setProgress(track, travel ** 3);
+      }
+
+      if (section === hero) {
+        const travel = clamp(scrollY / hero.getBoundingClientRect().height, 0, 1);
+        setProgress(hero, 0.25 + 0.75 * travel);
+      }
+
+      if (section === contact) {
+        const top = contact.getBoundingClientRect().top;
+        const start = height * 0.89;
+        const end = Math.max(top - remaining, height * 0.31);
+        setProgress(contact, clamp((start - top) / Math.max(start - end, 1), 0, 1));
+      }
+
+      if (section === process) {
+        const bounds = processGraph.getBoundingClientRect();
+        const center = bounds.top + bounds.height / 2 + flowOffset;
+        const travel = clamp((height * 0.97 - center) / (height * 0.90), 0, 1) ** 1.35;
+        if (setProgress(process, travel)) {
+          const point = path.getPointAtLength(pathLength * travel);
+          marker.setAttribute("cx", point.x.toFixed(2));
+          marker.setAttribute("cy", point.y.toFixed(2));
+        }
+      }
     }
   }
 
-  const routeVisibility = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    scheduleRoute();
+  function scheduleTrajectories() {
+    if (active.size && !reducedMotion.matches && !document.hidden && !routeFrame) {
+      routeFrame = requestAnimationFrame(paintTrajectories);
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) active.add(entry.target);
+      else active.delete(entry.target);
+    }
+    scheduleTrajectories();
   });
-  routeVisibility.observe(processSection);
-  window.addEventListener("scroll", scheduleRoute, { passive: true });
-  window.addEventListener("resize", scheduleRoute);
-  reducedMotion.addEventListener("change", scheduleRoute);
+  for (const section of trajectorySections) observer.observe(section);
+  window.addEventListener("scroll", scheduleTrajectories, { passive: true });
+  window.addEventListener("resize", scheduleTrajectories);
+  document.addEventListener("visibilitychange", scheduleTrajectories);
+
+  reducedMotion.addEventListener("change", () => {
+    values.delete(process);
+    if (reducedMotion.matches) {
+      const end = path.getPointAtLength(pathLength);
+      marker.setAttribute("cx", end.x);
+      marker.setAttribute("cy", end.y);
+    }
+    scheduleTrajectories();
+  });
+
+  scheduleTrajectories();
 }
