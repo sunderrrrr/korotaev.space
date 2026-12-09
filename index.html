@@ -46,9 +46,9 @@
       type="font/woff"
       crossorigin
     />
-    <link rel="stylesheet" href="css/style.css?v=36" />
+    <link rel="stylesheet" href="css/style.css?v=43" />
     <script src="js/works.js?v=12" defer></script>
-    <script src="js/main.js?v=22" defer></script>
+    <script src="js/main.js?v=24" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -93,12 +93,8 @@
       >
         <div class="shell hero__layout">
           <div class="hero__title">
-            <p class="label hero__role">
-              <span class="registration" aria-hidden="true"></span> Независимый
-              веб-разработчик
-            </p>
             <h1 id="hero-title" aria-label="сайт, дом бизнеса">
-              <span
+              <span class="hero__start"
                 >сайт
                 <span class="hero__arrow" aria-hidden="true">→</span></span
               >
@@ -113,60 +109,36 @@
               focusable="false"
             >
               <defs>
-                <path id="section-orbit" d="M1 12h15C28 12 30 4 43 4h19" />
+                <path
+                  id="capsule-orbit-back"
+                  d="M32 310A308 165 0 0 1 648 310"
+                  pathLength="100"
+                />
               </defs>
-              <g class="plot-rule">
-                <path
-                  d="M37 67V37h30m546 0h30v30M37 553v30h30m546 0h30v-30M340 37v546M37 310h606"
-                />
-                <path
-                  d="M329 76h22m-17 26h12m-12 26h12m-12 364h12m-12 26h12m-17 26h22M76 299v22m26-17v12m26-12v12m424-12v12m26-12v12m26-17v22"
-                />
-                <circle cx="340" cy="310" r="217" />
+              <g transform="rotate(-32 340 310)">
+                <use class="orbit-background" href="#capsule-orbit-back" />
+                <path class="orbit-ticks" d="M438 154l2-8m55 22 4-8m52 30 6-7" />
+                <use class="orbit-tail" href="#capsule-orbit-back" />
+                <use class="orbit-tail orbit-tail--near" href="#capsule-orbit-back" />
+                <use class="orbit-marker" href="#capsule-orbit-back" />
+                <ellipse class="orbit-echo" cx="340" cy="310" rx="308" ry="165" />
               </g>
-              <g class="plot-dashed">
-                <circle cx="340" cy="310" r="246" />
-                <ellipse
-                  cx="340"
-                  cy="310"
-                  rx="268"
-                  ry="118"
-                  transform="rotate(42 340 310)"
-                />
-              </g>
-              <circle class="orbit-echo" cx="340" cy="310" r="246" />
-              <ellipse
-                class="plot-orbit"
-                cx="340"
-                cy="310"
-                rx="292"
-                ry="135"
-                transform="rotate(-32 340 310)"
-              />
-              <ellipse
-                class="orbit-marker orbit-marker--far"
-                cx="340"
-                cy="310"
-                rx="268"
-                ry="118"
-                transform="rotate(42 340 310)"
-                pathLength="100"
-              />
             </svg>
             <div class="hero__craft">
-              <img
-                class="hero__capsule"
-                src="assets/capsule-1180.webp"
-                srcset="
-                  assets/capsule-660.webp   660w,
-                  assets/capsule-1180.webp 1180w
-                "
-                sizes="(max-width: 700px) min(77vw, 350px), (max-width: 1300px) 42vw, 580px"
-                width="1180"
-                height="1300"
-                fetchpriority="high"
-                alt=""
-              />
+              <div class="hero__capsule-frame">
+                <img
+                  src="assets/capsule-1180.webp"
+                  srcset="
+                    assets/capsule-660.webp   660w,
+                    assets/capsule-1180.webp 1180w
+                  "
+                  sizes="(max-width: 700px) min(76vw, 310px), min(50vw, 500px)"
+                  width="1180"
+                  height="1300"
+                  fetchpriority="high"
+                  alt=""
+                />
+              </div>
             </div>
             <svg
               class="orbital-plate orbital-plate--front"
@@ -177,28 +149,16 @@
               <defs>
                 <path
                   id="capsule-orbit"
-                  d="M48 310A292 135 0 0 0 632 310"
+                  d="M32 310A308 165 0 0 0 648 310"
                   pathLength="100"
                 />
               </defs>
               <g transform="rotate(-32 340 310)">
                 <use class="orbit-foreground" href="#capsule-orbit" />
                 <use class="orbit-tracer" href="#capsule-orbit" />
-                <use
-                  class="orbit-marker orbit-marker--near"
-                  href="#capsule-orbit"
-                />
-              </g>
-              <g class="plot-guide">
-                <path
-                  d="M649 104h-42l-40 48m-515 333h52l28-39M52 479v12m-6-6h12m591-387v12m-6-6h12"
-                />
-                <circle cx="567" cy="152" r="3" />
-                <circle cx="132" cy="446" r="3" />
-              </g>
-              <g class="plate-text">
-                <text x="649" y="91" text-anchor="end">01 / КАПСУЛА</text>
-                <text x="46" y="510">02 / ТРАЕКТОРИЯ</text>
+                <use class="orbit-tail" href="#capsule-orbit" />
+                <use class="orbit-tail orbit-tail--near" href="#capsule-orbit" />
+                <use class="orbit-marker" href="#capsule-orbit" />
               </g>
             </svg>
           </figure>
@@ -234,28 +194,10 @@
         class="section work"
         id="work"
         aria-labelledby="work-title"
-        data-trajectory
       >
         <div class="shell">
           <div class="section-head work__heading">
-            <div>
-              <p class="section-index">
-                01
-                <svg
-                  class="section-track"
-                  viewBox="0 0 64 16"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="#section-orbit" />
-                  <use class="trajectory__draw" href="#section-orbit" />
-                  <circle cx="62" cy="4" r="1.5" />
-                </svg>
-                Портфолио
-              </p>
-              <h2 id="work-title">Коммерческие проекты</h2>
-            </div>
+            <h2 id="work-title">Коммерческие проекты</h2>
             <div class="work__controls" hidden>
               <span
                 class="work__position"
@@ -300,27 +242,9 @@
         class="shell section services"
         id="services"
         aria-labelledby="terms"
-        data-trajectory
       >
         <div class="section-head services__heading">
-          <div>
-            <p class="section-index">
-              02
-              <svg
-                class="section-track"
-                viewBox="0 0 64 16"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="#section-orbit" />
-                <use class="trajectory__draw" href="#section-orbit" />
-                <circle cx="62" cy="4" r="1.5" />
-              </svg>
-              Разработка
-            </p>
-            <h2 id="terms">Услуги и стоимость</h2>
-          </div>
+          <h2 id="terms">Услуги и стоимость</h2>
           <p class="section-intro">
             Стоимость зависит от объёма и сложности проекта. Состав работ, сроки
             и итоговую цену согласовываем до начала разработки
@@ -419,21 +343,6 @@
         <div class="shell process__inner">
           <div class="process__plate">
             <div class="section-head">
-              <p class="section-index">
-                03
-                <svg
-                  class="section-track"
-                  viewBox="0 0 64 16"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="#section-orbit" />
-                  <use class="trajectory__draw" href="#section-orbit" />
-                  <circle cx="62" cy="4" r="1.5" />
-                </svg>
-                Процесс
-              </p>
               <h2 id="process-title">Как я веду<br />проект</h2>
               <p class="section-intro">
                 Работаю по понятным этапам. Вы знаете, что происходит с
@@ -541,7 +450,6 @@
         class="shell section about"
         id="about"
         aria-labelledby="about-title"
-        data-trajectory
       >
         <figure class="about__portrait">
           <div class="about__image">
@@ -556,21 +464,6 @@
           </div>
         </figure>
         <div class="about__body">
-          <p class="section-index">
-            04
-            <svg
-              class="section-track"
-              viewBox="0 0 64 16"
-              fill="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href="#section-orbit" />
-              <use class="trajectory__draw" href="#section-orbit" />
-              <circle cx="62" cy="4" r="1.5" />
-            </svg>
-            Обо мне
-          </p>
           <h2 id="about-title">Илья Коротаев</h2>
           <div class="about__copy">
             <p>
@@ -597,25 +490,9 @@
         class="section questions"
         id="questions"
         aria-labelledby="questions-title"
-        data-trajectory
       >
         <div class="shell questions__inner">
           <div class="questions__heading">
-            <p class="section-index">
-              05
-              <svg
-                class="section-track"
-                viewBox="0 0 64 16"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="#section-orbit" />
-                <use class="trajectory__draw" href="#section-orbit" />
-                <circle cx="62" cy="4" r="1.5" />
-              </svg>
-              Вопросы
-            </p>
             <h2 id="questions-title">Перед началом</h2>
             <p class="section-intro questions__subtitle">
               Здесь я отвечаю на вопросы о сроках, правках и том, что вы
@@ -712,21 +589,6 @@
       >
         <div class="shell contact__inner">
           <div class="contact__copy">
-            <p class="section-index">
-              06
-              <svg
-                class="section-track"
-                viewBox="0 0 64 16"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="#section-orbit" />
-                <use class="trajectory__draw" href="#section-orbit" />
-                <circle cx="62" cy="4" r="1.5" />
-              </svg>
-              Связь
-            </p>
             <h2 id="contact-title">Готовы к запуску?</h2>
             <p class="contact__intro">
               Расскажите, чем занимается ваш бизнес, Обусудим задачу, подберем
@@ -795,10 +657,6 @@
                   <path d="M24 307v14m-7-7h14" />
                 </g>
                 <path class="signal__wave" d="M146 51A31 31 0 0 1 159 23" />
-                <path
-                  class="signal__wave signal__wave--second"
-                  d="M146 51A31 31 0 0 1 159 23"
-                />
               </svg>
               <img
                 class="signal__antenna"

@@ -340,7 +340,9 @@ if (trajectorySections.length) {
   const processLayout = process.querySelector(".process__inner");
   const processPlate = process.querySelector(".process__plate");
   const processGraph = process.querySelector(".route svg");
-  const tracks = new Map([...trajectorySections].map((section) => [section, section.querySelector(".section-track")]));
+  const phases = process.querySelectorAll(".process__list > li");
+  // X coordinates of the four stations on the route SVG.
+  const phaseStarts = [54, 204, 349, 469];
   const path = document.querySelector("#project-trajectory");
   const trace = path.parentElement;
   const marker = document.querySelector("[data-trajectory-marker]");
@@ -348,12 +350,8 @@ if (trajectorySections.length) {
   trace.setAttribute("stroke-dasharray", pathLength);
   trace.setAttribute("stroke-dashoffset", pathLength);
   let routeProgress;
-  let signalOnScreen = false;
+  let currentPhase;
   let routeFrame = 0;
-
-  function syncSignal() {
-    signal.classList.toggle("is-visible", signalOnScreen && !document.hidden);
-  }
 
   function setProgress(element, progress) {
     const value = progress.toFixed(3);
@@ -370,20 +368,6 @@ if (trajectorySections.length) {
     const remaining = document.documentElement.scrollHeight - scrollY - height;
 
     for (const section of active) {
-      // Use the position in the grid so sticking the diagram does not freeze its progress.
-      const flowOffset = section === process
-        ? processLayout.getBoundingClientRect().top - processPlate.getBoundingClientRect().top
-        : 0;
-      const track = tracks.get(section);
-      if (track) {
-        const bounds = track.getBoundingClientRect();
-        const center = bounds.top + bounds.height / 2 + flowOffset;
-        const end = Math.max(center - remaining, 0);
-        const start = Math.max(height * 0.62, end + height * 0.42);
-        const travel = clamp((start - center) / (start - end), 0, 1);
-        setProgress(track, travel);
-      }
-
       if (section === hero) {
         const travel = clamp(scrollY / hero.getBoundingClientRect().height, 0, 1);
         setProgress(hero, 0.25 + 0.75 * travel);
@@ -397,6 +381,8 @@ if (trajectorySections.length) {
       }
 
       if (section === process) {
+        // Use the position in the grid so sticking the diagram does not freeze its progress.
+        const flowOffset = processLayout.getBoundingClientRect().top - processPlate.getBoundingClientRect().top;
         const bounds = processGraph.getBoundingClientRect();
         const center = bounds.top + bounds.height / 2 + flowOffset;
         const travel = clamp((height * 0.97 - center) / (height * 0.90), 0, 1);
@@ -407,6 +393,13 @@ if (trajectorySections.length) {
           const point = path.getPointAtLength(distance);
           marker.setAttribute("cx", point.x.toFixed(2));
           marker.setAttribute("cy", point.y.toFixed(2));
+
+          const nextPhase = phases[phaseStarts.findLastIndex((start) => point.x + 0.5 >= start)];
+          if (currentPhase !== nextPhase) {
+            currentPhase?.classList.remove("is-current");
+            nextPhase?.classList.add("is-current");
+            currentPhase = nextPhase;
+          }
         }
       }
     }
@@ -420,26 +413,25 @@ if (trajectorySections.length) {
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.target === signal) {
-        signalOnScreen = entry.isIntersecting;
-        syncSignal();
-        continue;
-      }
       if (entry.isIntersecting) active.add(entry.target);
       else active.delete(entry.target);
     }
     scheduleTrajectories();
   });
   for (const section of trajectorySections) observer.observe(section);
-  observer.observe(signal);
+  const signalThreshold = 0.3;
+  new IntersectionObserver(([entry]) => {
+    signal.classList.toggle("is-visible", entry.intersectionRatio >= signalThreshold);
+  }, { threshold: signalThreshold }).observe(signal);
   window.addEventListener("scroll", scheduleTrajectories, { passive: true });
   window.addEventListener("resize", scheduleTrajectories);
-  document.addEventListener("visibilitychange", syncSignal);
   document.addEventListener("visibilitychange", scheduleTrajectories);
 
   reducedMotion.addEventListener("change", () => {
     routeProgress = undefined;
     if (reducedMotion.matches) {
+      currentPhase?.classList.remove("is-current");
+      currentPhase = undefined;
       const end = path.getPointAtLength(pathLength);
       marker.setAttribute("cx", end.x);
       marker.setAttribute("cy", end.y);
