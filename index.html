@@ -46,9 +46,9 @@
       type="font/woff"
       crossorigin
     />
-    <link rel="stylesheet" href="css/style.css?v=33" />
+    <link rel="stylesheet" href="css/style.css?v=34" />
     <script src="js/works.js?v=12" defer></script>
-    <script src="js/main.js?v=21" defer></script>
+    <script src="js/main.js?v=22" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -442,12 +442,6 @@
             </div>
             <figure class="route" aria-hidden="true">
               <svg viewBox="0 0 520 282" focusable="false" fill="none">
-                <defs>
-                  <path
-                    id="project-trajectory"
-                    d="M54 227C128 227 126 130 204 130C270 130 279 209 349 183C406 162 429 91 469 58"
-                  />
-                </defs>
                 <g class="plot-rule">
                   <path
                     d="M24 45V23h22m428 0h22v22M24 237v22h22m428 0h22v-22M54 23v236m150-236v236m145-236v236m120-236v236M24 58h472M24 130h472M24 183h472M24 227h472"
@@ -457,10 +451,12 @@
                   />
                 </g>
                 <use href="#project-trajectory" class="route__baseline" />
-                <use
-                  href="#project-trajectory"
-                  class="route__trace trajectory__draw"
-                />
+                <g class="route__trace" stroke-dasharray="700" stroke-dashoffset="700">
+                  <path
+                    id="project-trajectory"
+                    d="M54 227C128 227 126 130 204 130C270 130 279 209 349 183C406 162 429 91 469 58"
+                  />
+                </g>
                 <g class="route__stations">
                   <path
                     d="M54 218l9 9-9 9-9-9zM195 121h18v18h-18zM340 183h18m-9-9v18"

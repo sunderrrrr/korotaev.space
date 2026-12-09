@@ -342,9 +342,12 @@ if (trajectorySections.length) {
   const processGraph = process.querySelector(".route svg");
   const tracks = new Map([...trajectorySections].map((section) => [section, section.querySelector(".section-track")]));
   const path = document.querySelector("#project-trajectory");
+  const trace = path.parentElement;
   const marker = document.querySelector("[data-trajectory-marker]");
   const pathLength = path.getTotalLength();
-  processGraph.style.setProperty("--route-length", pathLength);
+  trace.setAttribute("stroke-dasharray", pathLength);
+  trace.setAttribute("stroke-dashoffset", pathLength);
+  let routeProgress;
   let signalOnScreen = false;
   let routeFrame = 0;
 
@@ -397,8 +400,11 @@ if (trajectorySections.length) {
         const bounds = processGraph.getBoundingClientRect();
         const center = bounds.top + bounds.height / 2 + flowOffset;
         const travel = clamp((height * 0.97 - center) / (height * 0.90), 0, 1);
-        if (setProgress(process, travel)) {
-          const point = path.getPointAtLength(pathLength * travel);
+        if (travel !== routeProgress) {
+          routeProgress = travel;
+          const distance = pathLength * travel;
+          trace.setAttribute("stroke-dashoffset", pathLength - distance);
+          const point = path.getPointAtLength(distance);
           marker.setAttribute("cx", point.x.toFixed(2));
           marker.setAttribute("cy", point.y.toFixed(2));
         }
@@ -432,7 +438,7 @@ if (trajectorySections.length) {
   document.addEventListener("visibilitychange", scheduleTrajectories);
 
   reducedMotion.addEventListener("change", () => {
-    values.delete(process);
+    routeProgress = undefined;
     if (reducedMotion.matches) {
       const end = path.getPointAtLength(pathLength);
       marker.setAttribute("cx", end.x);
