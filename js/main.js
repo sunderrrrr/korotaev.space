@@ -344,6 +344,7 @@ if (trajectorySections.length) {
   const path = document.querySelector("#project-trajectory");
   const marker = document.querySelector("[data-trajectory-marker]");
   const pathLength = path.getTotalLength();
+  processGraph.style.setProperty("--route-length", pathLength);
   let signalOnScreen = false;
   let routeFrame = 0;
 
@@ -377,7 +378,7 @@ if (trajectorySections.length) {
         const end = Math.max(center - remaining, 0);
         const start = Math.max(height * 0.62, end + height * 0.42);
         const travel = clamp((start - center) / (start - end), 0, 1);
-        setProgress(track, travel ** 3);
+        setProgress(track, travel);
       }
 
       if (section === hero) {
@@ -395,7 +396,7 @@ if (trajectorySections.length) {
       if (section === process) {
         const bounds = processGraph.getBoundingClientRect();
         const center = bounds.top + bounds.height / 2 + flowOffset;
-        const travel = clamp((height * 0.97 - center) / (height * 0.90), 0, 1) ** 1.35;
+        const travel = clamp((height * 0.97 - center) / (height * 0.90), 0, 1);
         if (setProgress(process, travel)) {
           const point = path.getPointAtLength(pathLength * travel);
           marker.setAttribute("cx", point.x.toFixed(2));
