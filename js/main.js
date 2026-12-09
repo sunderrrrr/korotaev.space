@@ -262,6 +262,43 @@ for (const question of document.querySelectorAll(".questions details")) {
   reducedMotion.addEventListener("change", settleQuestion);
 }
 
+if ("IntersectionObserver" in window) {
+  const entryInset = 64;
+  const entryObserver = new IntersectionObserver((entries, observer) => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      const element = entry.target;
+      observer.unobserve(element);
+      element.classList.remove("will-enter");
+      if (reducedMotion.matches || document.hidden || element.matches(":focus-within")) continue;
+
+      element.style.setProperty("--enter-delay", `${Math.min(order, 3) * 44}ms`);
+      element.classList.add("is-entering");
+      order += 1;
+    }
+  }, { rootMargin: `0px 0px -${entryInset}px` });
+
+  // Content already in view stays visible on reload, including when opening a section link.
+  const entryLine = document.documentElement.clientHeight - entryInset;
+  const upcoming = [...document.querySelectorAll("[data-enter]")]
+    .filter((element) => element.getBoundingClientRect().top >= entryLine);
+  for (const element of upcoming) {
+    element.classList.add("will-enter");
+    entryObserver.observe(element);
+  }
+
+  function clearEntryMotion(event) {
+    if (event.animationName !== "content-arrival") return;
+    event.target.classList.remove("is-entering");
+    event.target.style.removeProperty("--enter-delay");
+  }
+
+  document.addEventListener("animationend", clearEntryMotion);
+  document.addEventListener("animationcancel", clearEntryMotion);
+}
+
 const hero = document.querySelector("[data-hero]");
 const pointerMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -340,18 +377,97 @@ if (trajectorySections.length) {
   const processLayout = process.querySelector(".process__inner");
   const processPlate = process.querySelector(".process__plate");
   const processGraph = process.querySelector(".route svg");
-  const phases = process.querySelectorAll(".process__list > li");
-  // X coordinates of the four stations on the route SVG.
-  const phaseStarts = [54, 204, 349, 469];
+  const processList = process.querySelector(".process__list");
+  const phases = [...processList.children];
+  const stackedProcess = matchMedia("(max-width: 900px)");
   const path = document.querySelector("#project-trajectory");
   const trace = path.parentElement;
   const marker = document.querySelector("[data-trajectory-marker]");
   const pathLength = path.getTotalLength();
+  const phaseStops = [0, ...[204, 349].map((stationX) => {
+    // The path moves monotonically to the right, so find each station by its X coordinate.
+    let start = 0;
+    let end = pathLength;
+    while (end - start > 0.05) {
+      const midpoint = (start + end) / 2;
+      if (path.getPointAtLength(midpoint).x < stationX) start = midpoint;
+      else end = midpoint;
+    }
+    return end / pathLength;
+  }), 1];
   trace.setAttribute("stroke-dasharray", pathLength);
   trace.setAttribute("stroke-dashoffset", pathLength);
   let routeProgress;
+  let routeTarget;
+  let routeTime;
   let currentPhase;
   let routeFrame = 0;
+  let routeMotionFrame = 0;
+
+  function positionPhaseIndicator() {
+    if (!currentPhase) return;
+    processList.style.setProperty("--phase-top", `${currentPhase.offsetTop}px`);
+    processList.style.setProperty("--phase-scale", currentPhase.offsetHeight / 100);
+  }
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(positionPhaseIndicator).observe(processList);
+  }
+
+  function getRouteTarget(viewportHeight) {
+    if (stackedProcess.matches) {
+      const cue = viewportHeight * 0.44;
+      const listTop = processList.getBoundingClientRect().top;
+      const rowTops = phases.map((row) => listTop + row.offsetTop);
+      const next = rowTops.findIndex((top) => top > cue);
+      if (next === 0) return 0;
+      if (next === -1) return 1;
+      const start = next - 1;
+      const progressBetweenRows = (cue - rowTops[start]) / (rowTops[next] - rowTops[start]);
+      return phaseStops[start] + progressBetweenRows * (phaseStops[next] - phaseStops[start]);
+    }
+
+    // Use the position in the grid so sticking the diagram does not freeze its progress.
+    const flowOffset = processLayout.getBoundingClientRect().top - processPlate.getBoundingClientRect().top;
+    const bounds = processGraph.getBoundingClientRect();
+    const center = bounds.top + bounds.height / 2 + flowOffset;
+    return clamp((viewportHeight * 0.97 - center) / (viewportHeight * 0.90), 0, 1);
+  }
+
+  function paintRoute(time) {
+    routeMotionFrame = 0;
+    if (!active.has(process) || reducedMotion.matches || document.hidden) {
+      routeTime = undefined;
+      return;
+    }
+
+    const elapsed = routeTime === undefined ? 1000 / 60 : Math.min(time - routeTime, 50);
+    const progressGap = routeTarget - routeProgress;
+    routeProgress = routeProgress === undefined || Math.abs(progressGap) < 0.001
+      ? routeTarget
+      : routeProgress + progressGap * (1 - Math.exp(-elapsed / 85));
+
+    const distance = pathLength * routeProgress;
+    const point = path.getPointAtLength(distance);
+    trace.setAttribute("stroke-dashoffset", pathLength - distance);
+    marker.setAttribute("cx", point.x.toFixed(2));
+    marker.setAttribute("cy", point.y.toFixed(2));
+
+    const nextPhase = phases[phaseStops.findLastIndex((stop) => routeProgress + 0.0015 >= stop)];
+    if (currentPhase !== nextPhase) {
+      currentPhase?.classList.remove("is-current");
+      currentPhase = nextPhase;
+      positionPhaseIndicator();
+      currentPhase?.classList.add("is-current");
+    }
+
+    if (routeProgress === routeTarget) {
+      routeTime = undefined;
+    } else {
+      routeTime = time;
+      routeMotionFrame = requestAnimationFrame(paintRoute);
+    }
+  }
 
   function setProgress(element, progress) {
     const value = progress.toFixed(3);
@@ -381,25 +497,9 @@ if (trajectorySections.length) {
       }
 
       if (section === process) {
-        // Use the position in the grid so sticking the diagram does not freeze its progress.
-        const flowOffset = processLayout.getBoundingClientRect().top - processPlate.getBoundingClientRect().top;
-        const bounds = processGraph.getBoundingClientRect();
-        const center = bounds.top + bounds.height / 2 + flowOffset;
-        const travel = clamp((height * 0.97 - center) / (height * 0.90), 0, 1);
-        if (travel !== routeProgress) {
-          routeProgress = travel;
-          const distance = pathLength * travel;
-          trace.setAttribute("stroke-dashoffset", pathLength - distance);
-          const point = path.getPointAtLength(distance);
-          marker.setAttribute("cx", point.x.toFixed(2));
-          marker.setAttribute("cy", point.y.toFixed(2));
-
-          const nextPhase = phases[phaseStarts.findLastIndex((start) => point.x + 0.5 >= start)];
-          if (currentPhase !== nextPhase) {
-            currentPhase?.classList.remove("is-current");
-            nextPhase?.classList.add("is-current");
-            currentPhase = nextPhase;
-          }
+        routeTarget = getRouteTarget(height);
+        if (routeTarget !== routeProgress && !routeMotionFrame) {
+          routeMotionFrame = requestAnimationFrame(paintRoute);
         }
       }
     }

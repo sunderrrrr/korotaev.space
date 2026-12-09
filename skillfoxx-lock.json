@@ -1,0 +1,102 @@
+{
+  "entries": {
+    "skills/taste-skill": {
+      "agents": [
+        "cursor"
+      ],
+      "cliVersion": "0.4.0",
+      "commitSha": "c184364c58658b2f131b4ae8bd3d206cabb3deee",
+      "contentDigest": "sha256:cdeda25de27732fd5f80f43ab3a3368fed42749bd366b523c031fe91c194b8e9",
+      "installedAt": "2026-12-09T21:58:34.630Z",
+      "items": [
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/design-taste-frontend"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/design-taste-frontend-v1"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/gpt-taste"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/image-to-code"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/redesign-existing-projects"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/high-end-visual-design"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/full-output-enforcement"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/minimalist-ui"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/industrial-brutalist-ui"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/stitch-design-taste"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/imagegen-frontend-web"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/imagegen-frontend-mobile"
+        },
+        {
+          "agent": "*",
+          "kind": "skill",
+          "link": "canonical",
+          "path": ".agents/skills/brandkit"
+        }
+      ],
+      "recipeHash": "sha256:dc23696ecc1f21522158cc8e60ce5e8dd2769c9c8ecc22fdac10b4ef13c37cd0",
+      "risk": "low",
+      "scope": "project",
+      "section": "skills",
+      "slug": "taste-skill",
+      "status": "review",
+      "updatedAt": "2026-12-09T21:58:34.630Z",
+      "vars": []
+    }
+  },
+  "lockfileVersion": 1
+}

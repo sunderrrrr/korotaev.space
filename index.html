@@ -46,9 +46,9 @@
       type="font/woff"
       crossorigin
     />
-    <link rel="stylesheet" href="css/style.css?v=43" />
+    <link rel="stylesheet" href="css/style.css?v=52" />
     <script src="js/works.js?v=12" defer></script>
-    <script src="js/main.js?v=24" defer></script>
+    <script src="js/main.js?v=26" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -92,15 +92,11 @@
         data-trajectory
       >
         <div class="shell hero__layout">
-          <div class="hero__title">
-            <h1 id="hero-title" aria-label="сайт, дом бизнеса">
-              <span class="hero__start"
-                >сайт
-                <span class="hero__arrow" aria-hidden="true">→</span></span
-              >
-              <span class="hero__accent">дом бизнеса</span>
-            </h1>
-          </div>
+          <h1 class="hero__title" id="hero-title" aria-label="сайт, дом бизнеса">
+            <span class="hero__start">сайт</span>
+            <span class="hero__arrow" aria-hidden="true"></span>
+            <span class="hero__accent">дом бизнеса</span>
+          </h1>
           <figure class="hero__visual" aria-hidden="true" data-orbital-visual>
             <svg
               class="orbital-plate orbital-plate--back"
@@ -152,13 +148,31 @@
                   d="M32 310A308 165 0 0 0 648 310"
                   pathLength="100"
                 />
+                <linearGradient
+                  id="capsule-orbit-fade"
+                  gradientUnits="userSpaceOnUse"
+                  x1="500"
+                  y1="0"
+                  x2="602"
+                  y2="0"
+                >
+                  <stop stop-color="#fff" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <mask id="capsule-orbit-occlusion" maskUnits="userSpaceOnUse"
+                  x="0" y="0" width="680" height="620"
+                >
+                  <rect width="680" height="620" fill="url(#capsule-orbit-fade)" />
+                </mask>
               </defs>
               <g transform="rotate(-32 340 310)">
-                <use class="orbit-foreground" href="#capsule-orbit" />
-                <use class="orbit-tracer" href="#capsule-orbit" />
-                <use class="orbit-tail" href="#capsule-orbit" />
-                <use class="orbit-tail orbit-tail--near" href="#capsule-orbit" />
-                <use class="orbit-marker" href="#capsule-orbit" />
+                <g mask="url(#capsule-orbit-occlusion)">
+                  <use class="orbit-foreground" href="#capsule-orbit" />
+                  <use class="orbit-tracer" href="#capsule-orbit" />
+                  <use class="orbit-tail" href="#capsule-orbit" />
+                  <use class="orbit-tail orbit-tail--near" href="#capsule-orbit" />
+                  <use class="orbit-marker" href="#capsule-orbit" />
+                </g>
               </g>
             </svg>
           </figure>
@@ -196,7 +210,7 @@
         aria-labelledby="work-title"
       >
         <div class="shell">
-          <div class="section-head work__heading">
+          <div class="section-head work__heading" data-enter="heading">
             <h2 id="work-title">Коммерческие проекты</h2>
             <div class="work__controls" hidden>
               <span
@@ -224,9 +238,10 @@
               </button>
             </div>
           </div>
-          <div class="work__list" id="work-list"></div>
+          <div class="work__list" id="work-list" data-enter="visual"></div>
           <a
             class="text-link work__contact"
+            data-enter="row"
             href="#contact"
             data-goal="case_contact"
             data-context="portfolio"
@@ -243,7 +258,7 @@
         id="services"
         aria-labelledby="terms"
       >
-        <div class="section-head services__heading">
+        <div class="section-head services__heading" data-enter="heading">
           <h2 id="terms">Услуги и стоимость</h2>
           <p class="section-intro">
             Стоимость зависит от объёма и сложности проекта. Состав работ, сроки
@@ -251,7 +266,7 @@
           </p>
         </div>
         <div class="services__list">
-          <article class="service">
+          <article class="service" data-enter="row">
             <span class="service__index" aria-hidden="true">01</span>
             <div class="service__body">
               <h3>Лендинг</h3>
@@ -278,7 +293,7 @@
               >
             </div>
           </article>
-          <article class="service">
+          <article class="service" data-enter="row">
             <span class="service__index" aria-hidden="true">02</span>
             <div class="service__body">
               <h3>Многостраничный сайт</h3>
@@ -303,7 +318,7 @@
               >
             </div>
           </article>
-          <article class="service">
+          <article class="service" data-enter="row">
             <span class="service__index" aria-hidden="true">03</span>
             <div class="service__body">
               <h3>Сопровождение сайта</h3>
@@ -342,14 +357,14 @@
       >
         <div class="shell process__inner">
           <div class="process__plate">
-            <div class="section-head">
+            <div class="section-head" data-enter="heading">
               <h2 id="process-title">Как я веду<br />проект</h2>
               <p class="section-intro">
                 Работаю по понятным этапам. Вы знаете, что происходит с
                 проектом, и можете влиять на результат до его публикации
               </p>
             </div>
-            <figure class="route" aria-hidden="true">
+            <figure class="route" aria-hidden="true" data-enter="visual">
               <svg viewBox="0 0 520 282" focusable="false" fill="none">
                 <g class="plot-rule">
                   <path
@@ -397,7 +412,7 @@
             </figure>
           </div>
           <ol class="process__list" role="list">
-            <li>
+            <li data-enter="row">
               <span class="phase__index phase__index--brief" aria-hidden="true"
                 >01</span
               >
@@ -407,7 +422,7 @@
                 подходящий формат. Согласовываем стоимость, объём работ и сроки
               </p>
             </li>
-            <li>
+            <li data-enter="row">
               <span
                 class="phase__index phase__index--structure"
                 aria-hidden="true"
@@ -419,7 +434,7 @@
                 бизнесом до обращения. Согласовываю с вами структуру и материалы
               </p>
             </li>
-            <li>
+            <li data-enter="row">
               <span class="phase__index phase__index--build" aria-hidden="true"
                 >03</span
               >
@@ -431,7 +446,7 @@
                 использования
               </p>
             </li>
-            <li>
+            <li data-enter="row">
               <span class="phase__index phase__index--launch" aria-hidden="true"
                 >04</span
               >
@@ -451,7 +466,7 @@
         id="about"
         aria-labelledby="about-title"
       >
-        <figure class="about__portrait">
+        <figure class="about__portrait" data-enter="visual">
           <div class="about__image">
             <img
               src="assets/ilya.png"
@@ -463,7 +478,7 @@
             />
           </div>
         </figure>
-        <div class="about__body">
+        <div class="about__body" data-enter="heading">
           <h2 id="about-title">Илья Коротаев</h2>
           <div class="about__copy">
             <p>
@@ -492,7 +507,7 @@
         aria-labelledby="questions-title"
       >
         <div class="shell questions__inner">
-          <div class="questions__heading">
+          <div class="questions__heading" data-enter="heading">
             <h2 id="questions-title">Перед началом</h2>
             <p class="section-intro questions__subtitle">
               Здесь я отвечаю на вопросы о сроках, правках и том, что вы
@@ -500,7 +515,7 @@
             </p>
           </div>
           <div class="questions__list">
-            <details>
+            <details data-enter="row">
               <summary>Сколько стоит разработка сайта?</summary>
               <p>
                 Стоимость начинается с 20&nbsp;000&nbsp;₽ за лендинг и с
@@ -508,7 +523,7 @@
                 вы получите смету с перечнем работ и итоговой ценой.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>Сколько времени занимает разработка?</summary>
               <p>
                 Срок зависит от объёма сайта, сложности дизайна, готовности
@@ -516,7 +531,7 @@
                 определённой дате, обсудим её при первом разговоре.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>Кто готовит тексты и фотографии?</summary>
               <p>
                 Я помогаю подготовить структуру и тексты для сайта на основе
@@ -525,7 +540,7 @@
                 не хватает, обсудим возможные решения перед началом разработки.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>Как согласовываются правки?</summary>
               <p>
                 Вы сможете предложить правки, когда я покажу структуру или
@@ -533,7 +548,7 @@
                 заранее.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>
                 Будет ли мой сайт появляться в Яндексе и Google?
               </summary>
@@ -544,7 +559,7 @@
                 отдельными задачами.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>Смогу ли я самостоятельно обновлять сайт?</summary>
               <p>
                 При обсуждении проекта скажите, какие материалы хотите обновлять
@@ -553,7 +568,7 @@
                 управления, передам доступ к ней и инструкцию.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>
                 Кто занимается доменом, хостингом и публикацией?
               </summary>
@@ -564,7 +579,7 @@
                 опубликую сайт и передам вам доступы.
               </p>
             </details>
-            <details>
+            <details data-enter="row">
               <summary>Что происходит после запуска сайта?</summary>
               <p>
                 После запуска я передам исходный код и файлы сайта. Их можно
@@ -588,7 +603,7 @@
         data-trajectory
       >
         <div class="shell contact__inner">
-          <div class="contact__copy">
+          <div class="contact__copy" data-enter="heading">
             <h2 id="contact-title">Готовы к запуску?</h2>
             <p class="contact__intro">
               Расскажите, чем занимается ваш бизнес, Обусудим задачу, подберем
@@ -626,7 +641,7 @@
               </div>
             </div>
           </div>
-          <figure class="contact__signal" aria-hidden="true">
+          <figure class="contact__signal" aria-hidden="true" data-enter="visual">
             <div class="signal__diagram">
               <svg viewBox="0 0 520 420" fill="none" focusable="false">
                 <defs>
@@ -676,7 +691,7 @@
       </section>
     </main>
 
-    <footer class="shell footer">
+    <footer class="shell footer" data-enter="row">
       <small>© 2026 Илья Коротаев <span>· korotaev.space</span></small>
       <a class="text-link" href="#top"
         >Наверх <span aria-hidden="true">↑</span></a

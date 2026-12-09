@@ -1,0 +1,11 @@
+{
+  "entry": "skills/taste-skill",
+  "commitSha": "c184364c58658b2f131b4ae8bd3d206cabb3deee",
+  "contentDigest": "sha256:cdeda25de27732fd5f80f43ab3a3368fed42749bd366b523c031fe91c194b8e9",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha": "d983bbcf040b6f433c624ce2212a2c044ad2da3c"
+    }
+  ]
+}
