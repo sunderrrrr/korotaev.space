@@ -163,6 +163,17 @@ main:focus { outline: none; }
   transition: background-color 200ms var(--ease);
 }
 
+.button--outline {
+  border: var(--rule) solid var(--accent);
+  background: transparent;
+  color: inherit;
+}
+
+.button--outline:hover {
+  background: var(--accent);
+  color: var(--outline-hover-text, var(--on-accent));
+}
+
 .text-link {
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -180,7 +191,7 @@ main:focus { outline: none; }
 }
 
 @media (hover: hover) {
-  .button:hover { background: #8dffbb; }
+  .button:not(.button--outline):hover { background: #8dffbb; }
   .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
   .button:hover span[aria-hidden], .text-link:hover span {
     transform: translateX(3px);
@@ -1022,6 +1033,7 @@ main:focus { outline: none; }
   --muted: #294d37;
   --line: #6d9477;
   --accent: #17482c;
+  --outline-hover-text: var(--text);
   position: relative;
   overflow: hidden;
   overflow: clip;
@@ -1057,24 +1069,14 @@ main:focus { outline: none; }
   gap: 6px;
 }
 
-.contact .button {
-  width: 100%;
+.contact .button { width: 100%; }
+
+.contact .button:not(.button--outline) {
   background: var(--ink);
   color: #f0f3ec;
 }
 
-.contact .button:hover { background: #244b34; }
-
-.contact .button--outline {
-  border: var(--rule) solid var(--accent);
-  background: transparent;
-  color: var(--ink);
-}
-
-.contact .button--outline:hover {
-  background: var(--accent);
-  color: #f0f3ec;
-}
+.contact .button:not(.button--outline):hover { background: #244b34; }
 
 .contact :focus-visible { outline-color: var(--on-accent); }
 
