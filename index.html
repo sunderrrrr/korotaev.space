@@ -46,9 +46,9 @@
       type="font/woff"
       crossorigin
     />
-    <link rel="stylesheet" href="css/style.css?v=52" />
+    <link rel="stylesheet" href="css/style.css?v=53" />
     <script src="js/works.js?v=13" defer></script>
-    <script src="js/main.js?v=26" defer></script>
+    <script src="js/main.js?v=27" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -92,7 +92,11 @@
         data-trajectory
       >
         <div class="shell hero__layout">
-          <h1 class="hero__title" id="hero-title" aria-label="сайт, дом бизнеса">
+          <h1
+            class="hero__title"
+            id="hero-title"
+            aria-label="сайт, дом бизнеса"
+          >
             <span class="hero__start">сайт</span>
             <span class="hero__arrow" aria-hidden="true"></span>
             <span class="hero__accent">дом бизнеса</span>
@@ -113,11 +117,23 @@
               </defs>
               <g transform="rotate(-32 340 310)">
                 <use class="orbit-background" href="#capsule-orbit-back" />
-                <path class="orbit-ticks" d="M438 154l2-8m55 22 4-8m52 30 6-7" />
+                <path
+                  class="orbit-ticks"
+                  d="M438 154l2-8m55 22 4-8m52 30 6-7"
+                />
                 <use class="orbit-tail" href="#capsule-orbit-back" />
-                <use class="orbit-tail orbit-tail--near" href="#capsule-orbit-back" />
+                <use
+                  class="orbit-tail orbit-tail--near"
+                  href="#capsule-orbit-back"
+                />
                 <use class="orbit-marker" href="#capsule-orbit-back" />
-                <ellipse class="orbit-echo" cx="340" cy="310" rx="308" ry="165" />
+                <ellipse
+                  class="orbit-echo"
+                  cx="340"
+                  cy="310"
+                  rx="308"
+                  ry="165"
+                />
               </g>
             </svg>
             <div class="hero__craft">
@@ -159,10 +175,19 @@
                   <stop stop-color="#fff" />
                   <stop offset="1" stop-color="#fff" stop-opacity="0" />
                 </linearGradient>
-                <mask id="capsule-orbit-occlusion" maskUnits="userSpaceOnUse"
-                  x="0" y="0" width="680" height="620"
+                <mask
+                  id="capsule-orbit-occlusion"
+                  maskUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="680"
+                  height="620"
                 >
-                  <rect width="680" height="620" fill="url(#capsule-orbit-fade)" />
+                  <rect
+                    width="680"
+                    height="620"
+                    fill="url(#capsule-orbit-fade)"
+                  />
                 </mask>
               </defs>
               <g transform="rotate(-32 340 310)">
@@ -170,7 +195,10 @@
                   <use class="orbit-foreground" href="#capsule-orbit" />
                   <use class="orbit-tracer" href="#capsule-orbit" />
                   <use class="orbit-tail" href="#capsule-orbit" />
-                  <use class="orbit-tail orbit-tail--near" href="#capsule-orbit" />
+                  <use
+                    class="orbit-tail orbit-tail--near"
+                    href="#capsule-orbit"
+                  />
                   <use class="orbit-marker" href="#capsule-orbit" />
                 </g>
               </g>
@@ -204,11 +232,7 @@
         </div>
       </section>
 
-      <section
-        class="section work"
-        id="work"
-        aria-labelledby="work-title"
-      >
+      <section class="section work" id="work" aria-labelledby="work-title">
         <div class="shell">
           <div class="section-head work__heading" data-enter="heading">
             <h2 id="work-title">Коммерческие проекты</h2>
@@ -282,7 +306,7 @@
               </p>
             </div>
             <div class="service__offer">
-              <p class="service__price"><small>от</small> 20&nbsp;000&nbsp;₽</p>
+              <p class="service__price"><small>от</small> 15&nbsp;000&nbsp;₽</p>
               <a
                 class="text-link"
                 href="#contact"
@@ -307,7 +331,7 @@
               </p>
             </div>
             <div class="service__offer">
-              <p class="service__price"><small>от</small> 40&nbsp;000&nbsp;₽</p>
+              <p class="service__price"><small>от</small> 30&nbsp;000&nbsp;₽</p>
               <a
                 class="text-link"
                 href="#contact"
@@ -333,7 +357,7 @@
             </div>
             <div class="service__offer">
               <p class="service__price">
-                <small>от</small> 10&nbsp;000&nbsp;₽
+                <small>от</small> 5&nbsp;000&nbsp;₽
                 <small class="service__price-period">в месяц</small>
               </p>
               <a
@@ -347,6 +371,42 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="shell section payment" aria-labelledby="payment-title">
+        <div class="section-head services__heading">
+          <h2 id="payment-title">Не нужно платить всё сразу</h2>
+          <p class="section-intro">
+            Оплата разработки разделена на три этапа. Каждый следующий платёж
+            вы вносите после согласования результата предыдущего этапа
+          </p>
+        </div>
+        <ol class="payment__steps" role="list">
+          <li>
+            <p class="payment__share">30%</p>
+            <div>
+              <h3>Начало работы</h3>
+              <p>После заключения договора, перед началом разработки</p>
+            </div>
+          </li>
+          <li>
+            <p class="payment__share">40%</p>
+            <div>
+              <h3>Дизайн</h3>
+              <p>После согласования дизайна сайта</p>
+            </div>
+          </li>
+          <li>
+            <p class="payment__share">30%</p>
+            <div>
+              <h3>Готовый сайт</h3>
+              <p>После проверки и приёмки, перед публикацией на вашем домене</p>
+            </div>
+          </li>
+        </ol>
+        <p class="payment__note">
+          Стоимость, сроки и условия оплаты фиксируются в договоре
+        </p>
       </section>
 
       <section
@@ -382,12 +442,12 @@
                 >
                   <path
                     id="project-trajectory"
-                    d="M54 227C128 227 126 130 204 130C270 130 279 209 349 183C406 162 429 91 469 58"
+                    d="M54 227H129V183H276V130H409V58H469"
                   />
                 </g>
                 <g class="route__stations">
                   <path
-                    d="M54 218l9 9-9 9-9-9zM195 121h18v18h-18zM340 183h18m-9-9v18"
+                    d="M54 218l9 9-9 9-9-9zM195 174h18v18h-18zM340 130h18m-9-9v18"
                   />
                   <circle cx="469" cy="58" r="12" />
                   <circle cx="469" cy="58" r="5" />
@@ -401,13 +461,13 @@
                 />
                 <g class="plate-text">
                   <text x="54" y="205" text-anchor="middle">01</text>
-                  <text x="204" y="107" text-anchor="middle">02</text>
-                  <text x="349" y="216" text-anchor="middle">03</text>
+                  <text x="204" y="160" text-anchor="middle">02</text>
+                  <text x="349" y="163" text-anchor="middle">03</text>
                   <text x="448" y="44" text-anchor="end">04</text>
                 </g>
               </svg>
               <figcaption class="label route__caption">
-                Схема 01 <span aria-hidden="true">/</span> Этапы разработки
+                СХЕМА 01 <span aria-hidden="true">/</span> МАРШРУТ ПРОЕКТА
               </figcaption>
             </figure>
           </div>
@@ -516,11 +576,19 @@
           </div>
           <div class="questions__list">
             <details data-enter="row">
-              <summary>Сколько стоит разработка сайта?</summary>
+              <summary>
+                Сколько стоит разработка сайта и как проходит оплата?
+              </summary>
               <p>
                 Стоимость начинается с 20&nbsp;000&nbsp;₽ за лендинг и с
                 40&nbsp;000&nbsp;₽ за многостраничный сайт. До начала разработки
-                вы получите смету с перечнем работ и итоговой ценой.
+                вы получите смету с перечнем работ и итоговой ценой. Стоимость
+                и порядок оплаты фиксируются в договоре.
+              </p>
+              <p>
+                Оплата разработки разделена на три этапа: 30% перед началом
+                работы, 40% после согласования дизайна и 30% после приёмки
+                готового сайта, перед его публикацией на вашем домене.
               </p>
             </details>
             <details data-enter="row">
@@ -641,7 +709,11 @@
               </div>
             </div>
           </div>
-          <figure class="contact__signal" aria-hidden="true" data-enter="visual">
+          <figure
+            class="contact__signal"
+            aria-hidden="true"
+            data-enter="visual"
+          >
             <div class="signal__diagram">
               <svg viewBox="0 0 520 420" fill="none" focusable="false">
                 <defs>
@@ -696,6 +768,23 @@
       <a class="text-link" href="#top"
         >Наверх <span aria-hidden="true">↑</span></a
       >
+      <div class="footer__legal">
+        <div class="footer__links">
+          <a
+            href="documents/privacy.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Политика обработки персональных данных</a
+          >
+          <a
+            href="documents/legal.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Сведения об исполнителе</a
+          >
+        </div>
+        <p>Информация на сайте не является публичной офертой</p>
+      </div>
     </footer>
 
     <template id="work-template">

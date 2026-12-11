@@ -303,6 +303,62 @@ const hero = document.querySelector("[data-hero]");
 const pointerMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+let anchorFrame = 0;
+
+function stopAnchorScroll() {
+  cancelAnimationFrame(anchorFrame);
+  anchorFrame = 0;
+}
+
+for (const event of ["wheel", "touchstart", "pointerdown", "popstate", "hashchange"]) {
+  window.addEventListener(event, stopAnchorScroll, { passive: true });
+}
+window.addEventListener("keydown", (event) => {
+  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab", "Escape"].includes(event.key)) {
+    stopAnchorScroll();
+  }
+});
+reducedMotion.addEventListener("change", stopAnchorScroll);
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.target || link.hasAttribute("download") || event.defaultPrevented ||
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      reducedMotion.matches || link.hash === "#main") return;
+
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  stopAnchorScroll();
+  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+
+  // Keep the keyboard navigation position at the destination without jumping there.
+  if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+    target.setAttribute("tabindex", "-1");
+    target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+  }
+  target.focus({ preventScroll: true });
+
+  const root = document.documentElement;
+  const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const start = scrollY;
+  const end = clamp(start + target.getBoundingClientRect().top - padding, 0, root.scrollHeight - root.clientHeight);
+  const distance = end - start;
+  if (Math.abs(distance) < 1) return;
+
+  const duration = clamp(280 + Math.abs(distance) * 0.15, 350, 850);
+  let startTime;
+  function scrollFrame(time) {
+    startTime ??= time;
+    const progress = Math.min((time - startTime) / duration, 1);
+    const eased = progress * progress * progress * (10 + progress * (-15 + progress * 6));
+    window.scrollTo(0, start + distance * eased);
+    anchorFrame = progress < 1 ? requestAnimationFrame(scrollFrame) : 0;
+  }
+  anchorFrame = requestAnimationFrame(scrollFrame);
+});
+
 function trackPointer(element, xProperty, yProperty, xRange, yRange) {
   let frame = 0;
   let pointerX;
@@ -357,6 +413,28 @@ if (visual) {
     syncVisual();
   }).observe(visual);
   document.addEventListener("visibilitychange", syncVisual);
+
+  const capsule = visual.querySelector(".hero__capsule-frame img");
+  function finishArrival(event) {
+    if (event && (event.target !== visual || event.animationName !== "orbit-arrival")) return;
+    visual.classList.remove("is-arriving", "is-ready");
+  }
+
+  if (capsule?.decode && !reducedMotion.matches && !document.hidden &&
+      visual.getBoundingClientRect().bottom > 0) {
+    visual.classList.add("is-arriving");
+    visual.addEventListener("animationend", finishArrival);
+    visual.addEventListener("animationcancel", finishArrival);
+    reducedMotion.addEventListener("change", () => finishArrival(), { once: true });
+    capsule.decode().then(() => {
+      if (!visual.classList.contains("is-arriving")) return;
+      if (document.hidden || visual.getBoundingClientRect().bottom <= 0) {
+        finishArrival();
+        return;
+      }
+      visual.classList.add("is-ready");
+    }, () => finishArrival());
+  }
 
   const echo = visual.querySelector(".orbit-echo");
   document.querySelector("[data-brand]").addEventListener("dblclick", () => {
