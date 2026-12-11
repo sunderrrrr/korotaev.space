@@ -72,7 +72,6 @@ if (workList && workTemplate) {
     }
     if (workContact) {
       const caseContact = workContact.cloneNode(true);
-      caseContact.removeAttribute("data-enter");
       card.querySelector(".project__actions").prepend(caseContact);
     }
     cards.append(card);
@@ -108,7 +107,6 @@ if (workList?.childElementCount > 1) {
   const controls = document.querySelector(".work__controls");
   const projectSelect = controls.querySelector(".work__select");
   const position = document.querySelector(".work__position");
-  const media = slides.map((slide) => slide.querySelector(".project__media"));
   let current = -1;
   let requested = null;
 
@@ -123,17 +121,13 @@ if (workList?.childElementCount > 1) {
 
   function showPosition(index) {
     if (current === index) return;
-    const focused = document.activeElement;
-    const focusInControls = controls.contains(focused);
-    if (!focusInControls && slides[current]?.contains(focused)) {
+    if (slides[current]?.contains(document.activeElement)) {
       workList.focus({ preventScroll: true });
     }
 
     current = index;
-    media[index].append(controls);
     slides.forEach((slide, i) => { slide.inert = i !== index; });
     projectSelect.selectedIndex = index;
-    if (focusInControls) focused.focus({ preventScroll: true });
     position.textContent = `${projectSelect.options[index].text}: ${index + 1} из ${slides.length}`;
     reportCaseView();
   }
@@ -279,48 +273,91 @@ for (const question of document.querySelectorAll(".questions details")) {
   reducedMotion.addEventListener("change", settleQuestion);
 }
 
-if ("IntersectionObserver" in window) {
-  const entryInset = 64;
-  const entryObserver = new IntersectionObserver((entries, observer) => {
-    let order = 0;
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-
-      const element = entry.target;
-      observer.unobserve(element);
-      element.classList.remove("will-enter");
-      if (reducedMotion.matches || document.hidden || element.matches(":focus-within")) continue;
-
-      element.style.setProperty("--enter-delay", `${Math.min(order, 3) * 44}ms`);
-      element.classList.add("is-entering");
-      order += 1;
-    }
-  }, { rootMargin: `0px 0px -${entryInset}px` });
-
-  // Content already in view stays visible on reload, including when opening a section link.
-  const entryLine = document.documentElement.clientHeight - entryInset;
-  const upcoming = [...document.querySelectorAll("[data-enter]")]
-    .filter((element) => element.getBoundingClientRect().top >= entryLine);
-  for (const element of upcoming) {
-    element.classList.add("will-enter");
-    entryObserver.observe(element);
-  }
-
-  function clearEntryMotion(event) {
-    if (event.animationName !== "content-arrival") return;
-    event.target.classList.remove("is-entering");
-    event.target.style.removeProperty("--enter-delay");
-  }
-
-  document.addEventListener("animationend", clearEntryMotion);
-  document.addEventListener("animationcancel", clearEntryMotion);
-}
-
 const hero = document.querySelector("[data-hero]");
-const pointerMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const contactTelegram = document.querySelector("[data-contact-telegram]");
 const defaultContactHref = contactTelegram?.href;
+
+const topbar = document.querySelector(".topbar");
+if (hero && topbar) {
+  const syncHeroHeight = () => {
+    const height = topbar.getBoundingClientRect().height;
+    document.body.style.setProperty("--topbar-height", `${height}px`);
+  };
+  syncHeroHeight();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(syncHeroHeight).observe(topbar);
+  } else {
+    window.addEventListener("resize", syncHeroHeight);
+  }
+}
+
+const magneticMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+for (const control of document.querySelectorAll(".button, .text-link, .work__arrow, .preview-dialog__close")) {
+  let frame = 0;
+  let pointer;
+
+  function resetPull() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    control.style.removeProperty("--pull-x");
+    control.style.removeProperty("--pull-y");
+  }
+
+  control.addEventListener("pointermove", (event) => {
+    if (!magneticMotion.matches || event.pointerType !== "mouse") return;
+    pointer = event;
+    if (frame) return;
+
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const bounds = control.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = clamp((pointer.clientX - bounds.left) / bounds.width - 0.5, -0.5, 0.5);
+      const y = clamp((pointer.clientY - bounds.top) / bounds.height - 0.5, -0.5, 0.5);
+      control.style.setProperty("--pull-x", `${x * 10}px`);
+      control.style.setProperty("--pull-y", `${y * 7}px`);
+    });
+  }, { passive: true });
+
+  control.addEventListener("pointerleave", resetPull);
+  control.addEventListener("pointercancel", resetPull);
+  magneticMotion.addEventListener("change", resetPull);
+}
+
+const paymentTrack = document.querySelector(".payment__steps");
+if (paymentTrack) {
+  const shares = [...paymentTrack.querySelectorAll(".payment__share")];
+  const stopStyles = ["--payment-mobile-first", "--payment-mobile-second", "--payment-mobile-third"];
+
+  function syncPaymentStops() {
+    const trackTop = paymentTrack.getBoundingClientRect().top;
+    const stops = shares.map((share) => {
+      const bounds = share.getBoundingClientRect();
+      return bounds.top - trackTop + bounds.height / 2;
+    });
+    stops.forEach((offset, index) => {
+      paymentTrack.style.setProperty(stopStyles[index], `${offset}px`);
+    });
+  }
+
+  syncPaymentStops();
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(syncPaymentStops);
+    observer.observe(paymentTrack);
+    for (const share of shares) observer.observe(share.parentElement);
+  } else {
+    window.addEventListener("resize", syncPaymentStops);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      paymentTrack.classList.toggle("is-glowing", entry.isIntersecting);
+    }).observe(paymentTrack);
+  } else {
+    paymentTrack.classList.add("is-glowing");
+  }
+}
 
 function syncContactDraft() {
   if (!contactTelegram) return;
@@ -402,73 +439,11 @@ document.addEventListener("click", (event) => {
   anchorFrame = requestAnimationFrame(scrollFrame);
 });
 
-function trackPointer(element, xProperty, yProperty, xRange, yRange, target = element) {
-  let frame = 0;
-  let pointerX;
-  let pointerY;
-
-  function reset() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    target.style.removeProperty(xProperty);
-    target.style.removeProperty(yProperty);
-  }
-
-  element.addEventListener("pointermove", (event) => {
-    if (!pointerMotion.matches || event.pointerType !== "mouse") return;
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (frame) return;
-
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const bounds = element.getBoundingClientRect();
-      const x = clamp((pointerX - bounds.left) / bounds.width - 0.5, -0.5, 0.5);
-      const y = clamp((pointerY - bounds.top) / bounds.height - 0.5, -0.5, 0.5);
-      target.style.setProperty(xProperty, `${(x * xRange).toFixed(2)}px`);
-      target.style.setProperty(yProperty, `${(y * yRange).toFixed(2)}px`);
-    });
-  }, { passive: true });
-
-  element.addEventListener("pointerleave", reset);
-  pointerMotion.addEventListener("change", reset);
-}
-
-for (const button of document.querySelectorAll("[data-magnetic]")) {
-  trackPointer(button, "--pull-x", "--pull-y", 8, 6);
-}
-
-for (const preview of document.querySelectorAll("[data-case-preview]")) {
-  trackPointer(preview, "--preview-x", "--preview-y", 10, 7);
-}
-
 const visual = document.querySelector("[data-orbital-visual]");
 if (visual) {
-  if (hero) trackPointer(hero, "--orbit-x", "--orbit-y", 26, 18, visual);
-
-  let onScreen = false;
-  function syncVisual() {
-    visual.classList.toggle("is-visible", onScreen && !document.hidden);
-  }
-
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    syncVisual();
-  }).observe(visual);
-  document.addEventListener("visibilitychange", syncVisual);
-
   const capsule = visual.querySelector(".hero__capsule-frame img");
   const root = document.documentElement;
   const pending = "capsule-pending";
-
-  function syncReflectionMask() {
-    if (capsule.naturalWidth) {
-      capsule.parentElement.style.setProperty("--capsule-mask", `url("${capsule.currentSrc}")`);
-    }
-  }
-
-  capsule.addEventListener("load", syncReflectionMask);
-  if (capsule.complete) syncReflectionMask();
 
   function finishArrival(event) {
     if (event && event.animationName !== "capsule-arrival") return;
@@ -503,30 +478,12 @@ if (visual) {
   reducedMotion.addEventListener("change", resetEcho);
 }
 
-const paymentSteps = document.querySelector(".payment__steps");
-if (paymentSteps && "ResizeObserver" in window) {
-  const paymentRows = [...paymentSteps.children];
-  const stopProperties = ["--payment-mobile-first-y", "--payment-mobile-second-y", "--payment-mobile-third-y"];
-
-  const paymentObserver = new ResizeObserver(() => {
-    const positions = paymentRows.map((row) => row.offsetTop + row.firstElementChild.offsetHeight / 2);
-    stopProperties.forEach((property, index) => {
-      paymentSteps.style.setProperty(property, `${positions[index]}px`);
-    });
-    paymentSteps.classList.add("has-mobile-stops");
-  });
-
-  paymentObserver.observe(paymentSteps);
-  for (const row of paymentRows) paymentObserver.observe(row);
-}
-
 const trajectorySections = document.querySelectorAll("[data-trajectory]");
 if (trajectorySections.length) {
   const active = new Set();
   const values = new WeakMap();
   const process = document.querySelector("#process");
   const contact = document.querySelector("#contact");
-  const signal = contact.querySelector(".signal__diagram");
   const processLayout = process.querySelector(".process__inner");
   const processPlate = process.querySelector(".process__plate");
   const processGraph = process.querySelector(".route svg");
@@ -672,10 +629,6 @@ if (trajectorySections.length) {
     scheduleTrajectories();
   });
   for (const section of trajectorySections) observer.observe(section);
-  const signalThreshold = 0.3;
-  new IntersectionObserver(([entry]) => {
-    signal.classList.toggle("is-visible", entry.intersectionRatio >= signalThreshold);
-  }, { threshold: signalThreshold }).observe(signal);
   window.addEventListener("scroll", scheduleTrajectories, { passive: true });
   window.addEventListener("resize", scheduleTrajectories);
   document.addEventListener("visibilitychange", scheduleTrajectories);
