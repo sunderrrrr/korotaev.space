@@ -46,9 +46,15 @@
       type="font/woff"
       crossorigin
     />
-    <link rel="stylesheet" href="css/style.css?v=53" />
-    <script src="js/works.js?v=13" defer></script>
-    <script src="js/main.js?v=27" defer></script>
+    <script>
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("capsule-pending");
+        setTimeout(() => document.documentElement.classList.remove("capsule-pending"), 2000);
+      }
+    </script>
+    <link rel="stylesheet" href="css/style.css?v=54" />
+    <script src="js/works.js?v=14" defer></script>
+    <script src="js/main.js?v=28" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -75,11 +81,13 @@
           <a href="#about">Обо мне</a>
         </nav>
         <a
-          class="text-link topbar__contact"
+          class="button button--outline topbar__contact"
           href="https://t.me/korotaev_space"
+          data-magnetic
           data-goal="telegram_click"
           data-context="header"
-          >Написать <span aria-hidden="true">↗</span></a
+          ><span class="button__label">Написать</span>
+          <span aria-hidden="true">↗</span></a
         >
       </div>
     </header>
@@ -148,6 +156,7 @@
                   width="1180"
                   height="1300"
                   fetchpriority="high"
+                  decoding="async"
                   alt=""
                 />
               </div>
@@ -165,53 +174,40 @@
                   pathLength="100"
                 />
                 <linearGradient
-                  id="capsule-orbit-fade"
+                  id="capsule-orbit-line-fade"
                   gradientUnits="userSpaceOnUse"
                   x1="500"
                   y1="0"
                   x2="602"
                   y2="0"
                 >
-                  <stop stop-color="#fff" />
-                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  <stop stop-color="#77aa85" />
+                  <stop offset="1" stop-color="#77aa85" stop-opacity="0" />
                 </linearGradient>
-                <mask
-                  id="capsule-orbit-occlusion"
-                  maskUnits="userSpaceOnUse"
-                  x="0"
-                  y="0"
-                  width="680"
-                  height="620"
+                <linearGradient
+                  id="capsule-orbit-accent-fade"
+                  href="#capsule-orbit-line-fade"
                 >
-                  <rect
-                    width="680"
-                    height="620"
-                    fill="url(#capsule-orbit-fade)"
-                  />
-                </mask>
+                  <stop class="orbit-accent-stop" />
+                  <stop class="orbit-accent-stop" offset="1" stop-opacity="0" />
+                </linearGradient>
               </defs>
               <g transform="rotate(-32 340 310)">
-                <g mask="url(#capsule-orbit-occlusion)">
-                  <use class="orbit-foreground" href="#capsule-orbit" />
-                  <use class="orbit-tracer" href="#capsule-orbit" />
-                  <use class="orbit-tail" href="#capsule-orbit" />
-                  <use
-                    class="orbit-tail orbit-tail--near"
-                    href="#capsule-orbit"
-                  />
-                  <use class="orbit-marker" href="#capsule-orbit" />
-                </g>
+                <use class="orbit-foreground" href="#capsule-orbit" />
+                <use class="orbit-tracer" href="#capsule-orbit" />
+                <use class="orbit-tail" href="#capsule-orbit" />
+                <use class="orbit-tail orbit-tail--near" href="#capsule-orbit" />
+                <use class="orbit-marker" href="#capsule-orbit" />
               </g>
             </svg>
           </figure>
           <div class="hero__details">
             <p>
               <strong
-                >Создаю современные лендинги и небольшие сайты для
-                бизнеса.</strong
+                >Создаю сайты, которые помогают бизнесу получать заявки.</strong
               >
-              Помогаю представить продукт, вызвать доверие клиентов и превратить
-              интерес в обращения. Без шаблонных решений и лишней сложности
+              Клиенту легко понять ваше предложение и связаться с вами. Веду
+              проект сам, от структуры до запуска
             </p>
             <div class="hero__actions">
               <a
@@ -220,7 +216,7 @@
                 data-magnetic
                 data-goal="telegram_click"
                 data-context="hero"
-                ><span class="button__label">Запустить свой сайт</span>
+                ><span class="button__label">Обсудить свой сайт</span>
                 <span aria-hidden="true">↗</span></a
               >
               <a class="button button--outline" href="#work" data-magnetic
@@ -234,35 +230,38 @@
 
       <section class="section work" id="work" aria-labelledby="work-title">
         <div class="shell">
-          <div class="section-head work__heading" data-enter="heading">
-            <h2 id="work-title">Коммерческие проекты</h2>
-            <div class="work__controls" hidden>
-              <span
-                class="work__position"
-                role="status"
-                aria-atomic="true"
-              ></span>
-              <button
-                class="work__arrow"
-                type="button"
-                data-work-prev
-                aria-controls="work-list"
-                aria-label="Предыдущий проект"
-              >
-                <span aria-hidden="true">←</span>
-              </button>
-              <button
-                class="work__arrow work__arrow--next"
-                type="button"
-                data-work-next
-                aria-controls="work-list"
-                aria-label="Следующий проект"
-              >
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
+          <div class="section-head" data-enter="heading">
+            <h2 id="work-title">Мои работы</h2>
           </div>
           <div class="work__list" id="work-list" data-enter="visual"></div>
+          <div class="work__controls" hidden>
+            <label class="work__picker">
+              <select
+                class="work__select"
+                aria-label="Выбрать проект"
+                aria-controls="work-list"
+              ></select>
+            </label>
+            <button
+              class="work__arrow"
+              type="button"
+              data-work-prev
+              aria-controls="work-list"
+              aria-label="Предыдущий проект"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              class="work__arrow"
+              type="button"
+              data-work-next
+              aria-controls="work-list"
+              aria-label="Следующий проект"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <span class="work__position" role="status" aria-atomic="true"></span>
           <a
             class="text-link work__contact"
             data-enter="row"
@@ -301,8 +300,8 @@
               <p class="service__scope">
                 Продумываю структуру, создаю индивидуальный дизайн и пишу код.
                 Адаптирую сайт под мобильные устройства, выполняю базовую
-                поисковую оптимизацию, добавляю кнопки связи или форму заявки и
-                публикую готовый проект
+                поисковую оптимизацию, добавляю форму заявки и кнопки связи.
+                Затем публикую готовый сайт
               </p>
             </div>
             <div class="service__offer">
@@ -313,6 +312,7 @@
                 aria-label="Обсудить лендинг"
                 data-goal="service_interest"
                 data-context="landing"
+                data-contact-message="Илья, добрый день! Хочу обсудить разработку лендинга."
                 >Обсудить лендинг <span aria-hidden="true">↘</span></a
               >
             </div>
@@ -322,12 +322,14 @@
             <div class="service__body">
               <h3>Многостраничный сайт</h3>
               <p>
-                Компактный сайт для бизнеса, которому важно подробно представить
-                свои услуги, проекты и преимущества
+                Сайт для бизнеса, которому нужны отдельные страницы для услуг,
+                проектов или других разделов
               </p>
               <p class="service__scope">
-                Обычно до пяти страниц с индивидуальным дизайном, удобной
-                навигацией, адаптивной вёрсткой и базовой поисковой оптимизацией
+                Вместе определяем количество страниц и их содержание. В
+                разработку входят индивидуальный дизайн, адаптивная вёрстка,
+                базовая поисковая оптимизация, форма заявки, кнопки связи и
+                публикация сайта
               </p>
             </div>
             <div class="service__offer">
@@ -338,6 +340,7 @@
                 aria-label="Обсудить сайт для компании"
                 data-goal="service_interest"
                 data-context="multipage"
+                data-contact-message="Илья, добрый день! Хочу обсудить разработку многостраничного сайта."
                 >Обсудить сайт <span aria-hidden="true">↘</span></a
               >
             </div>
@@ -366,6 +369,7 @@
                 aria-label="Обсудить сопровождение сайта"
                 data-goal="service_interest"
                 data-context="support"
+                data-contact-message="Илья, добрый день! Хочу обсудить сопровождение сайта."
                 >Обсудить <span aria-hidden="true">↘</span></a
               >
             </div>
@@ -418,7 +422,7 @@
         <div class="shell process__inner">
           <div class="process__plate">
             <div class="section-head" data-enter="heading">
-              <h2 id="process-title">Как я веду<br />проект</h2>
+              <h2 id="process-title">Как я веду<br /> проект</h2>
               <p class="section-intro">
                 Работаю по понятным этапам. Вы знаете, что происходит с
                 проектом, и можете влиять на результат до его публикации
@@ -594,9 +598,10 @@
             <details data-enter="row">
               <summary>Сколько времени занимает разработка?</summary>
               <p>
-                Срок зависит от объёма сайта, сложности дизайна, готовности
-                материалов и времени на обсуждение макета. Если сайт нужен к
-                определённой дате, обсудим её при первом разговоре.
+                Срок зависит от количества страниц, сложности дизайна,
+                готовности материалов и времени на согласование. На первом
+                разговоре обсудим задачу и дату запуска. Срок согласуем до
+                начала разработки.
               </p>
             </details>
             <details data-enter="row">
@@ -685,6 +690,7 @@
                   data-magnetic
                   data-goal="telegram_click"
                   data-context="contact"
+                  data-contact-telegram
                   ><span class="button__label">Написать в Telegram</span>
                   <span aria-hidden="true">↗</span></a
                 >
@@ -787,11 +793,12 @@
 
     <template id="work-template">
       <article class="project">
-        <a class="project__preview" data-case-preview>
-          <span class="project__image"></span>
-        </a>
+        <div class="project__media">
+          <a class="project__preview" data-case-preview>
+            <span class="project__image"></span>
+          </a>
+        </div>
         <div class="project__body">
-          <p class="project__index label"></p>
           <h3></h3>
           <p class="project__type" data-case-field="type"></p>
           <h4>Задача</h4>
@@ -800,6 +807,8 @@
           <p data-case-field="solution"></p>
           <h4 data-case-benefit-title>Польза для бизнеса</h4>
           <p data-case-field="benefit"></p>
+        </div>
+        <div class="project__actions">
           <a class="text-link project__link" data-goal="case_website"
             >Открыть сайт <span aria-hidden="true">↗</span></a
           >

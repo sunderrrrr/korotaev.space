@@ -28,6 +28,7 @@ function getWebsiteUrl(value) {
 if (workList && workTemplate) {
   const entries = typeof portfolioWorks !== "undefined" && Array.isArray(portfolioWorks) ? portfolioWorks : [];
   const cards = document.createDocumentFragment();
+  const workContact = workList.parentElement.querySelector(".work__contact");
   const caseFields = ["type", "task", "solution", "benefit"];
 
   for (const [index, work] of entries.entries()) {
@@ -43,7 +44,6 @@ if (workList && workTemplate) {
     heading.textContent = work.title;
     card.setAttribute("aria-labelledby", heading.id);
     card.dataset.case = work.screenshot;
-    card.querySelector(".project__index").textContent = `Проект ${String(cards.childElementCount + 1).padStart(2, "0")}`;
     for (const field of caseFields) {
       card.querySelector(`[data-case-field="${field}"]`).textContent = work[field];
     }
@@ -70,11 +70,17 @@ if (workList && workTemplate) {
     } else {
       website.remove();
     }
+    if (workContact) {
+      const caseContact = workContact.cloneNode(true);
+      caseContact.removeAttribute("data-enter");
+      card.querySelector(".project__actions").prepend(caseContact);
+    }
     cards.append(card);
   }
 
   if (cards.childElementCount) {
     workList.append(cards);
+    workContact?.remove();
   } else {
     workList.textContent = "Работы пока не добавлены";
   }
@@ -100,7 +106,9 @@ if (workList?.firstElementChild) {
 if (workList?.childElementCount > 1) {
   const slides = [...workList.children];
   const controls = document.querySelector(".work__controls");
-  const position = controls.querySelector(".work__position");
+  const projectSelect = controls.querySelector(".work__select");
+  const position = document.querySelector(".work__position");
+  const media = slides.map((slide) => slide.querySelector(".project__media"));
   let current = -1;
   let requested = null;
 
@@ -108,17 +116,25 @@ if (workList?.childElementCount > 1) {
   workList.tabIndex = 0;
   workList.setAttribute("role", "region");
   workList.setAttribute("aria-label", "Проекты в карусели");
+  for (const slide of slides) {
+    projectSelect.add(new Option(slide.querySelector("h3").textContent));
+  }
   controls.hidden = false;
 
   function showPosition(index) {
     if (current === index) return;
-    if (slides[current]?.contains(document.activeElement)) {
+    const focused = document.activeElement;
+    const focusInControls = controls.contains(focused);
+    if (!focusInControls && slides[current]?.contains(focused)) {
       workList.focus({ preventScroll: true });
     }
 
     current = index;
+    media[index].append(controls);
     slides.forEach((slide, i) => { slide.inert = i !== index; });
-    position.textContent = `${index + 1} из ${slides.length}`;
+    projectSelect.selectedIndex = index;
+    if (focusInControls) focused.focus({ preventScroll: true });
+    position.textContent = `${projectSelect.options[index].text}: ${index + 1} из ${slides.length}`;
     reportCaseView();
   }
 
@@ -137,6 +153,7 @@ if (workList?.childElementCount > 1) {
 
   controls.querySelector("[data-work-prev]").addEventListener("click", () => goTo((requested ?? current) - 1));
   controls.querySelector("[data-work-next]").addEventListener("click", () => goTo((requested ?? current) + 1));
+  projectSelect.addEventListener("change", () => goTo(projectSelect.selectedIndex, false));
 
   workList.addEventListener("keydown", (event) => {
     if (event.target !== workList) return;
@@ -302,6 +319,20 @@ if ("IntersectionObserver" in window) {
 const hero = document.querySelector("[data-hero]");
 const pointerMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const contactTelegram = document.querySelector("[data-contact-telegram]");
+const defaultContactHref = contactTelegram?.href;
+
+function syncContactDraft() {
+  if (!contactTelegram) return;
+  const message = location.hash === "#contact" ? history.state?.contactMessage : null;
+  const url = new URL(defaultContactHref);
+  if (typeof message === "string" && message) url.searchParams.set("text", message);
+  contactTelegram.href = url.href;
+}
+
+syncContactDraft();
+window.addEventListener("popstate", syncContactDraft);
+window.addEventListener("hashchange", syncContactDraft);
 
 let anchorFrame = 0;
 
@@ -324,14 +355,21 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || link.target || link.hasAttribute("download") || event.defaultPrevented ||
       event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-      reducedMotion.matches || link.hash === "#main") return;
+      link.hash === "#main") return;
+
+  const isContact = link.hash === "#contact";
+  if (reducedMotion.matches && !isContact) return;
 
   const target = document.getElementById(link.hash.slice(1));
   if (!target) return;
 
   event.preventDefault();
   stopAnchorScroll();
-  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  const contactMessage = isContact ? link.dataset.contactMessage ?? null : null;
+  if (location.hash !== link.hash || (history.state?.contactMessage ?? null) !== contactMessage) {
+    history.pushState(contactMessage ? { contactMessage } : null, "", link.hash);
+  }
+  syncContactDraft();
 
   // Keep the keyboard navigation position at the destination without jumping there.
   if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
@@ -339,6 +377,11 @@ document.addEventListener("click", (event) => {
     target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
   }
   target.focus({ preventScroll: true });
+
+  if (reducedMotion.matches) {
+    target.scrollIntoView();
+    return;
+  }
 
   const root = document.documentElement;
   const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
@@ -359,7 +402,7 @@ document.addEventListener("click", (event) => {
   anchorFrame = requestAnimationFrame(scrollFrame);
 });
 
-function trackPointer(element, xProperty, yProperty, xRange, yRange) {
+function trackPointer(element, xProperty, yProperty, xRange, yRange, target = element) {
   let frame = 0;
   let pointerX;
   let pointerY;
@@ -367,8 +410,8 @@ function trackPointer(element, xProperty, yProperty, xRange, yRange) {
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
-    element.style.removeProperty(xProperty);
-    element.style.removeProperty(yProperty);
+    target.style.removeProperty(xProperty);
+    target.style.removeProperty(yProperty);
   }
 
   element.addEventListener("pointermove", (event) => {
@@ -382,16 +425,14 @@ function trackPointer(element, xProperty, yProperty, xRange, yRange) {
       const bounds = element.getBoundingClientRect();
       const x = clamp((pointerX - bounds.left) / bounds.width - 0.5, -0.5, 0.5);
       const y = clamp((pointerY - bounds.top) / bounds.height - 0.5, -0.5, 0.5);
-      element.style.setProperty(xProperty, `${(x * xRange).toFixed(2)}px`);
-      element.style.setProperty(yProperty, `${(y * yRange).toFixed(2)}px`);
+      target.style.setProperty(xProperty, `${(x * xRange).toFixed(2)}px`);
+      target.style.setProperty(yProperty, `${(y * yRange).toFixed(2)}px`);
     });
   }, { passive: true });
 
   element.addEventListener("pointerleave", reset);
   pointerMotion.addEventListener("change", reset);
 }
-
-if (hero) trackPointer(hero, "--orbit-x", "--orbit-y", 26, 18);
 
 for (const button of document.querySelectorAll("[data-magnetic]")) {
   trackPointer(button, "--pull-x", "--pull-y", 8, 6);
@@ -403,6 +444,8 @@ for (const preview of document.querySelectorAll("[data-case-preview]")) {
 
 const visual = document.querySelector("[data-orbital-visual]");
 if (visual) {
+  if (hero) trackPointer(hero, "--orbit-x", "--orbit-y", 26, 18, visual);
+
   let onScreen = false;
   function syncVisual() {
     visual.classList.toggle("is-visible", onScreen && !document.hidden);
@@ -415,25 +458,40 @@ if (visual) {
   document.addEventListener("visibilitychange", syncVisual);
 
   const capsule = visual.querySelector(".hero__capsule-frame img");
-  function finishArrival(event) {
-    if (event && (event.target !== visual || event.animationName !== "orbit-arrival")) return;
-    visual.classList.remove("is-arriving", "is-ready");
+  const root = document.documentElement;
+  const pending = "capsule-pending";
+
+  function syncReflectionMask() {
+    if (capsule.naturalWidth) {
+      capsule.parentElement.style.setProperty("--capsule-mask", `url("${capsule.currentSrc}")`);
+    }
   }
 
-  if (capsule?.decode && !reducedMotion.matches && !document.hidden &&
-      visual.getBoundingClientRect().bottom > 0) {
-    visual.classList.add("is-arriving");
-    visual.addEventListener("animationend", finishArrival);
-    visual.addEventListener("animationcancel", finishArrival);
-    reducedMotion.addEventListener("change", () => finishArrival(), { once: true });
-    capsule.decode().then(() => {
-      if (!visual.classList.contains("is-arriving")) return;
-      if (document.hidden || visual.getBoundingClientRect().bottom <= 0) {
-        finishArrival();
-        return;
-      }
-      visual.classList.add("is-ready");
-    }, () => finishArrival());
+  capsule.addEventListener("load", syncReflectionMask);
+  if (capsule.complete) syncReflectionMask();
+
+  function finishArrival(event) {
+    if (event && event.animationName !== "capsule-arrival") return;
+    root.classList.remove(pending);
+    visual.classList.remove("is-arriving");
+  }
+
+  function startArrival() {
+    if (!root.classList.contains(pending)) return;
+    const bounds = visual.getBoundingClientRect();
+    if (!reducedMotion.matches && !document.hidden && bounds.bottom > 0 && bounds.top < innerHeight) {
+      visual.classList.add("is-arriving");
+    }
+    root.classList.remove(pending);
+  }
+
+  if (root.classList.contains(pending) && capsule.decode) {
+    capsule.addEventListener("animationend", finishArrival);
+    capsule.addEventListener("animationcancel", finishArrival);
+    reducedMotion.addEventListener("change", () => finishArrival());
+    capsule.decode().then(startArrival, () => finishArrival());
+  } else {
+    finishArrival();
   }
 
   const echo = visual.querySelector(".orbit-echo");
@@ -443,6 +501,23 @@ if (visual) {
   const resetEcho = () => echo.classList.remove("is-active");
   echo.addEventListener("animationend", resetEcho);
   reducedMotion.addEventListener("change", resetEcho);
+}
+
+const paymentSteps = document.querySelector(".payment__steps");
+if (paymentSteps && "ResizeObserver" in window) {
+  const paymentRows = [...paymentSteps.children];
+  const stopProperties = ["--payment-mobile-first-y", "--payment-mobile-second-y", "--payment-mobile-third-y"];
+
+  const paymentObserver = new ResizeObserver(() => {
+    const positions = paymentRows.map((row) => row.offsetTop + row.firstElementChild.offsetHeight / 2);
+    stopProperties.forEach((property, index) => {
+      paymentSteps.style.setProperty(property, `${positions[index]}px`);
+    });
+    paymentSteps.classList.add("has-mobile-stops");
+  });
+
+  paymentObserver.observe(paymentSteps);
+  for (const row of paymentRows) paymentObserver.observe(row);
 }
 
 const trajectorySections = document.querySelectorAll("[data-trajectory]");
