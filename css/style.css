@@ -624,9 +624,19 @@ main:focus { outline: none; }
   transition: transform 530ms var(--ease);
 }
 
+.project[data-case="banclub.webp"] .project__image {
+  aspect-ratio: 2868 / 1536;
+}
+
+.project[data-case="banclub.webp"] .project__image img {
+  object-fit: contain;
+  background: #17120e;
+}
+
 @media (hover: hover) {
   .project__preview:hover { border-color: var(--accent); }
   .project__preview:hover img { transform: scale(1.032); }
+  .project[data-case="banclub.webp"] .project__preview:hover img { transform: none; }
 }
 
 .project__identity, .project__body { overflow-wrap: anywhere; }
