@@ -5,6 +5,7 @@ const portfolioWorks = [
     screenshot: "prism-promotion.webp",
     url: "https://prism-promotion.ru/",
     title: "PRISM",
+    group: "commercial",
     category: "Маркетинговое агентство",
     type: "Сайт компании, которая продвигает бизнес в интернете",
     task:
@@ -19,6 +20,7 @@ const portfolioWorks = [
     screenshot: "penka.webp",
     url: "https://penkacofffeee.vercel.app",
     title: "ПЕНКА!",
+    group: "concept",
     category: "Кофейня",
     type: "Тренировочный проект · Лендинг кофейни",
     task:
@@ -34,6 +36,7 @@ const portfolioWorks = [
     screenshot: "svd-2848.webp",
     url: "https://светвдом30.рф/",
     title: "Свет в Дом",
+    group: "commercial",
     category: "Подключение электричества",
     type: "Сайт компании, которая сопровождает подключение к электросети",
     task:
@@ -48,6 +51,7 @@ const portfolioWorks = [
     screenshot: "refine.webp",
     url: "https://refine-detail.vercel.app/",
     title: "REFINE",
+    group: "concept",
     category: "Детейлинг-студия",
     type: "Концептуальный сайт детейлинг-студии",
     task: "Помочь владельцу автомобиля подобрать процедуры для ухода и защиты",
@@ -75,6 +79,7 @@ const portfolioWorks = [
     screenshot: "uniflou.webp",
     url: "https://uniflou.ru/",
     title: "УНИФЛОУ",
+    group: "commercial",
     category: "Образовательное агентство",
     type: "Сайт агентства, которое помогает абитуриентам поступать в вузы",
     task:

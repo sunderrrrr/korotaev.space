@@ -1,6 +1,3 @@
-const workList = document.querySelector(".work__list");
-const workTemplate = document.querySelector("#work-template");
-const dialog = document.querySelector("#case-preview");
 const screenshotName = /^[a-z0-9][a-z0-9_-]*\.(?:webp|png|jpe?g|avif)$/i;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -25,207 +22,172 @@ function getWebsiteUrl(value) {
   return null;
 }
 
-if (workList && workTemplate) {
-  const entries = typeof portfolioWorks !== "undefined" && Array.isArray(portfolioWorks) ? portfolioWorks : [];
-  const cards = document.createDocumentFragment();
-  const workContact = workList.parentElement.querySelector(".work__contact");
-  const caseFields = ["type", "task", "solution", "benefit"];
+function initArchive(section) {
+  const pageSize = 6;
+  const number = (value) => String(value).padStart(2, "0");
+  const works = (typeof portfolioWorks !== "undefined" && Array.isArray(portfolioWorks) ? portfolioWorks : [])
+    .map((work, index) => ({
+      ...work,
+      anchor: work?.anchor ?? `work-title-${index + 1}`,
+      url: getWebsiteUrl(work?.url),
+    }))
+    .filter((work) => typeof work.screenshot === "string" && screenshotName.test(work.screenshot) &&
+      ["title", "type", "task", "solution", "benefit"].every((key) => typeof work[key] === "string" && work[key].trim()));
 
-  for (const [index, work] of entries.entries()) {
-    if (typeof work?.screenshot !== "string" || !screenshotName.test(work.screenshot) ||
-      typeof work.title !== "string" || !work.title.trim() ||
-      caseFields.some((field) => typeof work[field] !== "string" || !work[field].trim())) {
-      continue;
+  const archive = section.querySelector(".work__archive");
+  const status = section.querySelector(".work__status");
+  const count = section.querySelector(".work__count");
+  count.textContent = number(works.length);
+  if (!works.length) {
+    status.textContent = "Работы пока не добавлены";
+    return;
+  }
+
+  const filters = [...section.querySelectorAll("[data-filter]")];
+  const toggle = section.querySelector(".work__toggle");
+  const list = section.querySelector(".work__list");
+  const pages = section.querySelector(".work__pages");
+  const prev = pages.querySelector("[data-work-prev]");
+  const next = pages.querySelector("[data-work-next]");
+  const project = section.querySelector(".project");
+  const heading = project.querySelector("h3");
+  const screenshot = project.querySelector(".project__image");
+  const website = project.querySelector(".project__link");
+  const viewed = new Set();
+  let inView = false;
+  let results = works;
+  let page = 0;
+  let current;
+
+  function reportView() {
+    if (!inView || !current || viewed.has(current)) return;
+    viewed.add(current);
+    reportGoal("case_view", current.screenshot);
+  }
+
+  function showProject(work) {
+    for (const button of list.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(results[button.value] === work));
     }
+    toggle.querySelector(".work__number").textContent = number(results.indexOf(work) + 1);
+    toggle.querySelector(".work__selection").textContent = work.title;
+    toggle.setAttribute("aria-label", `Выбрать проект. Сейчас выбран «${work.title}»`);
+    if (work === current) return;
 
-    const card = workTemplate.content.firstElementChild.cloneNode(true);
-    const heading = card.querySelector("h3");
-    heading.id = work.anchor ?? `work-title-${index + 1}`;
+    const direction = !current ? "" : works.indexOf(work) > works.indexOf(current) ? "forward" : "back";
+    current = work;
+    screenshot.id = work.anchor;
     heading.textContent = work.title;
-    card.dataset.selectTitle = work.category ? `${work.title} - ${work.category}` : work.title;
-    card.setAttribute("aria-labelledby", heading.id);
-    card.dataset.case = work.screenshot;
-    for (const field of caseFields) {
-      card.querySelector(`[data-case-field="${field}"]`).textContent = work[field];
+    project.querySelector(".project__type").textContent = work.type;
+    project.querySelector("details").open = false;
+    for (const field of project.querySelectorAll("[data-case-field]")) {
+      field.textContent = work[field.dataset.caseField];
     }
-    const benefitTitle = card.querySelector("[data-case-benefit-title]");
-    benefitTitle.textContent = work.benefitTitle ?? benefitTitle.textContent;
-
-    const preview = card.querySelector("[data-case-preview]");
-    const screenshot = `assets/cases/${work.screenshot}`;
-    preview.href = screenshot;
-    preview.setAttribute("aria-label", `Открыть скриншот проекта «${heading.textContent}»`);
+    project.querySelector("[data-case-benefit-title]").textContent = work.benefitTitle ?? "Польза для бизнеса";
 
     const image = new Image();
-    image.alt = "";
-    image.loading = "lazy";
+    image.alt = `Скриншот проекта «${work.title}»`;
     image.decoding = "async";
-    image.src = screenshot;
-    preview.querySelector(".project__image").append(image);
+    image.loading = direction ? "eager" : "lazy";
+    image.onload = () => { image.dataset.reveal = direction; };
+    image.src = `assets/cases/${work.screenshot}`;
+    screenshot.href = image.src;
+    screenshot.dataset.context = work.screenshot;
+    screenshot.replaceChildren(image);
 
-    const website = card.querySelector(".project__link");
-    const url = getWebsiteUrl(work.url);
-    if (url) {
-      website.href = url;
-      website.dataset.context = card.dataset.case;
-    } else {
-      website.remove();
-    }
-    if (workContact) {
-      const caseContact = workContact.cloneNode(true);
-      card.querySelector(".project__actions").prepend(caseContact);
-    }
-    cards.append(card);
+    website.hidden = !work.url;
+    if (work.url) website.href = work.url;
+    else website.removeAttribute("href");
+    website.dataset.context = work.screenshot;
+    reportView();
   }
 
-  if (cards.childElementCount) {
-    workList.append(cards);
-    workContact?.remove();
-  } else {
-    workList.textContent = "Работы пока не добавлены";
+  function renderPage(selected) {
+    const start = page * pageSize;
+    const total = Math.ceil(results.length / pageSize);
+    const items = results.slice(start, start + pageSize);
+    list.replaceChildren();
+    for (const [offset, work] of items.entries()) {
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      const index = document.createElement("span");
+      index.textContent = number(start + offset + 1);
+      button.type = "button";
+      button.value = start + offset;
+      button.setAttribute("aria-controls", project.id);
+      if (work.category) button.setAttribute("aria-label", `${work.title} - ${work.category}`);
+      button.append(index, work.title);
+      row.append(button);
+      list.append(row);
+    }
+    pages.hidden = total < 2;
+    pages.querySelector("span").textContent = `${number(page + 1)} / ${number(total)}`;
+    prev.disabled = page === 0;
+    next.disabled = page === total - 1;
+    showProject(selected ?? items[0]);
   }
-}
 
-let workInView = false;
-const viewedCases = new WeakSet();
+  function setFilter(group, selected) {
+    results = group === "all" ? works : works.filter((work) => work.group === group);
+    for (const button of filters) button.setAttribute("aria-pressed", String(button.dataset.filter === group));
+    page = selected ? Math.floor(results.indexOf(selected) / pageSize) : 0;
+    toggle.setAttribute("aria-expanded", "false");
+    renderPage(selected);
+  }
 
-function reportCaseView() {
-  const slide = workList.querySelector(".project:not([inert])");
-  if (!workInView || !slide || viewedCases.has(slide)) return;
-  viewedCases.add(slide);
-  reportGoal("case_view", slide.dataset.case);
-}
+  for (const filter of filters) {
+    const group = filter.dataset.filter;
+    filter.disabled = group !== "all" && !works.some((work) => work.group === group);
+    filter.addEventListener("click", () => {
+      if (filter.getAttribute("aria-pressed") !== "true") setFilter(group);
+    });
+  }
 
-if (workList?.firstElementChild) {
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  function closePicker() {
+    if (!toggle.offsetWidth) return;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+  }
+  section.querySelector(".work__picker").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closePicker();
+  });
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    showProject(results[button.value]);
+    closePicker();
+  });
+
+  function changePage(delta) {
+    page += delta;
+    renderPage();
+    if (prev.disabled || next.disabled) (prev.disabled ? next : prev).focus({ preventScroll: true });
+  }
+  prev.addEventListener("click", () => changePage(-1));
+  next.addEventListener("click", () => changePage(1));
+
+  function linkedWork() {
+    return works.find((work) => work.anchor === location.hash.slice(1));
+  }
+  archive.hidden = false;
+  setFilter("all", linkedWork());
+  window.addEventListener("hashchange", () => {
+    const work = linkedWork();
+    if (!work) return;
+    setFilter("all", work);
+    section.scrollIntoView();
+  });
+
   new IntersectionObserver(([entry]) => {
-    workInView = entry.intersectionRatio >= 0.2;
-    reportCaseView();
-  }, { threshold: 0.2 }).observe(workList);
+    inView = entry.intersectionRatio >= 0.2;
+    reportView();
+  }, { threshold: 0.2 }).observe(screenshot);
 }
 
-if (workList?.childElementCount > 1) {
-  const slides = [...workList.children];
-  const controls = document.querySelector(".work__controls");
-  const projectSelect = controls.querySelector(".work__select");
-  const position = document.querySelector(".work__position");
-  let current = -1;
-  let requested = null;
-
-  workList.classList.add("work__list--carousel");
-  workList.tabIndex = 0;
-  workList.setAttribute("role", "region");
-  workList.setAttribute("aria-label", "Проекты в карусели");
-  for (const slide of slides) {
-    projectSelect.add(new Option(slide.dataset.selectTitle));
-  }
-  controls.hidden = false;
-
-  function showPosition(index) {
-    if (current === index) return;
-    if (slides[current]?.contains(document.activeElement)) {
-      workList.focus({ preventScroll: true });
-    }
-
-    current = index;
-    slides.forEach((slide, i) => { slide.inert = i !== index; });
-    projectSelect.selectedIndex = index;
-    position.textContent = `${slides[index].querySelector("h3").textContent}: ${index + 1} из ${slides.length}`;
-    reportCaseView();
-  }
-
-  function goTo(index, animate = true) {
-    const wraps = index < 0 || index >= slides.length;
-    requested = (index + slides.length) % slides.length;
-    const left = requested * workList.getBoundingClientRect().width;
-    const behavior = !animate || reducedMotion.matches || wraps ? "auto" : "smooth";
-    workList.scrollTo({ left, behavior });
-
-    if (Math.abs(workList.scrollLeft - left) < 1) {
-      showPosition(requested);
-      requested = null;
-    }
-  }
-
-  controls.querySelector("[data-work-prev]").addEventListener("click", () => goTo((requested ?? current) - 1));
-  controls.querySelector("[data-work-next]").addEventListener("click", () => goTo((requested ?? current) + 1));
-  projectSelect.addEventListener("change", () => goTo(projectSelect.selectedIndex, false));
-
-  workList.addEventListener("keydown", (event) => {
-    if (event.target !== workList) return;
-    const index = requested ?? current;
-    switch (event.key) {
-      case "ArrowLeft": goTo(index - 1); break;
-      case "ArrowRight": goTo(index + 1); break;
-      case "Home": goTo(0); break;
-      case "End": goTo(slides.length - 1); break;
-      default: return;
-    }
-    event.preventDefault();
-  });
-
-  function trackCurrentSlide() {
-    const width = workList.getBoundingClientRect().width;
-    if (!width) return;
-    const left = workList.scrollLeft;
-    if (requested !== null && Math.abs(left - requested * width) > 2) return;
-    requested = null;
-    const index = Math.max(0, Math.min(slides.length - 1, Math.round(left / width)));
-    showPosition(index);
-  }
-
-  workList.addEventListener("scroll", trackCurrentSlide, { passive: true });
-  workList.addEventListener("pointerdown", () => { requested = null; }, { passive: true });
-  workList.addEventListener("wheel", () => { requested = null; }, { passive: true });
-
-  function selectLinkedWork() {
-    const id = location.hash.slice(1);
-    const index = slides.findIndex((slide) => slide.getAttribute("aria-labelledby") === id);
-    if (index >= 0) goTo(index, false);
-  }
-
-  showPosition(0);
-  selectLinkedWork();
-  window.addEventListener("hashchange", selectLinkedWork);
-}
-
-if (workList && typeof dialog?.showModal === "function") {
-  const title = dialog.querySelector("#preview-title");
-  const original = dialog.querySelector(".preview-dialog__footer a");
-  const image = new Image();
-  image.decoding = "async";
-  dialog.querySelector(".preview-dialog__media").append(image);
-  let opener;
-
-  for (const preview of workList.querySelectorAll("[data-case-preview]")) {
-    preview.setAttribute("aria-haspopup", "dialog");
-  }
-
-  workList.addEventListener("click", (event) => {
-    const preview = event.target.closest("[data-case-preview]");
-    if (!preview || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) {
-      return;
-    }
-
-    const project = preview.closest(".project");
-    const name = project.querySelector("h3").textContent;
-    event.preventDefault();
-    opener = preview;
-    title.textContent = name;
-    image.alt = `Скриншот проекта «${name}»`;
-    image.src = preview.href;
-    original.href = preview.href;
-    dialog.showModal();
-    reportGoal("case_preview", project.dataset.case);
-  });
-
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      dialog.close();
-    }
-  });
-
-  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
-}
+initArchive(document.querySelector("#work"));
 
 for (const question of document.querySelectorAll(".questions details")) {
   const summary = question.querySelector("summary");
@@ -294,7 +256,7 @@ if (hero && topbar) {
 }
 
 const magneticMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-for (const control of document.querySelectorAll(".button, .text-link, .work__arrow, .preview-dialog__close")) {
+for (const control of document.querySelectorAll(".topbar .button, .hero .button")) {
   let frame = 0;
   let pointer;
 
@@ -324,40 +286,6 @@ for (const control of document.querySelectorAll(".button, .text-link, .work__arr
   control.addEventListener("pointerleave", resetPull);
   control.addEventListener("pointercancel", resetPull);
   magneticMotion.addEventListener("change", resetPull);
-}
-
-const paymentTrack = document.querySelector(".payment__steps");
-if (paymentTrack) {
-  const shares = [...paymentTrack.querySelectorAll(".payment__share")];
-  const stopStyles = ["--payment-mobile-first", "--payment-mobile-second", "--payment-mobile-third"];
-
-  function syncPaymentStops() {
-    const trackTop = paymentTrack.getBoundingClientRect().top;
-    const stops = shares.map((share) => {
-      const bounds = share.getBoundingClientRect();
-      return bounds.top - trackTop + bounds.height / 2;
-    });
-    stops.forEach((offset, index) => {
-      paymentTrack.style.setProperty(stopStyles[index], `${offset}px`);
-    });
-  }
-
-  syncPaymentStops();
-  if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(syncPaymentStops);
-    observer.observe(paymentTrack);
-    for (const share of shares) observer.observe(share.parentElement);
-  } else {
-    window.addEventListener("resize", syncPaymentStops);
-  }
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      paymentTrack.classList.toggle("is-glowing", entry.isIntersecting);
-    }).observe(paymentTrack);
-  } else {
-    paymentTrack.classList.add("is-glowing");
-  }
 }
 
 function syncContactDraft() {
@@ -479,172 +407,56 @@ if (visual) {
   reducedMotion.addEventListener("change", resetEcho);
 }
 
-const trajectorySections = document.querySelectorAll("[data-trajectory]");
-if (trajectorySections.length) {
-  const active = new Set();
-  const values = new WeakMap();
-  const process = document.querySelector("#process");
-  const contact = document.querySelector("#contact");
-  const processLayout = process.querySelector(".process__inner");
-  const processPlate = process.querySelector(".process__plate");
-  const processGraph = process.querySelector(".route svg");
-  const processList = process.querySelector(".process__list");
-  const phases = [...processList.children];
-  const stackedProcess = matchMedia("(max-width: 900px)");
-  const path = document.querySelector("#project-trajectory");
-  const trace = path.parentElement;
-  const marker = document.querySelector("[data-trajectory-marker]");
-  const pathLength = path.getTotalLength();
-  const phaseStops = [0, ...[204, 349].map((stationX) => {
-    // The path moves monotonically to the right, so find each station by its X coordinate.
-    let start = 0;
-    let end = pathLength;
-    while (end - start > 0.05) {
-      const midpoint = (start + end) / 2;
-      if (path.getPointAtLength(midpoint).x < stationX) start = midpoint;
-      else end = midpoint;
-    }
-    return end / pathLength;
-  }), 1];
-  trace.setAttribute("stroke-dasharray", pathLength);
-  trace.setAttribute("stroke-dashoffset", pathLength);
-  let routeProgress;
-  let routeTarget;
-  let routeTime;
-  let currentPhase;
-  let routeFrame = 0;
-  let routeMotionFrame = 0;
+if (hero && visual) {
+  const archiveHeading = document.querySelector(".work__heading");
+  let visible = false;
+  let frame = 0;
 
-  function positionPhaseIndicator() {
-    if (!currentPhase) return;
-    processList.style.setProperty("--phase-top", `${currentPhase.offsetTop}px`);
-    processList.style.setProperty("--phase-scale", currentPhase.offsetHeight / 100);
+  function easeBetween(progress, start, end) {
+    const t = clamp((progress - start) / (end - start), 0, 1);
+    return t * t * (3 - 2 * t);
   }
 
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(positionPhaseIndicator).observe(processList);
-  }
-
-  function getRouteTarget(viewportHeight) {
-    if (stackedProcess.matches) {
-      const cue = viewportHeight * 0.44;
-      const listTop = processList.getBoundingClientRect().top;
-      const rowTops = phases.map((row) => listTop + row.offsetTop);
-      const next = rowTops.findIndex((top) => top > cue);
-      if (next === 0) return 0;
-      if (next === -1) return 1;
-      const start = next - 1;
-      const progressBetweenRows = (cue - rowTops[start]) / (rowTops[next] - rowTops[start]);
-      return phaseStops[start] + progressBetweenRows * (phaseStops[next] - phaseStops[start]);
-    }
-
-    // Use the position in the grid so sticking the diagram does not freeze its progress.
-    const flowOffset = processLayout.getBoundingClientRect().top - processPlate.getBoundingClientRect().top;
-    const bounds = processGraph.getBoundingClientRect();
-    const center = bounds.top + bounds.height / 2 + flowOffset;
-    return clamp((viewportHeight * 0.97 - center) / (viewportHeight * 0.90), 0, 1);
-  }
-
-  function paintRoute(time) {
-    routeMotionFrame = 0;
-    if (!active.has(process) || reducedMotion.matches || document.hidden) {
-      routeTime = undefined;
-      return;
-    }
-
-    const elapsed = routeTime === undefined ? 1000 / 60 : Math.min(time - routeTime, 50);
-    const progressGap = routeTarget - routeProgress;
-    routeProgress = routeProgress === undefined || Math.abs(progressGap) < 0.001
-      ? routeTarget
-      : routeProgress + progressGap * (1 - Math.exp(-elapsed / 85));
-
-    const distance = pathLength * routeProgress;
-    const point = path.getPointAtLength(distance);
-    trace.setAttribute("stroke-dashoffset", pathLength - distance);
-    marker.setAttribute("cx", point.x.toFixed(2));
-    marker.setAttribute("cy", point.y.toFixed(2));
-
-    const nextPhase = phases[phaseStops.findLastIndex((stop) => routeProgress + 0.0015 >= stop)];
-    if (currentPhase !== nextPhase) {
-      currentPhase?.classList.remove("is-current");
-      currentPhase = nextPhase;
-      positionPhaseIndicator();
-      currentPhase?.classList.add("is-current");
-    }
-
-    if (routeProgress === routeTarget) {
-      routeTime = undefined;
-    } else {
-      routeTime = time;
-      routeMotionFrame = requestAnimationFrame(paintRoute);
-    }
-  }
-
-  function setProgress(element, progress) {
-    const value = progress.toFixed(3);
-    if (value === values.get(element)) return false;
-    values.set(element, value);
-    element.style.setProperty("--trajectory", value);
-    return true;
-  }
-
-  function paintTrajectories() {
-    routeFrame = 0;
+  function paintFlight() {
+    frame = 0;
     if (reducedMotion.matches || document.hidden) return;
-    const height = document.documentElement.clientHeight;
-    const remaining = document.documentElement.scrollHeight - scrollY - height;
+    const travel = clamp(scrollY / hero.getBoundingClientRect().height, 0, 1);
+    const approach = easeBetween(travel, 0, 0.7);
+    const exit = easeBetween(travel, 0.46, 0.92);
+    const archiveEntry = easeBetween(exit, 0.18, 1);
 
-    for (const section of active) {
-      if (section === hero) {
-        const travel = clamp(scrollY / hero.getBoundingClientRect().height, 0, 1);
-        setProgress(hero, 0.25 + 0.75 * travel);
-      }
+    hero.style.setProperty("--hero-scroll", travel.toFixed(4));
+    hero.style.setProperty("--flight-approach", approach.toFixed(4));
+    hero.style.setProperty("--flight-exit", exit.toFixed(4));
+    hero.style.setProperty("--trajectory", (0.25 + 0.75 * travel).toFixed(4));
+    archiveHeading?.style.setProperty("--archive-entry", archiveEntry.toFixed(4));
+  }
 
-      if (section === contact) {
-        const top = contact.getBoundingClientRect().top;
-        const start = height * 0.89;
-        const end = Math.max(top - remaining, height * 0.31);
-        setProgress(contact, clamp((start - top) / Math.max(start - end, 1), 0, 1));
-      }
-
-      if (section === process) {
-        routeTarget = getRouteTarget(height);
-        if (routeTarget !== routeProgress && !routeMotionFrame) {
-          routeMotionFrame = requestAnimationFrame(paintRoute);
-        }
-      }
+  function scheduleFlight() {
+    if (!reducedMotion.matches && !document.hidden && !frame) {
+      frame = requestAnimationFrame(paintFlight);
     }
   }
 
-  function scheduleTrajectories() {
-    if (active.size && !reducedMotion.matches && !document.hidden && !routeFrame) {
-      routeFrame = requestAnimationFrame(paintTrajectories);
-    }
-  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    scheduleFlight();
+  }).observe(hero);
+  window.addEventListener("scroll", () => {
+    if (visible) scheduleFlight();
+  }, { passive: true });
+  window.addEventListener("resize", scheduleFlight);
+  window.addEventListener("pageshow", scheduleFlight);
+  document.addEventListener("visibilitychange", scheduleFlight);
+  reducedMotion.addEventListener("change", scheduleFlight);
+}
 
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) active.add(entry.target);
-      else active.delete(entry.target);
-    }
-    scheduleTrajectories();
+const portrait = document.querySelector(".about__portrait");
+if (portrait && !reducedMotion.matches) {
+  const reveal = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    portrait.classList.add("is-visible");
+    reveal.disconnect();
   });
-  for (const section of trajectorySections) observer.observe(section);
-  window.addEventListener("scroll", scheduleTrajectories, { passive: true });
-  window.addEventListener("resize", scheduleTrajectories);
-  document.addEventListener("visibilitychange", scheduleTrajectories);
-
-  reducedMotion.addEventListener("change", () => {
-    routeProgress = undefined;
-    if (reducedMotion.matches) {
-      currentPhase?.classList.remove("is-current");
-      currentPhase = undefined;
-      const end = path.getPointAtLength(pathLength);
-      marker.setAttribute("cx", end.x);
-      marker.setAttribute("cy", end.y);
-    }
-    scheduleTrajectories();
-  });
-
-  scheduleTrajectories();
+  reveal.observe(portrait);
 }

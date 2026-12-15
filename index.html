@@ -52,9 +52,9 @@
         setTimeout(() => document.documentElement.classList.remove("capsule-pending"), 2000);
       }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=58" />
-    <script src="js/works.js?v=15" defer></script>
-    <script src="js/main.js?v=31" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=67" />
+    <script src="js/works.js?v=16" defer></script>
+    <script src="js/main.js?v=33" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -108,85 +108,87 @@
             <span class="hero__arrow" aria-hidden="true"></span>
             <span class="hero__accent">дом бизнеса</span>
           </h1>
-          <figure class="hero__visual" aria-hidden="true" data-orbital-visual>
-            <svg
-              class="orbital-plate orbital-plate--back"
-              viewBox="0 0 680 620"
-              fill="none"
-              focusable="false"
-            >
-              <defs>
-                <path
-                  id="capsule-orbit-back"
-                  d="M32 310A308 165 0 0 1 648 310"
-                  pathLength="100"
-                />
-              </defs>
-              <g transform="rotate(-32 340 310)">
-                <use class="orbit-background" href="#capsule-orbit-back" />
-                <ellipse
-                  class="orbit-echo"
-                  cx="340"
-                  cy="310"
-                  rx="308"
-                  ry="165"
-                />
-              </g>
-            </svg>
-            <div class="hero__craft">
-              <div class="hero__capsule-frame">
-                <img
-                  src="assets/capsule-1180.webp"
-                  srcset="
-                    assets/capsule-660.webp   660w,
-                    assets/capsule-1180.webp 1180w
-                  "
-                  sizes="(max-width: 700px) min(107vw, 580px), min(59vw, 862px)"
-                  width="1180"
-                  height="1300"
-                  fetchpriority="high"
-                  decoding="async"
-                  alt=""
-                />
+          <div class="hero__art" aria-hidden="true">
+            <figure class="hero__visual" aria-hidden="true" data-orbital-visual>
+              <svg
+                class="orbital-plate orbital-plate--back"
+                viewBox="0 0 680 620"
+                fill="none"
+                focusable="false"
+              >
+                <defs>
+                  <path
+                    id="capsule-orbit-back"
+                    d="M32 310A308 165 0 0 1 648 310"
+                    pathLength="100"
+                  />
+                </defs>
+                <g transform="rotate(-32 340 310)">
+                  <use class="orbit-background" href="#capsule-orbit-back" />
+                  <ellipse
+                    class="orbit-echo"
+                    cx="340"
+                    cy="310"
+                    rx="308"
+                    ry="165"
+                  />
+                </g>
+              </svg>
+              <div class="hero__craft">
+                <div class="hero__capsule-frame">
+                  <img
+                    src="assets/capsule-1180.webp"
+                    srcset="
+                      assets/capsule-660.webp   660w,
+                      assets/capsule-1180.webp 1180w
+                    "
+                    sizes="(max-width: 700px) min(107vw, 580px), min(59vw, 862px)"
+                    width="1180"
+                    height="1300"
+                    fetchpriority="high"
+                    decoding="async"
+                    alt=""
+                  />
+                </div>
               </div>
-            </div>
-            <svg
-              class="orbital-plate orbital-plate--front"
-              viewBox="0 0 680 620"
-              fill="none"
-              focusable="false"
-            >
-              <defs>
-                <path
-                  id="capsule-orbit"
-                  d="M32 310A308 165 0 0 0 648 310"
-                  pathLength="100"
-                />
-                <linearGradient
-                  id="capsule-orbit-line-fade"
-                  gradientUnits="userSpaceOnUse"
-                  x1="500"
-                  y1="0"
-                  x2="602"
-                  y2="0"
-                >
-                  <stop stop-color="#77aa85" />
-                  <stop offset="1" stop-color="#77aa85" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient
-                  id="capsule-orbit-accent-fade"
-                  href="#capsule-orbit-line-fade"
-                >
-                  <stop class="orbit-accent-stop" />
-                  <stop class="orbit-accent-stop" offset="1" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <g transform="rotate(-32 340 310)">
-                <use class="orbit-foreground" href="#capsule-orbit" />
-                <use class="orbit-tracer" href="#capsule-orbit" />
-              </g>
-            </svg>
-          </figure>
+              <svg
+                class="orbital-plate orbital-plate--front"
+                viewBox="0 0 680 620"
+                fill="none"
+                focusable="false"
+              >
+                <defs>
+                  <path
+                    id="capsule-orbit"
+                    d="M32 310A308 165 0 0 0 648 310"
+                    pathLength="100"
+                  />
+                  <linearGradient
+                    id="capsule-orbit-line-fade"
+                    gradientUnits="userSpaceOnUse"
+                    x1="500"
+                    y1="0"
+                    x2="602"
+                    y2="0"
+                  >
+                    <stop stop-color="#77aa85" />
+                    <stop offset="1" stop-color="#77aa85" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient
+                    id="capsule-orbit-accent-fade"
+                    href="#capsule-orbit-line-fade"
+                  >
+                    <stop class="orbit-accent-stop" />
+                    <stop class="orbit-accent-stop" offset="1" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-32 340 310)">
+                  <use class="orbit-foreground" href="#capsule-orbit" />
+                  <use class="orbit-tracer" href="#capsule-orbit" />
+                </g>
+              </svg>
+            </figure>
+          </div>
           <div class="hero__details">
             <p>
               <strong
@@ -214,39 +216,53 @@
       </section>
 
       <section class="section work" id="work" aria-labelledby="work-title">
-        <div class="shell">
-          <div class="section-head work__heading">
-            <h2 id="work-title">Мои работы</h2>
-            <div class="work__controls" hidden>
-              <label class="work__picker">
-                <select
-                  class="work__select"
-                  aria-label="Выбрать проект"
-                  aria-controls="work-list"
-                ></select>
-              </label>
-              <button
-                class="work__arrow"
-                type="button"
-                data-work-prev
-                aria-controls="work-list"
-                aria-label="Предыдущий проект"
-              >
-                <span aria-hidden="true">←</span>
-              </button>
-              <button
-                class="work__arrow"
-                type="button"
-                data-work-next
-                aria-controls="work-list"
-                aria-label="Следующий проект"
-              >
-                <span aria-hidden="true">→</span>
-              </button>
+        <div class="work__heading">
+          <h2 id="work-title">Мои работы</h2>
+          <span class="work__count"></span>
+        </div>
+        <div class="work__archive" hidden>
+          <div class="work__index">
+            <div class="work__filters" role="group" aria-label="Фильтр проектов">
+              <button type="button" data-filter="all" aria-pressed="true">Все</button>
+              <button type="button" data-filter="commercial" aria-pressed="false">Коммерческие</button>
+              <button type="button" data-filter="concept" aria-pressed="false">Концепты</button>
+            </div>
+            <button type="button" class="work__toggle" aria-expanded="false" aria-controls="work-picker">
+              <span class="work__number" aria-hidden="true"></span>
+              <span class="work__selection"></span>
+            </button>
+            <div class="work__picker" id="work-picker">
+              <ol class="work__list" id="work-list" aria-label="Выбрать проект" role="list"></ol>
+              <div class="work__pages" role="group" aria-label="Страницы проектов" hidden>
+                <button type="button" data-work-prev aria-label="Предыдущая страница" aria-controls="work-list">←</button>
+                <span></span>
+                <button type="button" data-work-next aria-label="Следующая страница" aria-controls="work-list">→</button>
+              </div>
             </div>
           </div>
-          <div class="work__list" id="work-list"></div>
-          <span class="work__position" role="status" aria-atomic="true"></span>
+          <article class="project" id="work-preview" aria-labelledby="selected-work-title">
+            <a class="project__image" data-goal="case_preview"></a>
+            <div class="project__caption">
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="selected-work-title"></h3>
+                <p class="project__type"></p>
+              </div>
+              <a class="project__link" data-goal="case_website">
+                <span>Смотреть сайт</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <details class="project__body">
+              <summary>Задача и решение</summary>
+              <dl>
+                <dt>Задача</dt>
+                <dd data-case-field="task"></dd>
+                <dt>Решение</dt>
+                <dd data-case-field="solution"></dd>
+                <dt data-case-benefit-title></dt>
+                <dd data-case-field="benefit"></dd>
+              </dl>
+            </details>
+          </article>
           <a
             class="text-link work__contact"
             href="#contact"
@@ -255,19 +271,18 @@
             ><span class="button__label">Обсудить свой сайт</span>
             <span aria-hidden="true">↘</span></a
           >
-          <noscript
-            ><p>Чтобы посмотреть проекты, включите JavaScript</p></noscript
-          >
         </div>
+        <div role="status" class="work__status"></div>
+        <noscript><p>Чтобы посмотреть проекты, включите JavaScript</p></noscript>
       </section>
 
       <section
-        class="shell section services"
+        class="section services"
         id="services"
         aria-labelledby="terms"
       >
-        <div class="section-head services__heading">
-          <h2 id="terms">Услуги и стоимость</h2>
+        <div class="services__heading">
+          <h2 id="terms">Услуги <br />и стоимость</h2>
           <p class="section-intro">
             Стоимость зависит от объёма и сложности проекта. Состав работ, сроки
             и итоговую цену согласовываем до начала разработки
@@ -275,7 +290,7 @@
         </div>
         <div class="services__list">
           <article class="service">
-            <h3>Лендинг</h3>
+            <h3><span aria-hidden="true">01</span>Лендинг</h3>
             <div class="service__body">
               <p>
                 Одностраничный сайт для презентации компании, продукта или
@@ -289,7 +304,7 @@
               </p>
             </div>
             <div class="service__offer">
-              <p class="service__price"><small>от</small> 15&nbsp;000&nbsp;₽</p>
+              <p class="service__price"><small>от</small> <span class="service__amount">15&nbsp;000&nbsp;₽</span></p>
               <a
                 class="text-link"
                 href="#contact"
@@ -303,7 +318,7 @@
             </div>
           </article>
           <article class="service">
-            <h3>Многостраничный сайт</h3>
+            <h3><span aria-hidden="true">02</span>Многостраничный сайт</h3>
             <div class="service__body">
               <p>
                 Сайт для бизнеса, которому нужны отдельные страницы для услуг,
@@ -317,7 +332,7 @@
               </p>
             </div>
             <div class="service__offer">
-              <p class="service__price"><small>от</small> 30&nbsp;000&nbsp;₽</p>
+              <p class="service__price"><small>от</small> <span class="service__amount">30&nbsp;000&nbsp;₽</span></p>
               <a
                 class="text-link"
                 href="#contact"
@@ -331,7 +346,7 @@
             </div>
           </article>
           <article class="service">
-            <h3>Сопровождение сайта</h3>
+            <h3><span aria-hidden="true">03</span>Сопровождение сайта</h3>
             <div class="service__body">
               <p>
                 Помогаю поддерживать сайт в актуальном состоянии и развивать его
@@ -344,7 +359,7 @@
             </div>
             <div class="service__offer">
               <p class="service__price">
-                <small>от</small> 10&nbsp;000&nbsp;₽
+                <small>от</small> <span class="service__amount">10&nbsp;000&nbsp;₽</span>
                 <small class="service__price-period">в месяц</small>
               </p>
               <a
@@ -362,8 +377,8 @@
         </div>
       </section>
 
-      <section class="shell section payment" aria-labelledby="payment-title">
-        <div class="section-head services__heading">
+      <section class="section payment" aria-labelledby="payment-title">
+        <div class="payment__heading">
           <h2 id="payment-title">Не нужно платить всё сразу</h2>
           <p class="section-intro">
             Оплата разработки разделена на три этапа. Каждый следующий платёж
@@ -372,6 +387,7 @@
         </div>
         <ol class="payment__steps" role="list">
           <li>
+            <span class="payment__index" aria-hidden="true">01</span>
             <p class="payment__share">30%</p>
             <div>
               <h3>Начало работы</h3>
@@ -379,6 +395,7 @@
             </div>
           </li>
           <li>
+            <span class="payment__index" aria-hidden="true">02</span>
             <p class="payment__share">40%</p>
             <div>
               <h3>Дизайн</h3>
@@ -386,6 +403,7 @@
             </div>
           </li>
           <li>
+            <span class="payment__index" aria-hidden="true">03</span>
             <p class="payment__share">30%</p>
             <div>
               <h3>Готовый сайт</h3>
@@ -402,107 +420,64 @@
         class="section process"
         id="process"
         aria-labelledby="process-title"
-        data-trajectory
       >
-        <div class="shell process__inner">
-          <div class="process__plate">
-            <div class="section-head">
-              <h2 id="process-title">Как я веду<br /> проект</h2>
-              <p class="section-intro">
-                Работаю по понятным этапам. Вы знаете, что происходит с
-                проектом, и можете влиять на результат до его публикации
-              </p>
-            </div>
-            <figure class="route" aria-hidden="true">
-              <svg viewBox="0 0 520 282" focusable="false" fill="none">
-                <use href="#project-trajectory" class="route__baseline" />
-                <g
-                  class="route__trace"
-                  stroke-dasharray="700"
-                  stroke-dashoffset="700"
-                >
-                  <path
-                    id="project-trajectory"
-                    d="M54 227H129V183H276V130H409V58H469"
-                  />
-                </g>
-                <g class="route__stations">
-                  <path
-                    d="M54 218l9 9-9 9-9-9zM195 174h18v18h-18zM340 130h18m-9-9v18"
-                  />
-                  <circle cx="469" cy="58" r="12" />
-                  <circle cx="469" cy="58" r="5" />
-                </g>
-                <circle
-                  class="route__marker"
-                  data-trajectory-marker
-                  cx="469"
-                  cy="58"
-                  r="3.5"
-                />
-                <g class="plate-text">
-                  <text x="54" y="205" text-anchor="middle">01</text>
-                  <text x="204" y="160" text-anchor="middle">02</text>
-                  <text x="349" y="163" text-anchor="middle">03</text>
-                  <text x="448" y="44" text-anchor="end">04</text>
-                </g>
-              </svg>
-              <figcaption class="label route__caption">
-                СХЕМА 01 <span aria-hidden="true">/</span> МАРШРУТ ПРОЕКТА
-              </figcaption>
-            </figure>
-          </div>
-          <ol class="process__list" role="list">
-            <li>
-              <span class="phase__index" aria-hidden="true">01</span>
-              <h3>Обсуждаю задачу</h3>
-              <p>
-                Знакомлюсь с вашим бизнесом, определяю цели сайта и предлагаю
-                подходящий формат. Согласовываем стоимость, объём работ и сроки
-              </p>
-            </li>
-            <li>
-              <span class="phase__index" aria-hidden="true">02</span>
-              <h3>Согласую структуру</h3>
-              <p>
-                Продумываю содержание страниц и путь посетителя от знакомства с
-                бизнесом до обращения. Согласовываю с вами структуру и материалы
-              </p>
-            </li>
-            <li>
-              <span class="phase__index" aria-hidden="true">03</span>
-              <h3>Создаю дизайн и пишу код</h3>
-              <p>
-                Разрабатываю индивидуальный дизайн и после согласования
-                самостоятельно пишу код сайта. Адаптирую страницы под компьютеры
-                и смартфоны, уделяю внимание скорости загрузки и удобству
-                использования
-              </p>
-            </li>
-            <li>
-              <span class="phase__index" aria-hidden="true">04</span>
-              <h3>Запускаю сайт</h3>
-              <p>
-                Публикую согласованный проект, передаю исходные файлы и
-                необходимые доступы. При необходимости продолжаю сопровождать
-                сайт
-              </p>
-            </li>
-          </ol>
+        <div class="process__heading">
+          <h2 id="process-title">Как я веду<br /> проект</h2>
+          <p class="section-intro">
+            Работаю по понятным этапам. Вы знаете, что происходит с
+            проектом, и можете влиять на результат до его публикации
+          </p>
         </div>
+        <ol class="process__list" role="list">
+          <li>
+            <span class="phase__index" aria-hidden="true">01</span>
+            <h3>Обсуждаю задачу</h3>
+            <p>
+              Знакомлюсь с вашим бизнесом, определяю цели сайта и предлагаю
+              подходящий формат. Согласовываем стоимость, объём работ и сроки
+            </p>
+          </li>
+          <li>
+            <span class="phase__index" aria-hidden="true">02</span>
+            <h3>Согласую структуру</h3>
+            <p>
+              Продумываю содержание страниц и путь посетителя от знакомства с
+              бизнесом до обращения. Согласовываю с вами структуру и материалы
+            </p>
+          </li>
+          <li>
+            <span class="phase__index" aria-hidden="true">03</span>
+            <h3>Создаю дизайн и пишу код</h3>
+            <p>
+              Разрабатываю индивидуальный дизайн и после согласования
+              самостоятельно пишу код сайта. Адаптирую страницы под компьютеры
+              и смартфоны, уделяю внимание скорости загрузки и удобству
+              использования
+            </p>
+          </li>
+          <li>
+            <span class="phase__index" aria-hidden="true">04</span>
+            <h3>Запускаю сайт</h3>
+            <p>
+              Публикую согласованный проект, передаю исходные файлы и
+              необходимые доступы. При необходимости продолжаю сопровождать
+              сайт
+            </p>
+          </li>
+        </ol>
       </section>
 
       <section
-        class="shell section about"
+        class="section about"
         id="about"
         aria-labelledby="about-title"
       >
-        <h2 id="about-title">Илья Коротаев</h2>
+        <h2 id="about-title">Илья <br />Коротаев</h2>
         <figure class="about__portrait">
           <img
             src="assets/ilya.png"
-            width="416"
-            height="493"
+            width="2048"
+            height="2048"
             loading="lazy"
             decoding="async"
             alt="Портрет Ильи Коротаева"
@@ -533,7 +508,7 @@
         id="questions"
         aria-labelledby="questions-title"
       >
-        <div class="shell questions__inner">
+        <div class="questions__inner">
           <div class="questions__heading">
             <h2 id="questions-title">Перед началом</h2>
             <p class="section-intro questions__subtitle">
@@ -635,87 +610,47 @@
         class="section contact"
         id="contact"
         aria-labelledby="contact-title"
-        data-trajectory
       >
-        <div class="shell contact__inner">
-          <div class="contact__copy">
-            <h2 id="contact-title">Готовы к запуску?</h2>
-            <p class="contact__intro">
-              Расскажите, чем занимается ваш бизнес. Обсудим задачу, подберём
-              подходящее решение и определим стоимость. Если у вас пока только
-              идея, помогу выбрать формат сайта и оценить бюджет
-            </p>
-            <div class="contact__actions">
-              <div class="contact__action">
-                <a
-                  class="button"
-                  href="https://t.me/korotaev_space?text=%D0%98%D0%BB%D1%8C%D1%8F%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0.%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D0%B4%D1%91%D1%82%20%D0%B8%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%20%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F"
-                  data-goal="telegram_click"
-                  data-context="contact"
-                  data-contact-telegram
-                  ><span class="button__label">Написать в Telegram</span>
-                  <span aria-hidden="true">↗</span></a
-                >
-                <p class="contact__handle">@korotaev_space</p>
-              </div>
-              <div class="contact__action">
-                <a
-                  class="button button--outline"
-                  href="tel:+79337343523"
-                  aria-describedby="contact-phone"
-                  data-goal="phone_click"
-                  data-context="contact"
-                  ><span class="button__label">Позвонить</span>
-                  <span aria-hidden="true">↗</span></a
-                >
-                <p class="contact__handle" id="contact-phone">
-                  +7 933 734‑35‑23
-                </p>
-              </div>
+        <h2 id="contact-title">Готовы <span>к запуску?</span></h2>
+        <div class="contact__inner">
+          <p class="contact__intro">
+            Расскажите, чем занимается ваш бизнес. Обсудим задачу, подберём
+            подходящее решение и определим стоимость. Если у вас пока только
+            идея, помогу выбрать формат сайта и оценить бюджет
+          </p>
+          <div class="contact__actions">
+            <div class="contact__action">
+              <a
+                class="button"
+                href="https://t.me/korotaev_space?text=%D0%98%D0%BB%D1%8C%D1%8F%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0.%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D0%B4%D1%91%D1%82%20%D0%B8%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%20%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F"
+                data-goal="telegram_click"
+                data-context="contact"
+                data-contact-telegram
+                ><span class="button__label">Написать в Telegram</span>
+                <span aria-hidden="true">↗</span></a
+              >
+              <p class="contact__handle">@korotaev_space</p>
+            </div>
+            <div class="contact__action">
+              <a
+                class="button button--outline"
+                href="tel:+79337343523"
+                aria-describedby="contact-phone"
+                data-goal="phone_click"
+                data-context="contact"
+                ><span class="button__label">Позвонить</span>
+                <span aria-hidden="true">↗</span></a
+              >
+              <p class="contact__handle" id="contact-phone">
+                +7 933 734‑35‑23
+              </p>
             </div>
           </div>
-          <figure class="contact__signal" aria-hidden="true">
-            <div class="signal__diagram">
-              <svg viewBox="0 0 520 420" fill="none" focusable="false">
-                <defs>
-                  <path
-                    id="signal-path"
-                    d="M24 314h56c112 0 136-196 246-196h144"
-                    pathLength="1"
-                  />
-                </defs>
-                <use class="signal__axis" href="#signal-path" />
-                <use
-                  class="signal__progress trajectory__draw"
-                  href="#signal-path"
-                />
-                <use class="signal__active" href="#signal-path" />
-                <circle class="signal__echo" cx="470" cy="118" r="13" />
-                <g class="signal__terminal">
-                  <circle cx="470" cy="118" r="14" />
-                  <circle cx="470" cy="118" r="5" />
-                  <path d="M24 307v14m-7-7h14" />
-                </g>
-              </svg>
-              <img
-                class="signal__antenna"
-                src="assets/signal-antenna.webp"
-                width="960"
-                height="768"
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
-            </div>
-            <figcaption class="label signal__caption">
-              Канал связи <span aria-hidden="true">/</span> Telegram
-            </figcaption>
-          </figure>
         </div>
       </section>
     </main>
 
-    <footer class="shell footer">
+    <footer class="footer">
       <small>© 2026 Илья Коротаев <span>· korotaev.space</span></small>
       <a class="text-link" href="#top"
         ><span class="button__label">Наверх</span> <span aria-hidden="true">↑</span></a
@@ -738,62 +673,5 @@
         <p>Информация на сайте не является публичной офертой</p>
       </div>
     </footer>
-
-    <template id="work-template">
-      <article class="project">
-        <div class="project__identity">
-          <h3></h3>
-          <p class="project__type" data-case-field="type"></p>
-        </div>
-        <div class="project__media">
-          <a class="project__preview" data-case-preview>
-            <span class="project__image"></span>
-          </a>
-        </div>
-        <div class="project__body">
-          <h4>Задача</h4>
-          <p data-case-field="task"></p>
-          <h4>Решение</h4>
-          <p data-case-field="solution"></p>
-          <h4 data-case-benefit-title>Польза для бизнеса</h4>
-          <p data-case-field="benefit"></p>
-        </div>
-        <div class="project__actions">
-          <a class="text-link project__link" data-goal="case_website"
-            ><span class="button__label">Открыть сайт</span>
-            <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </article>
-    </template>
-
-    <dialog
-      class="preview-dialog"
-      aria-labelledby="preview-title"
-      id="case-preview"
-    >
-      <div class="preview-dialog__inner">
-        <div class="preview-dialog__bar">
-          <h2 id="preview-title">Скриншот проекта</h2>
-          <form method="dialog">
-            <button
-              type="submit"
-              class="preview-dialog__close"
-              aria-label="Закрыть скриншот"
-              autofocus
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-          </form>
-        </div>
-        <div class="preview-dialog__media"></div>
-        <div class="preview-dialog__footer">
-          <a class="text-link"
-            ><span class="button__label">Скриншот в полном размере</span>
-            <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </div>
-    </dialog>
   </body>
 </html>
