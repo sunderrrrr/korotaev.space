@@ -42,6 +42,7 @@ if (workList && workTemplate) {
     const heading = card.querySelector("h3");
     heading.id = work.anchor ?? `work-title-${index + 1}`;
     heading.textContent = work.title;
+    card.dataset.selectTitle = work.category ? `${work.title} - ${work.category}` : work.title;
     card.setAttribute("aria-labelledby", heading.id);
     card.dataset.case = work.screenshot;
     for (const field of caseFields) {
@@ -53,7 +54,7 @@ if (workList && workTemplate) {
     const preview = card.querySelector("[data-case-preview]");
     const screenshot = `assets/cases/${work.screenshot}`;
     preview.href = screenshot;
-    preview.setAttribute("aria-label", `Открыть скриншот проекта «${work.title}»`);
+    preview.setAttribute("aria-label", `Открыть скриншот проекта «${heading.textContent}»`);
 
     const image = new Image();
     image.alt = "";
@@ -115,7 +116,7 @@ if (workList?.childElementCount > 1) {
   workList.setAttribute("role", "region");
   workList.setAttribute("aria-label", "Проекты в карусели");
   for (const slide of slides) {
-    projectSelect.add(new Option(slide.querySelector("h3").textContent));
+    projectSelect.add(new Option(slide.dataset.selectTitle));
   }
   controls.hidden = false;
 
@@ -128,7 +129,7 @@ if (workList?.childElementCount > 1) {
     current = index;
     slides.forEach((slide, i) => { slide.inert = i !== index; });
     projectSelect.selectedIndex = index;
-    position.textContent = `${projectSelect.options[index].text}: ${index + 1} из ${slides.length}`;
+    position.textContent = `${slides[index].querySelector("h3").textContent}: ${index + 1} из ${slides.length}`;
     reportCaseView();
   }
 
