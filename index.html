@@ -41,9 +41,9 @@
     />
     <link
       rel="preload"
-      href="assets/fonts/manrope.woff"
+      href="assets/fonts/science-gothic.woff2"
       as="font"
-      type="font/woff"
+      type="font/woff2"
       crossorigin
     />
     <script>
@@ -52,9 +52,9 @@
         setTimeout(() => document.documentElement.classList.remove("capsule-pending"), 2000);
       }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=67" />
+    <link rel="stylesheet" href="css/style.css?v=85" />
     <script src="js/works.js?v=16" defer></script>
-    <script src="js/main.js?v=33" defer></script>
+    <script src="js/main.js?v=34" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -86,7 +86,7 @@
           data-goal="telegram_click"
           data-context="header"
           ><span class="button__label">Написать</span>
-          <span aria-hidden="true">↗</span></a
+          <span class="button__arrow" aria-hidden="true">↗</span></a
         >
       </div>
     </header>
@@ -204,11 +204,11 @@
                 data-goal="telegram_click"
                 data-context="hero"
                 ><span class="button__label">Обсудить свой сайт</span>
-                <span aria-hidden="true">↗</span></a
+                <span class="button__arrow" aria-hidden="true">↗</span></a
               >
               <a class="button button--outline" href="#work"
                 ><span class="button__label">Смотреть работы</span>
-                <span aria-hidden="true">↓</span></a
+                <span class="button__arrow button__arrow--down" aria-hidden="true">↗</span></a
               >
             </div>
           </div>
@@ -223,20 +223,21 @@
         <div class="work__archive" hidden>
           <div class="work__index">
             <div class="work__filters" role="group" aria-label="Фильтр проектов">
-              <button type="button" data-filter="all" aria-pressed="true">Все</button>
-              <button type="button" data-filter="commercial" aria-pressed="false">Коммерческие</button>
-              <button type="button" data-filter="concept" aria-pressed="false">Концепты</button>
+              <button type="button" class="button button--plain" data-filter="all" aria-pressed="true"><span class="button__label">Все</span></button>
+              <button type="button" class="button button--plain" data-filter="commercial" aria-pressed="false"><span class="button__label">Коммерческие</span></button>
+              <button type="button" class="button button--plain" data-filter="concept" aria-pressed="false"><span class="button__label">Концепты</span></button>
             </div>
-            <button type="button" class="work__toggle" aria-expanded="false" aria-controls="work-picker">
+            <button type="button" class="button work__toggle" aria-expanded="false" aria-controls="work-picker">
               <span class="work__number" aria-hidden="true"></span>
-              <span class="work__selection"></span>
+              <span class="button__label work__selection"></span>
+              <span class="button__arrow button__arrow--down" aria-hidden="true">↗</span>
             </button>
             <div class="work__picker" id="work-picker">
               <ol class="work__list" id="work-list" aria-label="Выбрать проект" role="list"></ol>
               <div class="work__pages" role="group" aria-label="Страницы проектов" hidden>
-                <button type="button" data-work-prev aria-label="Предыдущая страница" aria-controls="work-list">←</button>
+                <button type="button" class="button button--plain" data-work-prev aria-label="Предыдущая страница" aria-controls="work-list"><span class="button__arrow button__arrow--left" aria-hidden="true">↗</span></button>
                 <span></span>
-                <button type="button" data-work-next aria-label="Следующая страница" aria-controls="work-list">→</button>
+                <button type="button" class="button button--plain" data-work-next aria-label="Следующая страница" aria-controls="work-list"><span class="button__arrow button__arrow--right" aria-hidden="true">↗</span></button>
               </div>
             </div>
           </div>
@@ -247,8 +248,8 @@
                 <h3 id="selected-work-title"></h3>
                 <p class="project__type"></p>
               </div>
-              <a class="project__link" data-goal="case_website">
-                <span>Смотреть сайт</span><span aria-hidden="true">↗</span>
+              <a class="button project__link" data-goal="case_website" hidden>
+                <span class="button__label">Смотреть сайт</span><span class="button__arrow" aria-hidden="true">↗</span>
               </a>
             </div>
             <details class="project__body">
@@ -291,86 +292,64 @@
         <div class="services__list">
           <article class="service">
             <h3><span aria-hidden="true">01</span>Лендинг</h3>
-            <div class="service__body">
-              <p>
-                Одностраничный сайт для презентации компании, продукта или
-                услуги и привлечения новых клиентов
-              </p>
-              <p class="service__scope">
-                Продумываю структуру, создаю индивидуальный дизайн и пишу код.
-                Адаптирую сайт под мобильные устройства, выполняю базовую
-                поисковую оптимизацию, добавляю форму заявки и кнопки связи.
-                Затем публикую готовый сайт
-              </p>
-            </div>
+            <p class="service__body">
+              <strong>Одностраничный сайт для презентации бизнеса, продукта или услуги и привлечения клиентов.</strong>
+              <span class="service__scope">В разработку входят структура, индивидуальный дизайн, вёрстка, мобильная адаптация, базовое SEO, формы заявок и публикация сайта</span>
+            </p>
             <div class="service__offer">
               <p class="service__price"><small>от</small> <span class="service__amount">15&nbsp;000&nbsp;₽</span></p>
               <a
-                class="text-link"
+                class="button button--outline"
                 href="#contact"
                 aria-label="Обсудить лендинг"
                 data-goal="service_interest"
                 data-context="landing"
                 data-contact-message="Илья, добрый день! Хочу обсудить разработку лендинга."
                 ><span class="button__label">Обсудить лендинг</span>
-                <span aria-hidden="true">↘</span></a
+                <span class="button__arrow button__arrow--down-right" aria-hidden="true">↗</span></a
               >
             </div>
           </article>
           <article class="service">
             <h3><span aria-hidden="true">02</span>Многостраничный сайт</h3>
-            <div class="service__body">
-              <p>
-                Сайт для бизнеса, которому нужны отдельные страницы для услуг,
-                проектов или других разделов
-              </p>
-              <p class="service__scope">
-                Вместе определяем количество страниц и их содержание. В
-                разработку входят индивидуальный дизайн, адаптивная вёрстка,
-                базовая поисковая оптимизация, форма заявки, кнопки связи и
-                публикация сайта
-              </p>
-            </div>
+            <p class="service__body">
+              <strong>Сайт с отдельными страницами для услуг, проектов и других направлений бизнеса.</strong>
+              <span class="service__scope">Продумываю структуру и навигацию, создаю индивидуальный дизайн, адаптирую сайт под мобильные устройства, выполняю базовое SEO и публикую сайт</span>
+            </p>
             <div class="service__offer">
               <p class="service__price"><small>от</small> <span class="service__amount">30&nbsp;000&nbsp;₽</span></p>
               <a
-                class="text-link"
+                class="button button--outline"
                 href="#contact"
                 aria-label="Обсудить сайт для компании"
                 data-goal="service_interest"
                 data-context="multipage"
                 data-contact-message="Илья, добрый день! Хочу обсудить разработку многостраничного сайта."
                 ><span class="button__label">Обсудить сайт</span>
-                <span aria-hidden="true">↘</span></a
+                <span class="button__arrow button__arrow--down-right" aria-hidden="true">↗</span></a
               >
             </div>
           </article>
           <article class="service">
             <h3><span aria-hidden="true">03</span>Сопровождение сайта</h3>
-            <div class="service__body">
-              <p>
-                Помогаю поддерживать сайт в актуальном состоянии и развивать его
-                вместе с вашим бизнесом
-              </p>
-              <p class="service__scope">
-                Обновляю контент, вношу небольшие доработки и обеспечиваю
-                техническую поддержку в рамках согласованного объёма работ
-              </p>
-            </div>
+            <p class="service__body">
+              <strong>Поддержка и развитие существующего сайта.</strong>
+              <span class="service__scope">Обновляю контент, исправляю ошибки, дорабатываю дизайн и функциональность</span>
+            </p>
             <div class="service__offer">
               <p class="service__price">
                 <small>от</small> <span class="service__amount">10&nbsp;000&nbsp;₽</span>
                 <small class="service__price-period">в месяц</small>
               </p>
               <a
-                class="text-link"
+                class="button button--outline"
                 href="#contact"
                 aria-label="Обсудить сопровождение сайта"
                 data-goal="service_interest"
                 data-context="support"
                 data-contact-message="Илья, добрый день! Хочу обсудить сопровождение сайта."
                 ><span class="button__label">Обсудить</span>
-                <span aria-hidden="true">↘</span></a
+                <span class="button__arrow button__arrow--down-right" aria-hidden="true">↗</span></a
               >
             </div>
           </article>
@@ -424,8 +403,7 @@
         <div class="process__heading">
           <h2 id="process-title">Как я веду<br /> проект</h2>
           <p class="section-intro">
-            Работаю по понятным этапам. Вы знаете, что происходит с
-            проектом, и можете влиять на результат до его публикации
+            Вы знаете, на каком этапе находится проект, и участвуете в согласовании ключевых решений
           </p>
         </div>
         <ol class="process__list" role="list">
@@ -433,35 +411,28 @@
             <span class="phase__index" aria-hidden="true">01</span>
             <h3>Обсуждаю задачу</h3>
             <p>
-              Знакомлюсь с вашим бизнесом, определяю цели сайта и предлагаю
-              подходящий формат. Согласовываем стоимость, объём работ и сроки
+              Знакомлюсь с вашим бизнесом, определяю цели сайта. Согласовываем стоимость и сроки
             </p>
           </li>
           <li>
             <span class="phase__index" aria-hidden="true">02</span>
             <h3>Согласую структуру</h3>
             <p>
-              Продумываю содержание страниц и путь посетителя от знакомства с
-              бизнесом до обращения. Согласовываю с вами структуру и материалы
+              Продумываю содержание страниц, расположение блоков и путь клиента до заявки
             </p>
           </li>
           <li>
             <span class="phase__index" aria-hidden="true">03</span>
             <h3>Создаю дизайн и пишу код</h3>
             <p>
-              Разрабатываю индивидуальный дизайн и после согласования
-              самостоятельно пишу код сайта. Адаптирую страницы под компьютеры
-              и смартфоны, уделяю внимание скорости загрузки и удобству
-              использования
+              Согласовываю с вами дизайн и превращаю его в работающий сайт
             </p>
           </li>
           <li>
             <span class="phase__index" aria-hidden="true">04</span>
             <h3>Запускаю сайт</h3>
             <p>
-              Публикую согласованный проект, передаю исходные файлы и
-              необходимые доступы. При необходимости продолжаю сопровождать
-              сайт
+              Публикую сайт, передаю файлы и доступы. При необходимости обеспечиваю дальнейшую поддержку
             </p>
           </li>
         </ol>
@@ -611,7 +582,12 @@
         id="contact"
         aria-labelledby="contact-title"
       >
-        <h2 id="contact-title">Готовы <span>к запуску?</span></h2>
+        <h2 id="contact-title">
+          Готовы <span>к запуску?</span>
+        </h2>
+        <picture class="contact__dock">
+          <img src="assets/docking-port.webp" alt="" loading="lazy" decoding="async" />
+        </picture>
         <div class="contact__inner">
           <p class="contact__intro">
             Расскажите, чем занимается ваш бизнес. Обсудим задачу, подберём
@@ -627,7 +603,7 @@
                 data-context="contact"
                 data-contact-telegram
                 ><span class="button__label">Написать в Telegram</span>
-                <span aria-hidden="true">↗</span></a
+                <span class="button__arrow" aria-hidden="true">↗</span></a
               >
               <p class="contact__handle">@korotaev_space</p>
             </div>
@@ -639,7 +615,7 @@
                 data-goal="phone_click"
                 data-context="contact"
                 ><span class="button__label">Позвонить</span>
-                <span aria-hidden="true">↗</span></a
+                <span class="button__arrow" aria-hidden="true">↗</span></a
               >
               <p class="contact__handle" id="contact-phone">
                 +7 933 734‑35‑23

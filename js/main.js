@@ -49,6 +49,7 @@ function initArchive(section) {
   const pages = section.querySelector(".work__pages");
   const prev = pages.querySelector("[data-work-prev]");
   const next = pages.querySelector("[data-work-next]");
+  const pageNumber = pages.querySelector(":scope > span");
   const project = section.querySelector(".project");
   const heading = project.querySelector("h3");
   const screenshot = project.querySelector(".project__image");
@@ -111,17 +112,22 @@ function initArchive(section) {
       const row = document.createElement("li");
       const button = document.createElement("button");
       const index = document.createElement("span");
+      const label = document.createElement("span");
+      index.className = "work__number";
       index.textContent = number(start + offset + 1);
+      label.className = "button__label";
+      label.textContent = work.title;
+      button.className = "button button--plain";
       button.type = "button";
       button.value = start + offset;
       button.setAttribute("aria-controls", project.id);
       if (work.category) button.setAttribute("aria-label", `${work.title} - ${work.category}`);
-      button.append(index, work.title);
+      button.append(index, label);
       row.append(button);
       list.append(row);
     }
     pages.hidden = total < 2;
-    pages.querySelector("span").textContent = `${number(page + 1)} / ${number(total)}`;
+    pageNumber.textContent = `${number(page + 1)} / ${number(total)}`;
     prev.disabled = page === 0;
     next.disabled = page === total - 1;
     showProject(selected ?? items[0]);
@@ -256,37 +262,43 @@ if (hero && topbar) {
 }
 
 const magneticMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-for (const control of document.querySelectorAll(".topbar .button, .hero .button")) {
-  let frame = 0;
-  let pointer;
+let magneticButton;
+let magneticFrame = 0;
+let magneticPointer;
 
-  function resetPull() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    control.style.removeProperty("--pull-x");
-    control.style.removeProperty("--pull-y");
-  }
-
-  control.addEventListener("pointermove", (event) => {
-    if (!magneticMotion.matches || event.pointerType !== "mouse") return;
-    pointer = event;
-    if (frame) return;
-
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const bounds = control.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      const x = clamp((pointer.clientX - bounds.left) / bounds.width - 0.5, -0.5, 0.5);
-      const y = clamp((pointer.clientY - bounds.top) / bounds.height - 0.5, -0.5, 0.5);
-      control.style.setProperty("--pull-x", `${x * 10}px`);
-      control.style.setProperty("--pull-y", `${y * 7}px`);
-    });
-  }, { passive: true });
-
-  control.addEventListener("pointerleave", resetPull);
-  control.addEventListener("pointercancel", resetPull);
-  magneticMotion.addEventListener("change", resetPull);
+function resetPull() {
+  cancelAnimationFrame(magneticFrame);
+  magneticFrame = 0;
+  magneticButton?.style.removeProperty("--pull-x");
+  magneticButton?.style.removeProperty("--pull-y");
+  magneticButton = null;
 }
+
+document.addEventListener("pointermove", (event) => {
+  if (!magneticMotion.matches || event.pointerType !== "mouse") return;
+  const control = event.target.closest(".button:not(:disabled)");
+  if (control !== magneticButton) resetPull();
+  if (!control) return;
+  magneticButton = control;
+  magneticPointer = event;
+  if (magneticFrame) return;
+
+  magneticFrame = requestAnimationFrame(() => {
+    magneticFrame = 0;
+    const bounds = control.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const x = clamp((magneticPointer.clientX - bounds.left) / bounds.width - 0.5, -0.5, 0.5);
+    const y = clamp((magneticPointer.clientY - bounds.top) / bounds.height - 0.5, -0.5, 0.5);
+    control.style.setProperty("--pull-x", `${x * 10}px`);
+    control.style.setProperty("--pull-y", `${y * 7}px`);
+  });
+}, { passive: true });
+
+document.addEventListener("pointerout", (event) => {
+  if (magneticButton && !magneticButton.contains(event.relatedTarget)) resetPull();
+});
+document.addEventListener("pointercancel", resetPull);
+magneticMotion.addEventListener("change", resetPull);
 
 function syncContactDraft() {
   if (!contactTelegram) return;

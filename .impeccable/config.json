@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-11T15:42:03.091Z",
         "reason": "Radial gradients belong to the hero illustration: a muted backdrop behind the orbit and a masked reflection timed to the capsule pass."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T08:54:24.013Z",
+        "reason": "False positive for .payment__share. The detector resolves 0.62em against 16px instead of the payment list item's responsive font size. Chrome computes 39px at 320px, 38.09px at 768px and 46.43px at 1440px."
       }
     ]
   }
