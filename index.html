@@ -52,9 +52,9 @@
         setTimeout(() => document.documentElement.classList.remove("capsule-pending"), 2000);
       }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=85" />
-    <script src="js/works.js?v=16" defer></script>
-    <script src="js/main.js?v=34" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=89" />
+    <script src="js/works.js?v=17" defer></script>
+    <script src="js/main.js?v=36" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
@@ -96,7 +96,6 @@
         class="hero"
         aria-labelledby="hero-title"
         data-hero
-        data-trajectory
       >
         <div class="shell hero__layout">
           <h1
@@ -119,19 +118,23 @@
                 <defs>
                   <path
                     id="capsule-orbit-back"
-                    d="M32 310A308 165 0 0 1 648 310"
-                    pathLength="100"
+                    d="M86 174 A266 68 0 0 1 618 174"
+                    pathLength="50"
                   />
+                  <path
+                    id="capsule-orbit-front"
+                    d="M618 174 A266 68 0 0 1 86 174"
+                    pathLength="50"
+                  />
+                  <radialGradient id="capsule-orbit-glow">
+                    <stop stop-color="currentColor" stop-opacity="0.4" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </radialGradient>
                 </defs>
-                <g transform="rotate(-32 340 310)">
-                  <use class="orbit-background" href="#capsule-orbit-back" />
-                  <ellipse
-                    class="orbit-echo"
-                    cx="340"
-                    cy="310"
-                    rx="308"
-                    ry="165"
-                  />
+                <g class="orbit-plane">
+                  <use class="orbit-line" href="#capsule-orbit-back" />
+                  <use class="orbit-tracer" href="#capsule-orbit-back" />
+                  <use class="orbit-echo" href="#capsule-orbit-back" />
                 </g>
               </svg>
               <div class="hero__craft">
@@ -157,34 +160,14 @@
                 fill="none"
                 focusable="false"
               >
-                <defs>
-                  <path
-                    id="capsule-orbit"
-                    d="M32 310A308 165 0 0 0 648 310"
-                    pathLength="100"
-                  />
-                  <linearGradient
-                    id="capsule-orbit-line-fade"
-                    gradientUnits="userSpaceOnUse"
-                    x1="500"
-                    y1="0"
-                    x2="602"
-                    y2="0"
-                  >
-                    <stop stop-color="#77aa85" />
-                    <stop offset="1" stop-color="#77aa85" stop-opacity="0" />
-                  </linearGradient>
-                  <linearGradient
-                    id="capsule-orbit-accent-fade"
-                    href="#capsule-orbit-line-fade"
-                  >
-                    <stop class="orbit-accent-stop" />
-                    <stop class="orbit-accent-stop" offset="1" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <g transform="rotate(-32 340 310)">
-                  <use class="orbit-foreground" href="#capsule-orbit" />
-                  <use class="orbit-tracer" href="#capsule-orbit" />
+                <g class="orbit-plane">
+                  <use class="orbit-line" href="#capsule-orbit-front" />
+                  <use class="orbit-tracer" href="#capsule-orbit-front" />
+                  <use class="orbit-echo" href="#capsule-orbit-front" />
+                  <g class="orbit-beacon">
+                    <circle r="7" fill="url(#capsule-orbit-glow)" />
+                    <circle r="2.6" fill="currentColor" />
+                  </g>
                 </g>
               </svg>
             </figure>

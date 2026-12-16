@@ -23,6 +23,7 @@
   --type-action: clamp(0.9375rem, 0.875rem + 0.16vw, 1rem);
   --leading-body: 1.6;
   --gutter: clamp(18px, 5vw, 88px);
+  --shell-max: 1320px;
   --rule: 1px;
   --ease: cubic-bezier(0.2, 0.65, 0.3, 1);
   --enter-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
@@ -75,7 +76,7 @@ main:focus {
 }
 
 .shell {
-  width: min(100% - var(--gutter) * 2, 1320px);
+  width: min(100% - var(--gutter) * 2, var(--shell-max));
   margin-inline: auto;
 }
 
@@ -290,7 +291,7 @@ main:focus {
       var(--graphite) 100%
     ),
     radial-gradient(
-      ellipse 68% 53% at 86% 51%,
+      ellipse 68% 53% at var(--hero-light-x, 86%) 51%,
       rgb(255 255 255 / 11%),
       rgb(255 255 255 / 4%) 48%,
       transparent 92%
@@ -335,7 +336,7 @@ main:focus {
 }
 
 .hero__arrow {
-  --arrow-stroke: clamp(5px, 0.04em, 7px);
+  --arrow-stroke: clamp(7px, 0.07em, 9px);
   position: relative;
   align-self: baseline;
   display: block;
@@ -408,7 +409,7 @@ main:focus {
 }
 
 .hero__art {
-  --art-bleed: max(var(--gutter), calc((100vw - 1320px) / 2));
+  --art-bleed: max(var(--gutter), calc((100vw - var(--shell-max)) / 2));
   position: absolute;
   inset-block: 0;
   inset-inline: calc(-1 * var(--art-bleed));
@@ -420,11 +421,13 @@ main:focus {
 .hero__visual {
   position: absolute;
   --hero-art-top: clamp(144px, 16vw, 246px);
+  --capsule-edge: max(clamp(18px, 5vw, 88px), calc((100vw - 1320px) / 2));
+  --hero-art-right: calc(var(--capsule-edge) - clamp(72px, 13vw, 190px));
   inset-block-start: max(
     var(--hero-art-top),
     calc(100% - clamp(355px, 45vw, 475px))
   );
-  inset-inline-end: calc(var(--art-bleed) - clamp(72px, 13vw, 190px));
+  inset-inline-end: var(--hero-art-right);
   width: min(70vw, 1030px);
   aspect-ratio: 680 / 620;
   isolation: isolate;
@@ -434,45 +437,57 @@ main:focus {
 .orbital-plate {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
+  color: var(--accent);
   pointer-events: none;
 }
 
-.orbit-background,
-.orbit-foreground {
-  stroke-width: var(--rule);
+.orbital-plate--front {
+  --orbit-tracer-phase: 50;
+  z-index: 2;
 }
 
-.orbit-background {
+.orbit-plane,
+.orbit-echo {
+  transform-origin: 352px 174px;
+}
+
+.orbit-plane {
+  transform: rotate(-14deg);
+}
+
+.orbit-line {
   stroke: #6a937a;
+  stroke-width: 1.25;
 }
 
-.orbit-foreground {
-  stroke: url("#capsule-orbit-line-fade");
-}
-.orbit-accent-stop {
-  stop-color: var(--accent);
+.orbit-beacon,
+.orbit-tracer {
+  display: none;
 }
 
 .orbit-tracer {
-  stroke: url("#capsule-orbit-accent-fade");
-  stroke-dasharray: 15 85;
-  stroke-dashoffset: calc(95 - var(--trajectory, 1) * 67);
-  stroke-width: 1.5;
-  opacity: 0.7;
+  stroke: var(--accent);
+  stroke-dasharray: 12 88;
+  stroke-dashoffset: calc(
+    var(--orbit-tracer-phase, 0) - 4 - var(--hero-scroll, 0) * 92
+  );
+  stroke-width: 1.8;
+  opacity: clamp(0, calc(var(--hero-scroll, 0) * 5), 0.85);
   stroke-linecap: round;
 }
 
 .orbit-echo {
   stroke: var(--accent);
   opacity: 0;
-  transform-origin: 340px 310px;
 }
 
 .hero__craft {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: grid;
   place-items: center;
 }
@@ -498,33 +513,19 @@ main:focus {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero {
-    --flight-right: clamp(36px, 8vw, 124px);
-    --flight-up: clamp(24px, 6vw, 92px);
-    --exit-right: 74vw;
-    --exit-up: clamp(42px, 12vw, 200px);
-    --flight-zoom: 0.3;
     --text-travel: 42px;
   }
 
-  .hero__craft {
-    translate: calc(
-        var(--flight-approach, 0) * var(--flight-right) +
-          var(--flight-exit, 0) * var(--exit-right)
-      )
-      calc(
-        -1 *
-          (
-            var(--flight-approach, 0) * var(--flight-up) +
-              var(--flight-exit, 0) * var(--exit-up)
-          )
-      );
-    scale: calc(1 + var(--flight-approach, 0) * var(--flight-zoom));
-    opacity: clamp(0, calc(2 - 2 * var(--flight-exit, 0)), 1);
+  .hero__visual {
+    transform-origin: 70% 25%;
+    scale: calc(1 + 0.15 * var(--capsule-zoom, 0));
   }
 
-  .orbital-plate {
-    opacity: calc(1 - var(--flight-exit, 0));
+  .orbit-beacon[transform],
+  .orbit-tracer {
+    display: initial;
   }
+
   .hero__title,
   .hero__details {
     translate: 0 calc(-1 * var(--hero-scroll, 0) * var(--text-travel));
@@ -541,7 +542,11 @@ main:focus {
   .hero__visual.is-arriving .hero__capsule-frame img {
     animation: capsule-arrival 520ms var(--enter-ease) both;
   }
-  .orbit-echo.is-active {
+  .capsule-pending .orbital-plate,
+  .hero__visual.is-arriving .orbital-plate {
+    opacity: 0;
+  }
+  .hero__visual.is-echoing .orbit-echo {
     animation: orbit-echo 1550ms var(--ease) both;
   }
 }
@@ -587,11 +592,6 @@ main:focus {
 
   .hero {
     --hero-edge-fade: clamp(54px, 15vw, 92px);
-    --flight-right: 5vw;
-    --flight-up: 4vw;
-    --exit-right: 18vw;
-    --exit-up: 6vw;
-    --flight-zoom: 0.1;
     --text-travel: 0px;
   }
 
@@ -631,10 +631,9 @@ main:focus {
   }
 
   .hero__layout {
-    grid-template: "title" auto "details" auto "image" minmax(
-        clamp(188px, 48vw, 300px),
-        1fr
-      ) / minmax(0, 1fr);
+    grid-template:
+      "title" auto "details" auto "image" minmax(clamp(188px, 48vw, 300px), 1fr)
+      / minmax(0, 1fr);
     row-gap: 20px;
     min-height: min(calc(100svh - var(--topbar-height)), calc(27rem + 76vw));
     padding-block: 32px 0;
@@ -1314,11 +1313,7 @@ main:focus {
       rgb(255 255 255 / 55%),
       transparent 94%
     ),
-    radial-gradient(
-      ellipse 65% 46% at 88% 54%,
-      rgb(0 0 0 / 4%),
-      transparent
-    );
+    radial-gradient(ellipse 65% 46% at 88% 54%, rgb(0 0 0 / 4%), transparent);
 }
 
 .about__portrait {
@@ -1647,6 +1642,144 @@ main:focus {
   }
   .contact__actions {
     grid-column-start: 6;
+  }
+}
+
+@media (width > 900px) {
+  :root {
+    --shell-max: 116rem;
+    --gutter: clamp(42px, 5vw, 6rem);
+    --type-action: clamp(0.9375rem, 0.79rem + 0.21vw, 1.125rem);
+  }
+
+  .hero {
+    --hero-light-x: calc(50% + min(36vw, 43rem));
+    --hero-title-size: min(8.15vw, 17svh, 10.5rem);
+    --hero-top: clamp(32px, 6svh, 76px);
+  }
+
+  .hero__layout {
+    min-height: min(
+      calc(100svh - var(--topbar-height, 75px)),
+      clamp(36rem, 22.5rem + 24vw, 61rem)
+    );
+    padding-block: var(--hero-top) clamp(38px, 8svh, 100px);
+  }
+
+  .hero__title {
+    grid-template-columns: max-content 1.09em max-content;
+    font-size: var(--hero-title-size);
+  }
+
+  .hero__details {
+    width: min(47%, 39rem);
+  }
+
+  .hero__details p {
+    max-width: 49ch;
+    font-size: clamp(1.0625rem, 0.86rem + 0.29vw, 1.375rem);
+  }
+
+  .hero__visual {
+    --hero-art-growth: clamp(
+      0px,
+      min((100vw - 90rem) / 4, (100svh - 48rem) * 0.6),
+      124px
+    );
+    --hero-art-width: calc(
+      min(70vw, max(36rem, 80vw - 15rem), 1030px) + var(--hero-art-growth)
+    );
+    width: var(--hero-art-width);
+    inset-block-start: max(
+      var(--hero-art-top),
+      calc(100% - clamp(475px, 80% - 12rem, 600px) - var(--hero-art-growth) * 620 / 680)
+    );
+    /* Правый край орбиты при максимальном масштабе находится на 93% ширины сцены. */
+    inset-inline-end: max(
+      var(--hero-art-right),
+      calc(clamp(14px, 1.25vw, 24px) - var(--hero-art-width) * 0.07)
+    );
+  }
+
+  .hero__actions .button {
+    min-height: clamp(54px, 3.2vw, 64px);
+  }
+
+  .section,
+  .footer {
+    --edge: max(var(--gutter), (100% - var(--shell-max)) / 2);
+    --gap: clamp(24px, 1.75vw, 40px);
+    --space: clamp(72px, 6.2vw, 136px);
+  }
+
+  .work {
+    min-height: min(100svh, 64rem);
+  }
+
+  .work__archive:not([hidden]) {
+    grid-template-columns: minmax(0, min(28%, 26rem)) minmax(0, 1fr);
+  }
+
+  .service__body {
+    max-width: 60ch;
+  }
+
+  .process__list {
+    --offset: clamp(84px, 7vw, 160px);
+  }
+
+  .about {
+    min-height: 0;
+  }
+
+  .about__portrait {
+    width: min(100%, 38rem);
+  }
+
+  .contact {
+    min-height: min(85svh, 55rem);
+  }
+
+  .contact__dock {
+    right: max(-8vw, calc(var(--edge) - 13rem));
+    width: min(44vw, 45rem);
+  }
+}
+
+@media (width > 1160px) {
+  .section,
+  .footer {
+    --section-type: clamp(1.0625rem, 0.83rem + 0.3vw, 1.3125rem);
+    font-size: var(--section-type);
+  }
+
+  .section h2 {
+    font-size: clamp(3.5rem, 5.85vw, 7rem);
+  }
+
+  .payment h2 {
+    font-size: clamp(3.75rem, 5.45vw, 6.125rem);
+  }
+
+  .payment__steps li {
+    grid-template-columns: 1.55em minmax(0, 1fr) auto;
+  }
+
+  .about h2 {
+    font-size: min(7.2vw, 8rem);
+  }
+
+  .service__body,
+  .payment__steps div {
+    font-size: var(--section-type);
+  }
+
+  .contact h2 {
+    font-size: min(8.15vw, 9.5rem);
+  }
+
+  .footer {
+    font-size: clamp(0.875rem, 0.72rem + 0.2vw, 1rem);
   }
 }
 
@@ -2037,9 +2170,6 @@ main:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-tracer {
-    stroke-dashoffset: 32;
-  }
   .button,
   .text-link,
   .text-link span,

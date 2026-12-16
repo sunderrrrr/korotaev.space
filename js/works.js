@@ -18,7 +18,7 @@ const portfolioWorks = [
   {
     anchor: "work-title-penka",
     screenshot: "penka.webp",
-    url: "https://penkacofffeee.vercel.app",
+    url: "https://penkacoffee.layero.app/",
     title: "ПЕНКА!",
     group: "concept",
     category: "Кофейня",
@@ -49,7 +49,7 @@ const portfolioWorks = [
   {
     anchor: "work-title-refine",
     screenshot: "refine.webp",
-    url: "https://refine-detail.vercel.app/",
+    url: "https://refine-detail.layero.app/",
     title: "REFINE",
     group: "concept",
     category: "Детейлинг-студия",
@@ -58,21 +58,6 @@ const portfolioWorks = [
     solution: "Добавил интерактивную карту автомобиля и конфигуратор услуг с выбором процедур по зонам",
     benefitTitle: "Что получилось",
     benefit: "Посетитель может изучить процедуры и собрать подходящий комплекс услуг",
-  },
-  {
-    anchor: "work-title-banclub",
-    screenshot: "banclub.webp",
-    url: "https://banclub.vercel.app/",
-    title: "Банный клуб",
-    category: "Банный комплекс",
-    type: "Сайт банного комплекса в Астрахани",
-    task:
-      "Представить банный комплекс и помочь посетителю выбрать баню",
-    solution:
-      "На первом экране разместил информацию о комплексе, навигацию по услугам и ценам, а также кнопки выбора бани и бронирования",
-    benefitTitle: "Что получилось",
-    benefit:
-      "Посетитель может перейти к выбору бани и найти информацию об услугах и ценах",
   },
   {
     anchor: "work-title-uniflou",
@@ -95,6 +80,7 @@ const portfolioWorks = [
     screenshot: "julia-korotaeva.webp",
     url: "https://sunderrrrr.github.io/phycology_site/",
     title: "Юлия Коротаева",
+    group: "commercial",
     category: "Психолог",
     type: "Лендинг психолога общей практики",
     task:

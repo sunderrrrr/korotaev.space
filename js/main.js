@@ -410,57 +410,92 @@ if (visual) {
     finishArrival();
   }
 
-  const echo = visual.querySelector(".orbit-echo");
   document.querySelector("[data-brand]").addEventListener("dblclick", () => {
-    if (!reducedMotion.matches) echo.classList.add("is-active");
+    if (!reducedMotion.matches) visual.classList.add("is-echoing");
   });
-  const resetEcho = () => echo.classList.remove("is-active");
-  echo.addEventListener("animationend", resetEcho);
+  const resetEcho = () => visual.classList.remove("is-echoing");
+  visual.addEventListener("animationend", (event) => {
+    if (event.animationName === "orbit-echo") resetEcho();
+  });
   reducedMotion.addEventListener("change", resetEcho);
 }
 
 if (hero && visual) {
   const archiveHeading = document.querySelector(".work__heading");
+  const beacon = visual.querySelector(".orbit-beacon");
+  const orbitArcs = Array.from(visual.querySelectorAll(".orbit-line"), (line) => {
+    const path = visual.querySelector(line.getAttribute("href"));
+    return { path, plane: line.parentNode, length: path.getTotalLength() };
+  });
+  const orbitDuration = 8000;
   let visible = false;
   let frame = 0;
+  let beaconFrame = 0;
+  let orbitTime = 5000;
+  let previousBeaconTime;
+
+  function moveBeacon(time) {
+    previousBeaconTime ??= time;
+    orbitTime = (orbitTime + time - previousBeaconTime) % orbitDuration;
+    previousBeaconTime = time;
+
+    const arcProgress = (orbitTime / orbitDuration) * orbitArcs.length;
+    const arcIndex = Math.floor(arcProgress);
+    const { path, plane, length } = orbitArcs[arcIndex];
+    const { x, y } = path.getPointAtLength((arcProgress - arcIndex) * length);
+    if (beacon.parentNode !== plane) plane.append(beacon);
+    beacon.setAttribute("transform", `translate(${x} ${y})`);
+    beaconFrame = requestAnimationFrame(moveBeacon);
+  }
 
   function easeBetween(progress, start, end) {
     const t = clamp((progress - start) / (end - start), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function paintFlight() {
+  function paintHeroScroll() {
     frame = 0;
     if (reducedMotion.matches || document.hidden) return;
     const travel = clamp(scrollY / hero.getBoundingClientRect().height, 0, 1);
-    const approach = easeBetween(travel, 0, 0.7);
-    const exit = easeBetween(travel, 0.46, 0.92);
-    const archiveEntry = easeBetween(exit, 0.18, 1);
+    const zoom = easeBetween(travel, 0, 0.4);
+    const archiveProgress = easeBetween(travel, 0.46, 0.92);
+    const archiveEntry = easeBetween(archiveProgress, 0.18, 1);
 
     hero.style.setProperty("--hero-scroll", travel.toFixed(4));
-    hero.style.setProperty("--flight-approach", approach.toFixed(4));
-    hero.style.setProperty("--flight-exit", exit.toFixed(4));
-    hero.style.setProperty("--trajectory", (0.25 + 0.75 * travel).toFixed(4));
+    visual.style.setProperty("--capsule-zoom", zoom);
     archiveHeading?.style.setProperty("--archive-entry", archiveEntry.toFixed(4));
   }
 
-  function scheduleFlight() {
+  function scheduleHeroScroll() {
     if (!reducedMotion.matches && !document.hidden && !frame) {
-      frame = requestAnimationFrame(paintFlight);
+      frame = requestAnimationFrame(paintHeroScroll);
     }
   }
 
+  function syncMotion() {
+    const active = visible && !reducedMotion.matches && !document.hidden;
+    if (active && !beaconFrame) {
+      beaconFrame = requestAnimationFrame(moveBeacon);
+    } else if (!active && beaconFrame) {
+      cancelAnimationFrame(beaconFrame);
+      beaconFrame = 0;
+      previousBeaconTime = undefined;
+    }
+    scheduleHeroScroll();
+  }
+
+  syncMotion();
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    scheduleFlight();
+    syncMotion();
   }).observe(hero);
   window.addEventListener("scroll", () => {
-    if (visible) scheduleFlight();
+    if (visible) scheduleHeroScroll();
   }, { passive: true });
-  window.addEventListener("resize", scheduleFlight);
-  window.addEventListener("pageshow", scheduleFlight);
-  document.addEventListener("visibilitychange", scheduleFlight);
-  reducedMotion.addEventListener("change", scheduleFlight);
+  window.addEventListener("resize", scheduleHeroScroll);
+  window.addEventListener("pageshow", syncMotion);
+  document.addEventListener("visibilitychange", syncMotion);
+  reducedMotion.addEventListener("change", syncMotion);
 }
 
 const portrait = document.querySelector(".about__portrait");
